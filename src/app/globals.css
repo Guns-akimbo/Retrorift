@@ -2,9 +2,10 @@
 
 /* Retrorift brand colours, read from the Figma file on 26 Nov 2026 */
 @theme {
-  --color-brand: #7f51f3;
+  --color-brand: #7f53f3; /* matches the logo files */
   --color-brand-light: #d9cbfb;
   --color-ink: #121214;
+  --color-night: #1f1f2e; /* dark background on the logo sheets */
   --color-muted: #989aab;
   --color-paper: #ffffff;
 
