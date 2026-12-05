@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { Inter, Syne } from "next/font/google";
+import { Providers } from "@/components/providers";
 import "./globals.css";
 
 // Neue Montreal (used in the Figma file) needs a paid licence; Inter stands in until then.
@@ -15,7 +16,9 @@ export const metadata: Metadata = {
 export default function RootLayout({ children }: Readonly<{ children: React.ReactNode }>) {
   return (
     <html lang="en">
-      <body className={`${inter.variable} ${syne.variable}`}>{children}</body>
+      <body className={`${inter.variable} ${syne.variable}`}>
+        <Providers>{children}</Providers>
+      </body>
     </html>
   );
 }

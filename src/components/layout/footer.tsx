@@ -1,0 +1,42 @@
+import Link from "next/link";
+import { FOOTER_COLUMNS } from "@/data/home";
+
+const slug = (text: string) =>
+  "/" +
+  text
+    .toLowerCase()
+    .replace(/[^a-z0-9]+/g, "-")
+    .replace(/(^-|-$)/g, "");
+
+export function Footer() {
+  return (
+    <footer className="bg-ink relative overflow-hidden text-white">
+      {/* Faint brand pattern along the bottom edge, as in the design */}
+      <div
+        aria-hidden
+        className="absolute inset-x-0 bottom-0 h-24 bg-[url('/brand/pattern-band.png')] bg-[length:1486px_auto] bg-top opacity-[0.06]"
+      />
+      <div className="relative mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-10 px-4 pt-14 pb-16 sm:grid-cols-3 md:grid-cols-5 md:px-[60px] md:pb-20">
+        {FOOTER_COLUMNS.map((column) => (
+          <div key={column.title}>
+            <h2 className="font-display mb-5 text-sm font-bold tracking-wide uppercase">
+              {column.title}
+            </h2>
+            <ul className="space-y-3">
+              {column.links.map((link) => (
+                <li key={link}>
+                  <Link
+                    href={slug(link)}
+                    className="text-sm text-white/90 transition-colors hover:text-[#b9a1f8]"
+                  >
+                    {link}
+                  </Link>
+                </li>
+              ))}
+            </ul>
+          </div>
+        ))}
+      </div>
+    </footer>
+  );
+}

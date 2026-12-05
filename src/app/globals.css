@@ -8,7 +8,10 @@
   --color-night: #1f1f2e; /* dark background on the logo sheets */
   --color-muted: #989aab;
   --color-paper: #ffffff;
+}
 
+/* "inline" so the classes point straight at the next/font variables set on <body> */
+@theme inline {
   --font-sans: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   --font-display: var(--font-syne), var(--font-inter), sans-serif;
 }
@@ -16,6 +19,6 @@
 body {
   background: var(--color-paper);
   color: var(--color-ink);
-  font-family: var(--font-sans);
+  font-family: var(--font-inter), ui-sans-serif, system-ui, sans-serif;
   -webkit-font-smoothing: antialiased;
 }
