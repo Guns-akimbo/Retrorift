@@ -4,14 +4,15 @@ import Image from "next/image";
 import Link from "next/link";
 import { useEffect } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ArrowRight, ChevronRight, X } from "lucide-react";
+import { ArrowRight, X } from "lucide-react";
 import { CATEGORIES, COLLECTIONS } from "@/data/catalog";
 
+// Direct links (no sub-menus), so no chevrons; a short line says where each one goes
 const MORE_LINKS = [
-  { label: "Lookbook", href: "/lookbook" },
-  { label: "Exclusive", href: "/exclusive" },
-  { label: "Wholesale", href: "/wholesale" },
-  { label: "Our Story", href: "/our-story" },
+  { label: "Lookbook", href: "/lookbook", note: "Styled looks from the latest drop" },
+  { label: "Exclusive", href: "/exclusive", note: "Limited pieces, while they last" },
+  { label: "Wholesale", href: "/wholesale", note: "Bulk orders for stores and teams" },
+  { label: "Our Story", href: "/our-story", note: "Who we are and why we make it" },
 ];
 const HELP_LINKS = [
   { label: "Track order", href: "/track-order" },
@@ -176,13 +177,11 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               >
                 {MORE_LINKS.map((link) => (
                   <li key={link.href}>
-                    <Link
-                      href={link.href}
-                      onClick={onClose}
-                      className="font-display flex items-center justify-between py-4 text-lg font-bold uppercase"
-                    >
-                      {link.label}
-                      <ChevronRight className="size-5 text-[#9a9cab]" />
+                    <Link href={link.href} onClick={onClose} className="group block py-3.5">
+                      <span className="font-display group-active:text-brand block text-lg font-bold uppercase">
+                        {link.label}
+                      </span>
+                      <span className="block text-xs text-[#9a9cab]">{link.note}</span>
                     </Link>
                   </li>
                 ))}
