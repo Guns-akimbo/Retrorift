@@ -12,6 +12,8 @@ import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { buttonStyles } from "@/components/ui/button-link";
 
 // "Shopping Bag" panel from the Figma Bag design, sliding in from the right.
+// Smooth ease-in-out both ways (no spring bounce), matched on the backdrop.
+const DRAWER_EASE = { duration: 0.45, ease: [0.65, 0, 0.35, 1] } as const;
 export function BagDrawer() {
   const { lines, isOpen, close, setQuantity, remove } = useBag();
   const pathname = usePathname();
@@ -36,19 +38,24 @@ export function BagDrawer() {
       {isOpen && (
         <motion.div
           className="fixed inset-0 z-[70]"
-          initial={{ opacity: 0 }}
-          animate={{ opacity: 1 }}
-          exit={{ opacity: 0 }}
+          initial="closed"
+          animate="open"
+          exit="closed"
+          // Keeps the layer mounted until the panel has finished easing out
+          variants={{ open: {}, closed: { transition: { when: "afterChildren" } } }}
         >
-          <div className="bg-ink/40 absolute inset-0" onClick={close} />
+          <motion.div
+            variants={{ open: { opacity: 1 }, closed: { opacity: 0 } }}
+            transition={DRAWER_EASE}
+            className="bg-ink/40 absolute inset-0"
+            onClick={close}
+          />
           <motion.aside
             role="dialog"
             aria-modal="true"
             aria-label={`Shopping bag, ${count} items`}
-            initial={{ x: "100%" }}
-            animate={{ x: 0 }}
-            exit={{ x: "100%" }}
-            transition={{ type: "spring", damping: 32, stiffness: 320 }}
+            variants={{ open: { x: 0 }, closed: { x: "100%" } }}
+            transition={DRAWER_EASE}
             className="absolute inset-y-0 right-0 flex w-full max-w-[644px] flex-col bg-white"
           >
             <header className="flex items-center justify-between border-b border-[#c9cbd4] px-5 py-6 md:px-10">

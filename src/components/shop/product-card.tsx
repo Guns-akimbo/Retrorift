@@ -2,12 +2,15 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Plus } from "lucide-react";
-import { formatNaira, productImage, type Product } from "@/data/catalog";
+import { useState } from "react";
+import { Check, Plus } from "lucide-react";
+import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
 import { useBag } from "@/store/bag";
+import { QuickAddSheet } from "@/components/shop/quick-add-sheet";
 import { cn } from "@/lib/utils";
 
-// Product tile from the Shop and Home designs: tall photo, grey name, price below.
+// Product tile from the Shop and Home designs, with quick add:
+// desktop shows sizes on hover; phones open a small sheet from the + button.
 export function ProductCard({
   product,
   className,
@@ -18,50 +21,120 @@ export function ProductCard({
   sizes?: string;
 }) {
   const add = useBag((state) => state.add);
-  const quickSize = product.inStock.includes("M") ? "M" : product.inStock[0];
+  const [colourIndex, setColourIndex] = useState(0);
+  const [justAdded, setJustAdded] = useState<Size | null>(null);
+  const [sheetOpen, setSheetOpen] = useState(false);
+  const colour = product.colours[colourIndex];
   const href = `/product/${product.slug}`;
+
+  const quickAdd = (size: Size) => {
+    add({ slug: product.slug, colour: colour.name, size });
+    setJustAdded(size);
+    setTimeout(() => setJustAdded(null), 1500);
+  };
 
   return (
     <article className={cn("group", className)}>
       <div className="relative aspect-[280/348] overflow-hidden bg-[#f2f0ee]">
         <Link href={href} aria-label={product.name} className="absolute inset-0">
           <Image
-            src={productImage(product)}
-            alt={product.name}
+            key={colour.image}
+            src={colour.image}
+            alt={`${product.name} in ${colour.name}`}
             fill
             sizes={sizes}
             className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
           />
         </Link>
+
+        {/* Desktop: sizes slide up on hover */}
+        <div className="absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-xl bg-white/95 p-2.5 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 md:block">
+          <p className="mb-2 text-xs text-[#56565f]">
+            {justAdded ? (
+              <span className="flex items-center gap-1 text-green-700">
+                <Check className="size-3.5" /> Added size {justAdded}
+              </span>
+            ) : (
+              <>Quick add{product.colours.length > 1 && ` · ${colour.name}`}</>
+            )}
+          </p>
+          <div className="grid grid-cols-5 gap-1">
+            {SIZES.map((size) => {
+              const available = product.inStock.includes(size);
+              return (
+                <button
+                  key={size}
+                  type="button"
+                  disabled={!available}
+                  onClick={() => quickAdd(size)}
+                  aria-label={
+                    available
+                      ? `Add ${product.name}, size ${size}, to bag`
+                      : `Size ${size} sold out`
+                  }
+                  className={cn(
+                    "h-8 rounded-md text-xs transition-colors",
+                    available
+                      ? "border border-[#d9dae0] hover:border-[#121214] hover:bg-[#121214] hover:text-white"
+                      : "cursor-not-allowed text-[#c9cbd4] line-through",
+                    justAdded === size && "border-[#121214] bg-[#121214] text-white",
+                  )}
+                >
+                  {size}
+                </button>
+              );
+            })}
+          </div>
+        </div>
+
+        {/* Phones: open the quick-add sheet */}
+        <button
+          type="button"
+          onClick={() => setSheetOpen(true)}
+          aria-label={`Quick add ${product.name}`}
+          className="bg-ink absolute right-2 bottom-2 grid size-9 place-items-center rounded-full text-white md:hidden"
+        >
+          <Plus className="size-5" />
+        </button>
+      </div>
+
+      <div className="mt-3 flex items-start justify-between gap-3">
+        <Link href={href} className="min-w-0">
+          <h3 className="text-[15px] text-[#56565f]">{product.name}</h3>
+          <p className="mt-1 text-lg">{formatNaira(product.price)}</p>
+        </Link>
         {product.colours.length > 1 && (
-          <span className="absolute bottom-3 left-3 flex gap-1 rounded-full bg-white/90 px-2 py-1">
-            {product.colours.map((colour) => (
-              <span
-                key={colour.name}
-                title={colour.name}
-                className="size-2.5 rounded-full ring-1 ring-black/10"
-                style={{ backgroundColor: colour.hex }}
-              />
+          <div className="flex shrink-0 gap-1 pt-1" role="group" aria-label="Colours">
+            {product.colours.map((option, i) => (
+              <button
+                key={option.name}
+                type="button"
+                title={option.name}
+                aria-label={`Show ${option.name}`}
+                aria-pressed={i === colourIndex}
+                onClick={() => setColourIndex(i)}
+                onMouseEnter={() => setColourIndex(i)}
+                className={cn(
+                  "grid size-5 place-items-center rounded-full border transition",
+                  i === colourIndex ? "border-[#121214]" : "border-transparent",
+                )}
+              >
+                <span
+                  className="size-3.5 rounded-full ring-1 ring-black/10"
+                  style={{ backgroundColor: option.hex }}
+                />
+              </button>
             ))}
-          </span>
-        )}
-        {quickSize && (
-          <button
-            type="button"
-            onClick={() =>
-              add({ slug: product.slug, colour: product.colours[0].name, size: quickSize })
-            }
-            aria-label={`Quick add ${product.name}, size ${quickSize}, to bag`}
-            className="bg-ink hover:bg-brand absolute right-3 bottom-3 grid size-10 place-items-center rounded-full text-white transition-all duration-300 md:translate-y-2 md:opacity-0 md:group-hover:translate-y-0 md:group-hover:opacity-100 md:focus-visible:translate-y-0 md:focus-visible:opacity-100"
-          >
-            <Plus className="size-5" />
-          </button>
+          </div>
         )}
       </div>
-      <Link href={href} className="mt-3 block">
-        <h3 className="text-[15px] text-[#56565f]">{product.name}</h3>
-        <p className="mt-1 text-lg">{formatNaira(product.price)}</p>
-      </Link>
+
+      <QuickAddSheet
+        product={product}
+        open={sheetOpen}
+        initialColour={colourIndex}
+        onClose={() => setSheetOpen(false)}
+      />
     </article>
   );
 }

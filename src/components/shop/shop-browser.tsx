@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo } from "react";
+import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronLeft, ChevronRight, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
 import {
   CATEGORIES,
   COLLECTIONS,
@@ -27,6 +27,7 @@ export function ShopBrowser() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
+  const [sheetOpen, setSheetOpen] = useState(false);
 
   const categories = list(params.get("category"));
   const types = list(params.get("type"));
@@ -101,14 +102,64 @@ export function ShopBrowser() {
 
   const pill = (on: boolean) =>
     cn(
-      "h-10 shrink-0 rounded-full px-5 text-sm whitespace-nowrap transition-colors",
+      "h-9 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors sm:h-10 sm:px-5",
       on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] text-[#121214] hover:bg-[#e5dcfd]",
     );
+  // Product, size, collection and a non-default sort, counted on the phone "Filters" button
+  const sheetCount = chips.length + (sort !== "best-selling" ? 1 : 0);
+
+  const categoryPills = (
+    <>
+      <button
+        type="button"
+        aria-pressed={categories.length === 0}
+        onClick={() => update({ category: null })}
+        className={pill(categories.length === 0)}
+      >
+        All
+      </button>
+      {CATEGORIES.map((category) => (
+        <button
+          key={category.id}
+          type="button"
+          aria-pressed={categories.includes(category.id)}
+          onClick={() => toggle("category", categories, category.id)}
+          className={pill(categories.includes(category.id))}
+        >
+          {category.label}
+        </button>
+      ))}
+    </>
+  );
+
+  const sheetGroup = (
+    title: string,
+    options: readonly { id: string; label: string }[],
+    isOn: (id: string) => boolean,
+    onPick: (id: string) => void,
+  ) => (
+    <fieldset>
+      <legend className="mb-2.5 text-sm font-medium">{title}</legend>
+      <div className="flex flex-wrap gap-2">
+        {options.map((option) => (
+          <button
+            key={option.id}
+            type="button"
+            aria-pressed={isOn(option.id)}
+            onClick={() => onPick(option.id)}
+            className={pill(isOn(option.id))}
+          >
+            {option.label}
+          </button>
+        ))}
+      </div>
+    </fieldset>
+  );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-6 pb-20 md:px-[60px] md:pt-8 md:pb-24">
+    <div className="mx-auto max-w-[1440px] px-4 pt-4 pb-20 md:px-[60px] md:pt-8 md:pb-24">
       <div className="flex items-baseline gap-3">
-        <h1 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
+        <h1 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
           {title}
         </h1>
         <p className="text-muted text-sm" aria-live="polite">
@@ -117,30 +168,27 @@ export function ShopBrowser() {
       </div>
 
       {/* Filter bar: sticks under the header while browsing */}
-      <div className="sticky top-16 z-20 -mx-4 mt-4 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur md:top-[77px] md:-mx-[60px] md:px-[60px]">
-        <div className="flex flex-wrap items-center gap-2">
-          {/* Only the category pills scroll sideways on phones; menus stay outside so they aren't clipped */}
-          <div className="-my-1 flex max-w-full [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
-            <button
-              type="button"
-              aria-pressed={categories.length === 0}
-              onClick={() => update({ category: null })}
-              className={pill(categories.length === 0)}
-            >
-              All
-            </button>
-            {CATEGORIES.map((category) => (
-              <button
-                key={category.id}
-                type="button"
-                aria-pressed={categories.includes(category.id)}
-                onClick={() => toggle("category", categories, category.id)}
-                className={pill(categories.includes(category.id))}
-              >
-                {category.label}
-              </button>
-            ))}
-          </div>
+      <div className="sticky top-16 z-20 -mx-4 mt-3 border-b border-[#ececef] bg-white/95 px-4 py-2.5 backdrop-blur sm:mt-4 sm:py-3 md:top-[77px] md:-mx-[60px] md:px-[60px]">
+        {/* Phones: one scrolling row; everything else lives in the Filters sheet */}
+        <div className="-my-1 flex [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1 sm:hidden">
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#121214] px-3.5 text-sm"
+          >
+            <SlidersHorizontal className="size-4" />
+            Filters
+            {sheetCount > 0 && (
+              <span className="grid size-5 place-items-center rounded-full bg-[#121214] text-[11px] text-white">
+                {sheetCount}
+              </span>
+            )}
+          </button>
+          {categoryPills}
+        </div>
+
+        <div className="hidden flex-wrap items-center gap-2 sm:flex">
+          <div className="flex items-center gap-2">{categoryPills}</div>
           <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-[#d9dae0] sm:block" />
           <div className="flex flex-1 items-center gap-2">
             <FilterPopover
@@ -180,7 +228,7 @@ export function ShopBrowser() {
               initial={{ height: 0, opacity: 0 }}
               animate={{ height: "auto", opacity: 1 }}
               exit={{ height: 0, opacity: 0 }}
-              className="overflow-hidden"
+              className="hidden overflow-hidden sm:block"
             >
               <div className="flex flex-wrap items-center gap-2 pt-3">
                 {chips.map((chip) => (
@@ -273,6 +321,87 @@ export function ShopBrowser() {
           </button>
         </nav>
       )}
+
+      {/* Phone filter sheet */}
+      <AnimatePresence>
+        {sheetOpen && (
+          <motion.div
+            className="fixed inset-0 z-[60] sm:hidden"
+            initial="closed"
+            animate="open"
+            exit="closed"
+            variants={{ open: {}, closed: { transition: { when: "afterChildren" } } }}
+          >
+            <motion.div
+              variants={{ open: { opacity: 1 }, closed: { opacity: 0 } }}
+              transition={{ duration: 0.3 }}
+              className="bg-ink/40 absolute inset-0"
+              onClick={() => setSheetOpen(false)}
+            />
+            <motion.div
+              role="dialog"
+              aria-label="Filters"
+              variants={{ open: { y: 0 }, closed: { y: "100%" } }}
+              transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
+              className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-2xl bg-white"
+            >
+              <div className="flex items-center justify-between border-b border-[#ececef] px-5 py-4">
+                <h2 className="font-display text-lg font-bold">Filter &amp; sort</h2>
+                <button
+                  type="button"
+                  aria-label="Close filters"
+                  onClick={() => setSheetOpen(false)}
+                  className="p-1"
+                >
+                  <X className="size-6" strokeWidth={1.5} />
+                </button>
+              </div>
+              <div className="space-y-6 overflow-y-auto px-5 py-5">
+                {sheetGroup(
+                  "Sort by",
+                  SORTS,
+                  (id) => id === sort,
+                  (id) => update({ sort: id === "best-selling" ? null : id }),
+                )}
+                {sheetGroup(
+                  "Product",
+                  PRODUCT_TYPES,
+                  (id) => types.includes(id),
+                  (id) => toggle("type", types, id),
+                )}
+                {sheetGroup(
+                  "Size",
+                  SIZE_OPTIONS,
+                  (id) => sizes.includes(id),
+                  (id) => toggle("size", sizes, id),
+                )}
+                {sheetGroup(
+                  "Collection",
+                  COLLECTIONS,
+                  (id) => id === collection,
+                  (id) => update({ collection: collection === id ? null : id }),
+                )}
+              </div>
+              <div className="flex gap-3 border-t border-[#ececef] px-5 py-4">
+                <button
+                  type="button"
+                  onClick={clearAll}
+                  className="h-12 flex-1 rounded-lg border border-[#121214] text-sm font-medium"
+                >
+                  Clear all
+                </button>
+                <button
+                  type="button"
+                  onClick={() => setSheetOpen(false)}
+                  className="bg-brand h-12 flex-[2] rounded-lg text-sm font-medium text-white"
+                >
+                  Show {results.length} {results.length === 1 ? "product" : "products"}
+                </button>
+              </div>
+            </motion.div>
+          </motion.div>
+        )}
+      </AnimatePresence>
     </div>
   );
 }

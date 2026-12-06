@@ -65,10 +65,10 @@ export function ProductDetail({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1440px] gap-8 px-4 pt-6 md:px-[60px] md:pt-7 lg:grid-cols-[744fr_514fr] lg:gap-[62px]">
-      {/* Gallery */}
-      <div>
-        <div className="relative aspect-[4/5] overflow-hidden bg-[#f2f0ee] sm:aspect-[744/633]">
+    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-6 md:px-[60px] md:pt-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
+      {/* Gallery: thumbnails down the side on desktop, under the photo on phones */}
+      <div className="flex flex-col gap-3 lg:flex-row-reverse">
+        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f2f0ee] lg:max-h-[calc(100vh-140px)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={mainImage}
@@ -83,14 +83,14 @@ export function ProductDetail({ product }: { product: Product }) {
                 alt={`${product.name} in ${colour.name}`}
                 fill
                 priority
-                sizes="(min-width: 1024px) 52vw, 100vw"
-                className="object-cover object-[50%_35%]"
+                sizes="(min-width: 1024px) 560px, 100vw"
+                className="object-cover object-top"
               />
             </motion.div>
           </AnimatePresence>
         </div>
         {gallery.length > 1 && (
-          <div className="mt-4 grid grid-cols-5 gap-2 md:gap-4">
+          <div className="grid grid-cols-5 gap-2 lg:flex lg:w-[72px] lg:shrink-0 lg:flex-col">
             {gallery.slice(0, 5).map((image, i) => (
               <button
                 key={image}
@@ -108,30 +108,32 @@ export function ProductDetail({ product }: { product: Product }) {
                   }
                 }}
                 className={cn(
-                  "relative aspect-[136/116] overflow-hidden bg-[#c9c9cc] ring-offset-2 transition",
+                  "relative aspect-[4/5] overflow-hidden bg-[#ececee] ring-offset-2 transition",
                   image === mainImage ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
                 )}
               >
-                <Image src={image} alt="" fill sizes="136px" className="object-contain" />
+                <Image src={image} alt="" fill sizes="80px" className="object-cover object-top" />
               </button>
             ))}
           </div>
         )}
       </div>
 
-      {/* Details */}
-      <div>
-        <p className="text-[#56565f]">{CATEGORIES.find((c) => c.id === product.category)?.label}</p>
-        <h1 className="font-display mt-3 text-[clamp(1.6rem,2.4vw,2rem)] leading-tight font-bold text-[#3a3a40] uppercase">
+      {/* Details: stays in view beside the photo */}
+      <div className="lg:sticky lg:top-[110px] lg:self-start">
+        <p className="text-sm text-[#56565f]">
+          {CATEGORIES.find((c) => c.id === product.category)?.label}
+        </p>
+        <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3a3a40] uppercase">
           {product.name}
         </h1>
-        <p className="mt-2 text-2xl text-[#3a3a40]">{formatNaira(product.price)}</p>
+        <p className="mt-1.5 text-xl text-[#3a3a40]">{formatNaira(product.price)}</p>
 
-        <fieldset className="mt-8">
-          <legend className="text-xl text-[#56565f]">
-            Colour <span className="text-base text-[#9a9cab]">— {colour.name}</span>
+        <fieldset className="mt-6">
+          <legend className="text-sm text-[#56565f]">
+            Colour <span className="text-[#9a9cab]">— {colour.name}</span>
           </legend>
-          <div className="mt-3 flex gap-3">
+          <div className="mt-2 flex gap-2">
             {product.colours.map((option) => (
               <button
                 key={option.name}
@@ -143,14 +145,14 @@ export function ProductDetail({ product }: { product: Product }) {
                   setActiveImage(0);
                 }}
                 className={cn(
-                  "grid size-[44px] place-items-center rounded-full border transition",
+                  "grid size-9 place-items-center rounded-full border transition",
                   option.name === colour.name
                     ? "border-[#121214]"
                     : "border-transparent hover:border-[#c9cbd4]",
                 )}
               >
                 <span
-                  className="size-[30px] rounded-full ring-1 ring-black/10"
+                  className="size-6 rounded-full ring-1 ring-black/10"
                   style={{ backgroundColor: option.hex }}
                 />
               </button>
@@ -158,9 +160,9 @@ export function ProductDetail({ product }: { product: Product }) {
           </div>
         </fieldset>
 
-        <fieldset id="size-picker" className="mt-7">
-          <legend className="text-xl text-[#56565f]">Size</legend>
-          <div className="mt-3 grid grid-cols-5 gap-2 md:gap-7">
+        <fieldset id="size-picker" className="mt-5">
+          <legend className="text-sm text-[#56565f]">Size</legend>
+          <div className="mt-2 grid grid-cols-5 gap-2">
             {SIZES.map((option) => {
               const available = product.inStock.includes(option);
               const selected = size === option;
@@ -176,26 +178,13 @@ export function ProductDetail({ product }: { product: Product }) {
                     setSizeError(false);
                   }}
                   className={cn(
-                    "flex h-[46px] items-center justify-center gap-2 border text-base transition",
+                    "flex h-10 items-center justify-center rounded-lg border text-sm transition",
                     available
                       ? "border-[#c9cbd4] hover:border-[#121214]"
                       : "cursor-not-allowed border-[#e4e5ea] text-[#c9cbd4] line-through",
                     selected && "border-[#121214] bg-[#121214] text-white",
                   )}
                 >
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "hidden size-[18px] place-items-center rounded-full border sm:grid",
-                      selected
-                        ? "border-white"
-                        : available
-                          ? "border-[#121214]"
-                          : "border-[#e4e5ea]",
-                    )}
-                  >
-                    {selected && <span className="size-2 rounded-full bg-white" />}
-                  </span>
                   {option}
                 </button>
               );
@@ -216,16 +205,16 @@ export function ProductDetail({ product }: { product: Product }) {
           </AnimatePresence>
         </fieldset>
 
-        <div className="mt-6 flex gap-3">
+        <div className="mt-5 flex gap-2">
           <QuantityStepper
             value={quantity}
             onChange={setQuantity}
-            className="w-[75px] shrink-0 border-[#121214] px-0 text-sm"
+            className="h-11 w-[92px] shrink-0 rounded-lg border-[#c9cbd4] px-0 text-sm"
           />
           <button
             type="button"
             onClick={addToBag}
-            className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#121214] text-base transition-colors hover:bg-[#121214] hover:text-white"
+            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#121214] text-sm font-medium transition-colors hover:bg-[#121214] hover:text-white"
           >
             Add to cart <Plus className="size-4" />
           </button>
@@ -233,16 +222,16 @@ export function ProductDetail({ product }: { product: Product }) {
         <button
           type="button"
           onClick={buyNow}
-          className="bg-brand mt-3 h-[46px] w-full rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6]"
+          className="bg-brand mt-2 h-11 w-full rounded-lg text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6]"
         >
           Buy it now
         </button>
 
-        <div className="mt-10">
+        <div className="mt-8">
           <div
             role="tablist"
             aria-label="Product information"
-            className="flex gap-6 border-b border-[#e4e5ea] text-[15px] md:gap-[72px]"
+            className="flex gap-6 border-b border-[#e4e5ea] text-sm"
           >
             {TABS.map((name) => (
               <button
