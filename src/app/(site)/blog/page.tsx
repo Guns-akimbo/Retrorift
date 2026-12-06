@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import { PageTitle } from "@/components/pages/page-heroes";
 import { FramedPhoto } from "@/components/pages/framed-photo";
 import { PostCard } from "@/components/pages/post-card";
@@ -7,7 +8,12 @@ import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 import { POSTS } from "@/data/blog";
 
-export const metadata: Metadata = { title: "The Blog | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "The Blog",
+  description:
+    "Style notes, wardrobe advice and stories from Retrorift, the Lagos streetwear brand.",
+  path: "/blog",
+});
 
 export default function BlogPage() {
   // The design features the wardrobe article; the rest go in the grid below it.

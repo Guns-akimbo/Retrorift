@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import { PageTitle } from "@/components/pages/page-heroes";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Our Story | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Our Story",
+  description:
+    "Meet Retrorift, the Lagos streetwear brand for people who dress to be seen: who we are, what we make and why.",
+  path: "/our-story",
+});
 
 // CONFIRM: names, roles and photos are the Figma placeholders until the founders send theirs.
 const FOUNDERS = [

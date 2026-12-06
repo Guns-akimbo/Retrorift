@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/img";
 
 // Full-width photo with the thin purple inset frame used on the Blog, Blog Details and
 // Sustainability designs (1440 × 722 in Figma).

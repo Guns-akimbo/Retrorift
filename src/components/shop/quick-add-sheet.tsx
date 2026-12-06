@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
@@ -30,12 +30,15 @@ export function QuickAddSheet({
   const colour = product.colours[colourIndex] ?? product.colours[0];
 
   // Start fresh each time the sheet opens, on the colour the shopper was looking at
-  useEffect(() => {
-    if (!open) return;
-    setColourIndex(initialColour);
-    setSize(null);
-    setQuantity(1);
-  }, [open, initialColour]);
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setColourIndex(initialColour);
+      setSize(null);
+      setQuantity(1);
+    }
+  }
 
   return (
     <AnimatePresence>

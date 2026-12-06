@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { ArrowRight } from "lucide-react";
 import type { Post } from "@/data/blog";

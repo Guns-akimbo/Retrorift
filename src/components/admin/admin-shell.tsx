@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
@@ -111,7 +111,12 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       if (!kickedOut.current) router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
     } else if (partnerAtHome) router.replace(HOME_FOR.partner);
   }, [hydrated, session, partnerBlocked, partnerAtHome, signOut, router, pathname]);
-  useEffect(() => setMenuOpen(false), [pathname]);
+  // Close the phone menu when the page changes
+  const [menuPath, setMenuPath] = useState(pathname);
+  if (menuPath !== pathname) {
+    setMenuPath(pathname);
+    setMenuOpen(false);
+  }
   useEffect(() => {
     if (!menuOpen) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);

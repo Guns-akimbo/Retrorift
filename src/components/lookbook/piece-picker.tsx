@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Search, X } from "lucide-react";
@@ -32,10 +32,17 @@ export function PiecePicker({
   const [type, setType] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
+  // Fresh search each time the picker opens
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setQuery("");
+      setType(null);
+    }
+  }
   useEffect(() => {
     if (!open) return;
-    setQuery("");
-    setType(null);
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
     document.addEventListener("keydown", onKey);
     const focus = setTimeout(() => inputRef.current?.focus(), 50);

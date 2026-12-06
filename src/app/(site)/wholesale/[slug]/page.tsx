@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
+import { formatNaira } from "@/data/catalog";
 import { notFound } from "next/navigation";
 import { BackLink } from "@/components/pages/back-link";
 import { WHOLESALE_PRODUCTS, getWholesaleProduct } from "@/data/wholesale";
@@ -14,7 +16,14 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const product = getWholesaleProduct((await params).slug);
-  return product ? { title: `${product.name} – Wholesale | Retrorift` } : {};
+  if (!product) return { title: "Product not found", robots: { index: false } };
+  return pageMetadata({
+    title: `${product.name}, wholesale from ${formatNaira(product.pricePerPiece)}/piece`,
+    description: `Buy ${product.name} in bulk: minimum ${product.moq} pieces, mix ${product.designs.length > 1 ? `${product.designs.length} designs and ` : ""}sizes, with volume pricing. ${product.description}`,
+    path: `/wholesale/${product.slug}`,
+    image: product.designs[0].image,
+    imageAlt: `${product.name} wholesale`,
+  });
 }
 
 export default async function WholesaleProductPage({ params }: Params) {

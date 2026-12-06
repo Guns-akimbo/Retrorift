@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import { Reveal } from "@/components/ui/reveal";
 
 // The three page-top styles used across the Figma pages.

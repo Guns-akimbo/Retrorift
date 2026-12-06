@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { COLLECTIONS, PRODUCTS, sortProducts } from "@/data/catalog";
 import { ProductCard } from "@/components/shop/product-card";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Collections | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Collections",
+  description:
+    "Browse Retrorift collections, from the End of the Year drop and the Cozy Collection to our Limited Edition pieces.",
+  path: "/collections",
+});
 
 // Figma "Collections" (698:9737): hero with the clothes rail, then one block per collection.
 export default function CollectionsPage() {

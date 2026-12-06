@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useMemo, useState } from "react";
 import {
@@ -36,9 +36,10 @@ export function Overview() {
   const name = useAdmin((s) => s.session?.name ?? "");
   const [range, setRange] = useState<(typeof RANGES)[number]["id"]>(7);
   // Mock data is dated around this point; real data uses "now"
+  const [loadedAt] = useState(() => Date.now());
   const now = useMemo(
-    () => Math.max(Date.now(), ...orders.map((o) => Date.parse(o.placedAt))),
-    [orders],
+    () => Math.max(loadedAt, ...orders.map((o) => Date.parse(o.placedAt))),
+    [orders, loadedAt],
   );
 
   const within = (o: AdminOrder, from: number, to: number) => {

@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/img";
 
 /** Split screen for sign-in pages: brand panel on the left, form on the right. */
 export function AuthLayout({ children }: { children: React.ReactNode }) {

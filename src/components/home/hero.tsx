@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import { motion } from "motion/react";
 
 const EASE = [0.22, 1, 0.36, 1] as const;
@@ -27,15 +27,20 @@ export function Hero() {
     "No basic fits. No playing safe. Just streetwear made for those who know how to show up and stand out.";
 
   return (
-    <section aria-label="Dress like you mean it" className="overflow-hidden">
+    <section aria-labelledby="home-title" className="overflow-hidden">
+      {/* One heading for search engines and screen readers; the styled lines below are visual */}
+      <h1 id="home-title" className="sr-only">
+        Retrorift: Lagos streetwear. Dress like you mean it.
+      </h1>
       {/* Desktop and tablet */}
       <div className="relative mx-auto hidden aspect-[1440/1236] max-w-[1440px] md:block">
-        <motion.h1
+        <motion.p
+          aria-hidden
           {...rise(0)}
           className="font-display absolute top-[2.6%] left-[5.56%] z-20 text-[min(4.5vw,65px)] leading-[1.07] font-extrabold tracking-[-0.01em] uppercase"
         >
           {headline}
-        </motion.h1>
+        </motion.p>
 
         <motion.div
           {...rise(0.15)}
@@ -75,12 +80,13 @@ export function Hero() {
 
       {/* Phones */}
       <div className="px-4 pt-6 pb-4 md:hidden">
-        <motion.h1
+        <motion.p
+          aria-hidden
           {...rise(0)}
           className="font-display text-[clamp(2.25rem,11vw,3.25rem)] leading-[1.05] font-extrabold uppercase"
         >
           {headline}
-        </motion.h1>
+        </motion.p>
         <div className="relative mt-4 aspect-[4/5]">
           <motion.div
             {...rise(0.15)}

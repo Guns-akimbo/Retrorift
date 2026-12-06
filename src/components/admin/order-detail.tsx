@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useState } from "react";
 import { ArrowLeft, Check, Copy, Mail, MapPin, Phone, Truck, UserRound } from "lucide-react";

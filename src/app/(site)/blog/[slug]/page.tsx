@@ -1,5 +1,8 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata, absoluteUrl, SITE } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { breadcrumbSchema } from "@/lib/schema";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/components/pages/post-card";
@@ -15,7 +18,19 @@ export function generateStaticParams() {
 
 export async function generateMetadata({ params }: Params): Promise<Metadata> {
   const post = getPost((await params).slug);
-  return post ? { title: `${post.title} | Retrorift`, description: post.excerpt } : {};
+  if (!post) return { title: "Article not found", robots: { index: false } };
+  return {
+    ...pageMetadata({
+      title: post.title,
+      description:
+        post.excerpt.length > 160 ? `${post.excerpt.slice(0, 157).trimEnd()}…` : post.excerpt,
+      path: `/blog/${post.slug}`,
+      image: post.image,
+      imageAlt: post.imageAlt,
+      type: "article",
+    }),
+    authors: [{ name: SITE.name }],
+  };
 }
 
 function BodyBlock({ block }: { block: Block }) {
@@ -50,8 +65,31 @@ export default async function BlogPostPage({ params }: Params) {
   if (!post) notFound();
   const next = POSTS.filter((other) => other.slug !== post.slug).slice(0, 3);
 
+  const articleSchema = {
+    "@context": "https://schema.org",
+    "@type": "BlogPosting",
+    headline: post.title,
+    description: post.excerpt,
+    image: [absoluteUrl(post.image)],
+    datePublished: post.date,
+    dateModified: post.date,
+    mainEntityOfPage: absoluteUrl(`/blog/${post.slug}`),
+    author: { "@type": "Organization", name: SITE.name, url: SITE.url },
+    publisher: { "@id": absoluteUrl("/#organization") },
+  };
+
   return (
     <div className="bg-mist pb-20 md:pb-[100px]">
+      <JsonLd
+        data={[
+          articleSchema,
+          breadcrumbSchema([
+            { name: "Home", path: "/" },
+            { name: "Blog", path: "/blog" },
+            { name: post.title, path: `/blog/${post.slug}` },
+          ]),
+        ]}
+      />
       <header className="mx-auto max-w-[1440px] px-4 pt-10 pb-8 md:px-[60px]">
         <Link href="/blog" className="text-muted hover:text-brand text-sm">
           ← The Blog

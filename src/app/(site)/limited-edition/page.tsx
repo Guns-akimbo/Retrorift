@@ -1,15 +1,20 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import { Suspense } from "react";
 import { PRODUCTS } from "@/data/catalog";
 import { ShopBrowser } from "@/components/shop/shop-browser";
+import { ShopFallback } from "@/components/shop/shop-fallback";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
-  title: "Limited Edition | Retrorift",
+export const metadata: Metadata = pageMetadata({
+  title: "Limited Edition",
   description:
-    "No basic fits. No playing safe. Just streetwear made for those who know how to show up and stand out.",
-};
+    "Our premium wears. No basic fits, no playing safe: limited Retrorift streetwear for those who know how to show up and stand out.",
+  path: "/limited-edition",
+  image: "/images/limited/hero.png",
+  imageAlt: "Two models in black Retrorift hoodies and caps",
+});
 
 const LIMITED = PRODUCTS.filter((product) => product.limited);
 
@@ -44,7 +49,9 @@ export default function LimitedEditionPage() {
       </section>
 
       <div className="pt-6 md:pt-14">
-        <Suspense>
+        <Suspense
+          fallback={<ShopFallback products={LIMITED} title="Our Exclusive offers" heading="h2" />}
+        >
           <ShopBrowser products={LIMITED} title="Our Exclusive offers" heading="h2" />
         </Suspense>
       </div>

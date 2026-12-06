@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { usePathname } from "next/navigation";
@@ -42,9 +42,10 @@ export function WelcomeOffer() {
   const dialogRef = useRef<HTMLDivElement>(null);
   useFocusTrap(dialogRef, open);
 
+  const [loadedAt] = useState(() => Date.now());
   const snoozed =
     !!popupDismissedAt &&
-    Date.now() - new Date(popupDismissedAt).getTime() < SNOOZE_DAYS * 86_400_000;
+    loadedAt - new Date(popupDismissedAt).getTime() < SNOOZE_DAYS * 86_400_000;
   const quiet = QUIET_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
   // The offer is for first orders, so people who already ordered here aren't asked
   const hasOrdered = useOrders((s) => s.orders.some((o) => o.kind !== "wholesale"));
@@ -95,9 +96,7 @@ export function WelcomeOffer() {
   }, [open, close]);
 
   // Close if the bag opens on top
-  useEffect(() => {
-    if (bagOpen && open) setOpen(false);
-  }, [bagOpen, open]);
+  if (bagOpen && open) setOpen(false);
 
   const submit = (e: React.FormEvent) => {
     e.preventDefault();

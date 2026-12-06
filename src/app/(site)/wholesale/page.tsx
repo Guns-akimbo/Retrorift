@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import { BadgePercent, Layers, PackageCheck, Truck } from "lucide-react";
 import { TIERS, WHOLESALE_PRODUCTS } from "@/data/wholesale";
 import { WholesaleBrowser } from "@/components/wholesale/wholesale-browser";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Wholesale | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Wholesale Streetwear",
+  description:
+    "Buy Retrorift streetwear in bulk for your store: low minimum orders, mix designs and sizes, and volume pricing up to 10% off.",
+  path: "/wholesale",
+});
 
 const lowestMoq = Math.min(...WHOLESALE_PRODUCTS.map((p) => p.moq));
 

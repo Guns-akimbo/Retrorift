@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { nodeText, pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
 import Link from "next/link";
 import { PatternHero } from "@/components/pages/page-heroes";
 import { Accordion, type AccordionItem } from "@/components/pages/accordion";
@@ -6,7 +8,12 @@ import { StillQuestions } from "@/components/pages/still-questions";
 import { Reveal } from "@/components/ui/reveal";
 import { POLICY } from "@/data/site";
 
-export const metadata: Metadata = { title: "FAQ | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "FAQ",
+  description:
+    "Answers to common questions about Retrorift orders, delivery across Nigeria, sizing, returns, exchanges and payments.",
+  path: "/faq",
+});
 
 const linkClass = "text-brand underline underline-offset-4";
 
@@ -106,6 +113,17 @@ const QUESTIONS: AccordionItem[] = [
 export default function FaqPage() {
   return (
     <>
+      <JsonLd
+        data={{
+          "@context": "https://schema.org",
+          "@type": "FAQPage",
+          mainEntity: QUESTIONS.map((q) => ({
+            "@type": "Question",
+            name: nodeText(q.question),
+            acceptedAnswer: { "@type": "Answer", text: nodeText(q.answer) },
+          })),
+        }}
+      />
       <PatternHero
         title="Frequently Asked Questions"
         intro="Quick answers about orders, delivery, returns and sizing."

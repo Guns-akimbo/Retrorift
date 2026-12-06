@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button-link";
 import { cn } from "@/lib/utils";

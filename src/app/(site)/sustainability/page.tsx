@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import { PatternHero } from "@/components/pages/page-heroes";
 import { FramedPhoto } from "@/components/pages/framed-photo";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Sustainability | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Sustainability",
+  description:
+    "How Retrorift thinks about sustainability: making pieces that last and buying less, but better.",
+  path: "/sustainability",
+});
 
 // Built from the Figma "Sustainability" frame (660:9432); copy is the design's text.
 // The design said "At Kai," in the third paragraph, which reads as a leftover from another

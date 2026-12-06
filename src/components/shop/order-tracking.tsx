@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { Check, Copy, Home, MapPin, Package, PackageCheck, Truck } from "lucide-react";
 import { formatNaira } from "@/data/catalog";

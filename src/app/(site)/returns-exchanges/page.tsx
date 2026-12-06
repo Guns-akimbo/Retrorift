@@ -1,10 +1,16 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { LegalDocument } from "@/components/pages/legal-document";
 import { ReturnStarter } from "@/components/pages/return-starter";
 import { LEGAL_LAST_UPDATED, RETURNS_DOC } from "@/data/legal";
 
-export const metadata: Metadata = { title: "Returns & Exchanges | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Returns & Exchanges",
+  description:
+    "How to return or exchange a Retrorift order within 7 days of delivery, and how refunds work.",
+  path: "/returns-exchanges",
+});
 
 export default function ReturnsPage() {
   return (

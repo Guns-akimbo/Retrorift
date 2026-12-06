@@ -49,11 +49,14 @@ export function Combobox({
   useEffect(() => {
     if (!open) return;
     const onPointer = (event: PointerEvent) => {
-      if (!wrapper.current?.contains(event.target as Node)) close();
+      if (!wrapper.current?.contains(event.target as Node)) {
+        setOpen(false);
+        setQuery("");
+      }
     };
     document.addEventListener("pointerdown", onPointer);
     return () => document.removeEventListener("pointerdown", onPointer);
-  });
+  }, [open]);
 
   useEffect(() => {
     list.current

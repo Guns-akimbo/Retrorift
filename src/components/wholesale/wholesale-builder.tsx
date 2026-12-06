@@ -1,8 +1,8 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
-import { useEffect, useMemo, useRef, useState } from "react";
+import { useMemo, useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Sparkles } from "lucide-react";
@@ -33,17 +33,18 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
   const [grid, setGrid] = useState<Breakdown>({});
 
   // Once the saved order has loaded from the browser, open the builder on it (edit mode)
-  const loaded = useRef(false);
-  useEffect(() => {
-    if (!hydrated || loaded.current) return;
-    loaded.current = true;
-    if (!saved) return;
-    const savedDesigns = Object.keys(saved).filter((d) => piecesIn({ [d]: saved[d] }) > 0);
-    if (!savedDesigns.length) return;
-    setMode(savedDesigns.length > 1 ? "mixed" : "single");
-    setDesigns(savedDesigns);
-    setGrid(saved);
-  }, [hydrated, saved]);
+  const [loaded, setLoaded] = useState(false);
+  if (hydrated && !loaded) {
+    setLoaded(true);
+    const savedDesigns = saved
+      ? Object.keys(saved).filter((d) => piecesIn({ [d]: saved[d] }) > 0)
+      : [];
+    if (saved && savedDesigns.length) {
+      setMode(savedDesigns.length > 1 ? "mixed" : "single");
+      setDesigns(savedDesigns);
+      setGrid(saved);
+    }
+  }
   const [tab, setTab] = useState<(typeof TABS)[number]>("Product Details");
   const [activeImage, setActiveImage] = useState(0);
 

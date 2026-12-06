@@ -1,9 +1,15 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { PatternHero } from "@/components/pages/page-heroes";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Shipping, Deliveries & Pick Ups | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Shipping, Deliveries & Pick Ups",
+  description:
+    "Retrorift delivery times and fees: same-day or next-day in Lagos, 3–5 working days across the rest of Nigeria, and store pick-up.",
+  path: "/shipping-details",
+});
 
 // Built from the Figma "Shipping Details" frame (662:10538) with the design's copy.
 // Fixed slips in the design text: "M.O.T is not responsible" → "Retrorift is not responsible",

@@ -1,3 +1,5 @@
+import type { Metadata } from "next";
+import { pageMetadata, SITE } from "@/lib/seo";
 import { Hero } from "@/components/home/hero";
 import { SectionIntro } from "@/components/home/section-intro";
 import { ImageTile } from "@/components/home/image-tile";
@@ -12,6 +14,16 @@ import { DECEMBER_COLLECTION, NEW_DROPS } from "@/data/home";
 
 // Section spacing follows the 1440 px Figma frame; phones use tighter gaps.
 const container = "mx-auto max-w-[1440px] px-4 md:px-[60px]";
+
+export const metadata: Metadata = {
+  ...pageMetadata({
+    title: `${SITE.name}: Lagos streetwear. ${SITE.tagline}`,
+    description: SITE.description,
+    path: "/",
+  }),
+  // The home page shows the full title, not "… | Retrorift"
+  title: { absolute: `${SITE.name}: Lagos streetwear. ${SITE.tagline}` },
+};
 
 export default function Home() {
   return (

@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { toast } from "sonner";

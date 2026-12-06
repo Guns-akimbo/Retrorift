@@ -1,15 +1,24 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import { JsonLd } from "@/components/seo/json-ld";
+import { storeSchema } from "@/lib/schema";
+import Image from "@/components/ui/img";
 import { ExternalLink } from "lucide-react";
 import { PhotoHero } from "@/components/pages/page-heroes";
 import { Reveal } from "@/components/ui/reveal";
 import { STORE } from "@/data/site";
 
-export const metadata: Metadata = { title: "Store Locator | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Store Locator",
+  description:
+    "Visit the Retrorift store at Landmark Towers, Victoria Island Annex, Lagos. Opening hours, directions and how to reach us.",
+  path: "/store-locator",
+});
 
 export default function StoreLocatorPage() {
   return (
     <>
+      <JsonLd data={storeSchema()} />
       <PhotoHero
         title="Store Locator"
         intro="We'd love to see you in store."

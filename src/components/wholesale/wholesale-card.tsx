@@ -1,4 +1,4 @@
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { formatNaira } from "@/data/catalog";
 import type { WholesaleProduct } from "@/data/wholesale";

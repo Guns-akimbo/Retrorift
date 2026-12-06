@@ -2,7 +2,7 @@ import { NextResponse, type NextRequest } from "next/server";
 
 // admin.<domain> serves the back office: "/" there maps to /admin. On the shop domain, /admin
 // is sent to the subdomain once ADMIN_HOST is set (e.g. ADMIN_HOST=admin.retrorift.com).
-export function middleware(request: NextRequest) {
+export function proxy(request: NextRequest) {
   const host = request.headers.get("host") ?? "";
   const { pathname, search } = request.nextUrl;
   const adminHost = process.env.ADMIN_HOST;

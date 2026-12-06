@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { Mail, MapPin } from "lucide-react";
 import { PhotoHero } from "@/components/pages/page-heroes";
 import { ContactForm } from "@/components/pages/contact-form";
 import { Reveal } from "@/components/ui/reveal";
 import { STORE } from "@/data/site";
 
-export const metadata: Metadata = { title: "Contact Us | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Contact Us",
+  description:
+    "Get in touch with Retrorift about an order, a return, wholesale or anything else. Send us a message and we'll reply.",
+  path: "/contact-us",
+});
 
 function InfoCard({
   icon: Icon,

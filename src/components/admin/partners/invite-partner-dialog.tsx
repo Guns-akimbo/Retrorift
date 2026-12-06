@@ -42,11 +42,17 @@ export function InvitePartnerDialog({ open, onClose }: { open: boolean; onClose:
   });
   const dialogRef = useRef<HTMLFormElement>(null);
   useFocusTrap(dialogRef, open);
-  // Reset only when the dialog opens, not on every parent re-render
+  // Start empty each time the dialog opens, not on every parent re-render
+  const [wasOpen, setWasOpen] = useState(open);
+  if (open !== wasOpen) {
+    setWasOpen(open);
+    if (open) {
+      setValues(EMPTY);
+      setErrors({});
+    }
+  }
   useEffect(() => {
     if (!open) return;
-    setValues(EMPTY);
-    setErrors({});
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);

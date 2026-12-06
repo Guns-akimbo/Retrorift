@@ -1,6 +1,6 @@
 "use client";
 
-import Image from "next/image";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { motion } from "motion/react";
 import { Reveal } from "@/components/ui/reveal";

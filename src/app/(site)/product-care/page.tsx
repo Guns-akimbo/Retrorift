@@ -1,11 +1,17 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import { Archive, Droplets, Flame, Layers, RotateCcw, Wind } from "lucide-react";
 import { PageTitle } from "@/components/pages/page-heroes";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = { title: "Product Care | Retrorift" };
+export const metadata: Metadata = pageMetadata({
+  title: "Product Care",
+  description:
+    "How to wash, dry and store your Retrorift pieces so they keep their colour and shape for longer.",
+  path: "/product-care",
+});
 
 const TIPS = [
   {

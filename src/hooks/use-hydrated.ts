@@ -1,10 +1,15 @@
-"use client";
+import { useSyncExternalStore } from "react";
 
-import { useEffect, useState } from "react";
+const subscribe = () => () => {};
 
-/** True after the first client render; use before showing data saved in the browser. */
+/**
+ * False during the server render and the first client render, true afterwards. Use it before
+ * showing anything read from browser storage, so server and client HTML match.
+ */
 export function useHydrated() {
-  const [hydrated, setHydrated] = useState(false);
-  useEffect(() => setHydrated(true), []);
-  return hydrated;
+  return useSyncExternalStore(
+    subscribe,
+    () => true,
+    () => false,
+  );
 }

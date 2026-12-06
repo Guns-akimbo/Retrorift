@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
-import Image from "next/image";
+import { pageMetadata } from "@/lib/seo";
+import Image from "@/components/ui/img";
 import Link from "next/link";
 import { ArrowUpRight } from "lucide-react";
 import { GALLERY, THREE_STYLES_IMAGE } from "@/data/lookbook";
@@ -8,10 +9,14 @@ import { LookBuilder } from "@/components/lookbook/look-builder";
 import { PatternBand } from "@/components/home/newsletter";
 import { Reveal } from "@/components/ui/reveal";
 
-export const metadata: Metadata = {
-  title: "Lookbook | Retrorift",
-  description: "Explore different ways to style our pieces and discover new outfit combinations.",
-};
+export const metadata: Metadata = pageMetadata({
+  title: "Lookbook",
+  description:
+    "Shop the style: see how Retrorift pieces work together, try sweatshirt colours on, and generate or build a full outfit.",
+  path: "/lookbook",
+  image: "/images/lookbook/three-styles.webp",
+  imageAlt: "One grey sweatshirt styled three ways",
+});
 
 // Figma "Look Book" (776:11714): try-on hero, style gallery, look builder, one piece three styles.
 export default function LookbookPage() {
