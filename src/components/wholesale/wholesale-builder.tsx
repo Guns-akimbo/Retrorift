@@ -1,0 +1,524 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect, useMemo, useRef, useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Sparkles } from "lucide-react";
+import { toast } from "sonner";
+import { CATEGORIES, SIZES, formatNaira, type Size } from "@/data/catalog";
+import { POLICY } from "@/data/site";
+import { TIERS, nextTier, tierFor, unitPrice, type WholesaleProduct } from "@/data/wholesale";
+import { piecesIn, useWholesale, type Breakdown } from "@/store/wholesale";
+import { useHydrated } from "@/hooks/use-hydrated";
+import { cn } from "@/lib/utils";
+
+const TABS = ["Product Details", "Size Guide", "Shipping & Returns"] as const;
+
+/**
+ * Figma "Wholesale Product detail page" (146:2262), with the quantity logic made explicit:
+ * pick one design or several, then enter pieces per size in a grid. The total must reach the
+ * product's minimum order quantity (MOQ); the per-piece price drops at the volume tiers.
+ */
+export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
+  const router = useRouter();
+  const hydrated = useHydrated();
+  const saved = useWholesale((state) => state.items[product.slug]);
+  const setItem = useWholesale((state) => state.setItem);
+  const removeItem = useWholesale((state) => state.remove);
+
+  const [mode, setMode] = useState<"single" | "mixed">("single");
+  const [designs, setDesigns] = useState<string[]>([product.designs[0].name]);
+  const [grid, setGrid] = useState<Breakdown>({});
+
+  // Once the saved order has loaded from the browser, open the builder on it (edit mode)
+  const loaded = useRef(false);
+  useEffect(() => {
+    if (!hydrated || loaded.current) return;
+    loaded.current = true;
+    if (!saved) return;
+    const savedDesigns = Object.keys(saved).filter((d) => piecesIn({ [d]: saved[d] }) > 0);
+    if (!savedDesigns.length) return;
+    setMode(savedDesigns.length > 1 ? "mixed" : "single");
+    setDesigns(savedDesigns);
+    setGrid(saved);
+  }, [hydrated, saved]);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Product Details");
+  const [activeImage, setActiveImage] = useState(0);
+
+  const inOrder = hydrated && !!saved && piecesIn(saved) > 0;
+  const designInfo = (name: string) =>
+    product.designs.find((d) => d.name === name) ?? product.designs[0];
+
+  // Only count rows for designs still selected
+  const activeGrid: Breakdown = useMemo(
+    () => Object.fromEntries(designs.map((d) => [d, grid[d] ?? {}])),
+    [designs, grid],
+  );
+  const pieces = piecesIn(activeGrid);
+  const unit = unitPrice(product, pieces);
+  const total = unit * pieces;
+  const saving = (product.pricePerPiece - unit) * pieces;
+  const meetsMoq = pieces >= product.moq;
+  const upcoming = nextTier(pieces);
+
+  const gallery = [
+    ...designs.map((d) => designInfo(d).image),
+    ...product.designs
+      .map((d) => d.image)
+      .filter((src) => !designs.some((d) => designInfo(d).image === src)),
+    ...(product.extraImages ?? []),
+  ];
+  const mainImage = gallery[Math.min(activeImage, gallery.length - 1)];
+
+  const setCell = (design: string, size: Size, value: number) =>
+    setGrid((g) => ({
+      ...g,
+      [design]: { ...g[design], [size]: Math.max(0, Math.min(9999, value || 0)) },
+    }));
+
+  const toggleDesign = (name: string) => {
+    setActiveImage(0);
+    if (mode === "single") return setDesigns([name]);
+    setDesigns((d) =>
+      d.includes(name) ? (d.length > 1 ? d.filter((x) => x !== name) : d) : [...d, name],
+    );
+  };
+
+  const switchMode = (next: "single" | "mixed") => {
+    setMode(next);
+    if (next === "single") setDesigns((d) => [d[0]]);
+  };
+
+  // Spreads the minimum order evenly across the chosen designs and sizes
+  const splitEvenly = () => {
+    const cells = designs.flatMap((d) => product.sizes.map((s) => [d, s] as const));
+    const each = Math.floor(product.moq / cells.length);
+    let remainder = product.moq - each * cells.length;
+    const next: Breakdown = {};
+    cells.forEach(([d, s]) => {
+      next[d] = { ...next[d], [s]: each + (remainder-- > 0 ? 1 : 0) };
+    });
+    setGrid(next);
+  };
+
+  const save = () => {
+    if (!meetsMoq) return false;
+    const clean: Breakdown = Object.fromEntries(
+      Object.entries(activeGrid).map(([d, sizes]) => [
+        d,
+        Object.fromEntries(Object.entries(sizes).filter(([, n]) => (n ?? 0) > 0)),
+      ]),
+    );
+    setItem(product.slug, clean);
+    return true;
+  };
+
+  return (
+    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-6 pb-10 md:px-[60px] md:pt-8 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-12">
+      {/* Gallery */}
+      <div className="flex min-w-0 flex-col gap-3 lg:flex-row-reverse lg:self-start">
+        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f2f0ee] lg:max-h-[calc(100vh-140px)]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={mainImage}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Image
+                src={mainImage}
+                alt={product.name}
+                fill
+                priority
+                sizes="(min-width: 1024px) 520px, 100vw"
+                className="object-cover object-top"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        <div className="grid grid-cols-5 gap-2 lg:flex lg:w-[72px] lg:shrink-0 lg:flex-col">
+          {gallery.slice(0, 6).map((src, i) => (
+            <button
+              key={src}
+              type="button"
+              aria-label={`View image ${i + 1}`}
+              onClick={() => setActiveImage(i)}
+              className={cn(
+                "relative aspect-[4/5] overflow-hidden bg-[#ececee] ring-offset-2",
+                src === mainImage ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
+              )}
+            >
+              <Image src={src} alt="" fill sizes="80px" className="object-cover object-top" />
+            </button>
+          ))}
+        </div>
+      </div>
+
+      {/* Order builder */}
+      {/* min-w-0 lets the size grid scroll inside its box instead of widening the page */}
+      <div className="min-w-0 lg:sticky lg:top-[100px] lg:self-start">
+        <p className="text-sm text-[#56565f]">
+          {CATEGORIES.find((c) => c.id === product.category)?.label} · Wholesale
+        </p>
+        <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3a3a40] uppercase">
+          {product.name}
+        </h1>
+        <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
+          <p className="text-xl text-[#3a3a40]">
+            {formatNaira(unit)}
+            <span className="text-sm text-[#9a9cab]">/piece</span>
+          </p>
+          {unit < product.pricePerPiece && (
+            <p className="text-sm text-[#9a9cab] line-through">
+              {formatNaira(product.pricePerPiece)}
+            </p>
+          )}
+          <span className="bg-lilac rounded-full px-2.5 py-0.5 text-xs text-[#3f2b85]">
+            Minimum {product.moq} pieces
+          </span>
+        </div>
+
+        {/* Volume tiers */}
+        <div className="mt-4 grid grid-cols-3 gap-2">
+          {TIERS.map((tier) => {
+            const on = tierFor(pieces).min === tier.min && pieces > 0;
+            return (
+              <div
+                key={tier.min}
+                className={cn(
+                  "rounded-lg border px-2.5 py-2 text-center transition-colors",
+                  on ? "border-brand bg-[#f6f2ff]" : "border-[#e4e5ea]",
+                )}
+              >
+                <p className="text-[11px] text-[#56565f]">
+                  {tier.min === 0 ? `${product.moq}+ pieces` : tier.label}
+                </p>
+                <p className="text-sm font-medium">
+                  {formatNaira(Math.round(product.pricePerPiece * (1 - tier.discount)))}
+                </p>
+              </div>
+            );
+          })}
+        </div>
+
+        {/* Designs */}
+        <fieldset className="mt-6">
+          <legend className="text-sm text-[#56565f]">Colour</legend>
+          {product.designs.length > 1 && (
+            <div
+              role="radiogroup"
+              aria-label="Order type"
+              className="mt-2 grid grid-cols-2 rounded-lg bg-[#f2f0f6] p-1 text-sm"
+            >
+              {(["single", "mixed"] as const).map((option) => (
+                <button
+                  key={option}
+                  type="button"
+                  role="radio"
+                  aria-checked={mode === option}
+                  onClick={() => switchMode(option)}
+                  className={cn(
+                    "h-9 rounded-md transition-colors",
+                    mode === option ? "bg-white font-medium shadow-sm" : "text-[#56565f]",
+                  )}
+                >
+                  {option === "single" ? "Single design" : "Mixed designs"}
+                </button>
+              ))}
+            </div>
+          )}
+          <p className="mt-3 text-xs text-[#9a9cab]">
+            {mode === "single"
+              ? "Select a colour or design"
+              : "Select every colour or design you want in this order"}
+          </p>
+          <div className="mt-2 flex flex-wrap gap-2">
+            {product.designs.map((design) => {
+              const on = designs.includes(design.name);
+              return (
+                <button
+                  key={design.name}
+                  type="button"
+                  title={design.name}
+                  aria-label={design.name}
+                  aria-pressed={on}
+                  onClick={() => toggleDesign(design.name)}
+                  className={cn(
+                    "relative size-12 overflow-hidden rounded-lg ring-offset-2 transition",
+                    on ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
+                  )}
+                >
+                  <Image
+                    src={design.image}
+                    alt=""
+                    fill
+                    sizes="48px"
+                    className="object-cover object-top"
+                  />
+                  {on && (
+                    <span className="absolute inset-0 grid place-items-center bg-black/35 text-white">
+                      <Check className="size-5" strokeWidth={3} />
+                    </span>
+                  )}
+                </button>
+              );
+            })}
+          </div>
+        </fieldset>
+
+        {/* Size × design grid */}
+        <fieldset className="mt-6 min-w-0">
+          <div className="flex items-baseline justify-between">
+            <legend className="text-sm text-[#56565f]">Pieces per size</legend>
+            <button
+              type="button"
+              onClick={splitEvenly}
+              className="text-brand flex items-center gap-1 text-xs font-medium"
+            >
+              <Sparkles className="size-3.5" /> Split {product.moq} evenly
+            </button>
+          </div>
+          <div className="mt-2 overflow-x-auto rounded-xl border border-[#e4e5ea]">
+            <table className="w-full text-sm">
+              <thead className="bg-[#f2f0f6] text-xs text-[#3f2b85]">
+                <tr>
+                  <th className="px-2 py-2 text-left font-medium sm:px-3">Design</th>
+                  {SIZES.map((size) => (
+                    <th
+                      key={size}
+                      className={cn(
+                        "px-1 py-2 font-medium",
+                        !product.sizes.includes(size) && "text-[#c9cbd4] line-through",
+                      )}
+                    >
+                      {size}
+                    </th>
+                  ))}
+                </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f0eef5]">
+                {designs.map((name) => (
+                  <tr key={name}>
+                    <td className="px-2 py-2 sm:px-3" title={name}>
+                      <div className="flex items-center gap-2">
+                        <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#f2f0ee]">
+                          <Image
+                            src={designInfo(name).image}
+                            alt=""
+                            fill
+                            sizes="32px"
+                            className="object-cover object-top"
+                          />
+                        </span>
+                        <span
+                          className="hidden max-w-[80px] truncate text-xs sm:inline"
+                          title={name}
+                        >
+                          {name}
+                        </span>
+                      </div>
+                    </td>
+                    {SIZES.map((size) => {
+                      const available = product.sizes.includes(size);
+                      return (
+                        <td key={size} className="px-1 py-2 text-center">
+                          <input
+                            type="number"
+                            inputMode="numeric"
+                            min={0}
+                            disabled={!available}
+                            aria-label={`${name}, size ${size}, pieces`}
+                            value={available ? (grid[name]?.[size] ?? "") : ""}
+                            placeholder={available ? "0" : "–"}
+                            onChange={(event) =>
+                              setCell(name, size, parseInt(event.target.value, 10))
+                            }
+                            className="focus:border-brand focus:ring-brand/15 h-9 w-12 [appearance:textfield] rounded-md border border-[#d9dae0] text-center text-sm focus:ring-4 focus:outline-none disabled:bg-[#f6f6f8] [&::-webkit-inner-spin-button]:appearance-none"
+                          />
+                        </td>
+                      );
+                    })}
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+          </div>
+        </fieldset>
+
+        {/* MOQ progress + totals */}
+        <div className="mt-5 rounded-xl bg-[#f6f4fa] p-4">
+          <div className="flex items-baseline justify-between text-sm">
+            <span className="font-medium">{pieces} pieces</span>
+            <span className={cn("text-xs", meetsMoq ? "text-green-700" : "text-[#56565f]")}>
+              {meetsMoq ? (
+                <span className="flex items-center gap-1">
+                  <Check className="size-3.5" /> Minimum reached
+                </span>
+              ) : (
+                `${product.moq - pieces} more to reach the minimum of ${product.moq}`
+              )}
+            </span>
+          </div>
+          <div className="mt-2 h-2 overflow-hidden rounded-full bg-[#e4e0ee]">
+            <motion.div
+              className={cn("h-full rounded-full", meetsMoq ? "bg-green-600" : "bg-brand")}
+              animate={{ width: `${Math.min(100, (pieces / product.moq) * 100)}%` }}
+              transition={{ duration: 0.3 }}
+            />
+          </div>
+          {meetsMoq && upcoming && (
+            <p className="mt-2 text-xs text-[#3f2b85]">
+              Add {upcoming.min - pieces} more pieces to save {Math.round(upcoming.discount * 100)}%
+              per piece.
+            </p>
+          )}
+          <div className="mt-3 flex items-baseline justify-between border-t border-[#e4e0ee] pt-3">
+            <span className="text-sm text-[#56565f]">Total</span>
+            <span className="text-right">
+              <span className="font-display text-xl font-bold text-[#3f2b85]">
+                {formatNaira(total)}
+              </span>
+              {saving > 0 && (
+                <span className="block text-xs text-green-700">You save {formatNaira(saving)}</span>
+              )}
+            </span>
+          </div>
+        </div>
+
+        <button
+          type="button"
+          disabled={!meetsMoq}
+          onClick={() => save() && router.push("/wholesale/checkout")}
+          className="bg-brand mt-4 h-12 w-full rounded-lg text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6] disabled:opacity-40"
+        >
+          Place Order
+        </button>
+        <div className="mt-2 flex gap-2">
+          <button
+            type="button"
+            disabled={!meetsMoq}
+            onClick={() => {
+              if (!save()) return;
+              toast.success(
+                inOrder
+                  ? "Wholesale order updated"
+                  : `${product.name} added to your wholesale order`,
+                {
+                  description: `${pieces} pieces · ${formatNaira(total)}`,
+                  action: {
+                    label: "Review order",
+                    onClick: () => router.push("/wholesale/checkout"),
+                  },
+                },
+              );
+            }}
+            className="h-11 flex-1 rounded-lg border border-[#121214] text-sm font-medium transition-colors hover:bg-[#121214] hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit"
+          >
+            {inOrder ? "Update wholesale order" : "Add & keep browsing"}
+          </button>
+          {inOrder && (
+            <button
+              type="button"
+              onClick={() => {
+                removeItem(product.slug);
+                setGrid({});
+                toast(`${product.name} removed from your wholesale order`);
+              }}
+              className="h-11 rounded-lg px-4 text-sm text-[#56565f] hover:text-red-600"
+            >
+              Remove
+            </button>
+          )}
+        </div>
+        {!meetsMoq && pieces === 0 && (
+          <p className="mt-2 text-center text-xs text-[#9a9cab]">
+            Enter pieces per size to place your order.
+          </p>
+        )}
+
+        {/* Info tabs */}
+        <div className="mt-8">
+          <div
+            role="tablist"
+            aria-label="Product information"
+            className="flex gap-6 border-b border-[#e4e5ea] text-sm"
+          >
+            {TABS.map((name) => (
+              <button
+                key={name}
+                role="tab"
+                type="button"
+                aria-selected={tab === name}
+                onClick={() => setTab(name)}
+                className={cn(
+                  "-mb-px border-b-2 pb-2 text-[#56565f] transition-colors",
+                  tab === name
+                    ? "border-[#121214] text-[#121214]"
+                    : "border-transparent hover:text-[#121214]",
+                )}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel" className="pt-4 text-sm leading-relaxed text-[#3a3a40]">
+            {tab === "Product Details" && (
+              <>
+                <p>{product.description}</p>
+                <ul className="mt-3 space-y-1.5">
+                  {product.details.map((d) => (
+                    <li key={d} className="flex gap-2">
+                      <Check className="text-brand mt-0.5 size-4 shrink-0" /> {d}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {tab === "Size Guide" && (
+              <p>
+                Wholesale pieces use the same sizing as our retail range. See the size guide on any
+                retail product page, or{" "}
+                <Link href="/contact-us" className="text-brand underline underline-offset-4">
+                  ask us for a size sample
+                </Link>{" "}
+                before ordering in bulk.
+              </p>
+            )}
+            {tab === "Shipping & Returns" && (
+              <ul className="space-y-2">
+                <li>
+                  In-stock orders take 3–5 working days to process; large orders may take 3–7.
+                </li>
+                <li>
+                  Same-day or next-day delivery within Lagos; 3–5 working days elsewhere in Nigeria.
+                </li>
+                <li>
+                  Faulty or incorrect pieces can be returned within {POLICY.returnWindowDays} days
+                  of delivery.
+                </li>
+                <li className="flex gap-4 pt-1">
+                  <Link
+                    href="/shipping-details"
+                    className="text-brand underline underline-offset-4"
+                  >
+                    Shipping details
+                  </Link>
+                  <Link
+                    href="/returns-exchanges"
+                    className="text-brand underline underline-offset-4"
+                  >
+                    Returns policy
+                  </Link>
+                </li>
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}

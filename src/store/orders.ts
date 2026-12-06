@@ -24,6 +24,7 @@ export type Customer = {
   city: string;
   zip?: string;
   address: string;
+  business?: string;
 };
 
 export type Order = {
@@ -36,6 +37,7 @@ export type Order = {
   shipping: number;
   total: number;
   customer: Customer;
+  kind?: "retail" | "wholesale";
 };
 
 type OrdersState = {

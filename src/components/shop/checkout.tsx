@@ -10,9 +10,11 @@ import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
 import { CreditCard, Landmark, Loader2, Lock, ShoppingBag } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
-import { SHIPPING_FEES } from "@/data/site";
+import { SHIPPING_FEES, WHOLESALE_SHIPPING_FEES } from "@/data/site";
+import { getWholesaleProduct } from "@/data/wholesale";
 import { bagCount, bagSubtotal, resolveLines, useBag } from "@/store/bag";
-import { useOrders, type Customer } from "@/store/orders";
+import { useOrders, type Customer, type OrderLine } from "@/store/orders";
+import { resolveWholesale, useWholesale } from "@/store/wholesale";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { Field, fieldStyles } from "@/components/pages/field";
 import { Combobox } from "@/components/pages/combobox";
@@ -80,21 +82,38 @@ const schema = z.object({
   city: z.string().trim().min(2, "Enter your city"),
   zip: z.string().trim().max(12).optional(),
   address: z.string().trim().min(6, "Enter your street address"),
+  business: z.string().trim().max(80).optional(),
 });
 type Values = z.infer<typeof schema>;
 
-export function shippingFee(country: string, state: string) {
+export function shippingFee(country: string, state: string, fees = SHIPPING_FEES) {
   if (!country) return null;
-  if (country !== "Nigeria") return SHIPPING_FEES.international;
+  if (country !== "Nigeria") return fees.international;
   if (!state) return null;
-  return state === "Lagos" ? SHIPPING_FEES.lagos : SHIPPING_FEES.nigeria;
+  return state === "Lagos" ? fees.lagos : fees.nigeria;
 }
 
-export function Checkout() {
+type SummaryRow = {
+  key: string;
+  image: string;
+  name: string;
+  badge: number;
+  hexes: string[];
+  meta: string;
+  price: number;
+};
+
+const SIZE_ORDER = ["S", "M", "L", "XL", "2XL"];
+
+/** Retail checkout (the bag) and wholesale checkout share this form, summary and payment step. */
+export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesale" }) {
+  const isWholesale = variant === "wholesale";
   const router = useRouter();
   const hydrated = useHydrated();
   const lines = useBag((state) => state.lines);
   const clearBag = useBag((state) => state.clear);
+  const wholesaleItems = useWholesale((state) => state.items);
+  const clearWholesale = useWholesale((state) => state.clear);
   const placeOrder = useOrders((state) => state.place);
   const [step, setStep] = useState<"details" | "payment">("details");
   const [customer, setCustomer] = useState<Customer | null>(null);
@@ -116,20 +135,71 @@ export function Checkout() {
   const country = watch("country");
   const state = watch("state");
   const items = resolveLines(lines);
-  const subtotal = bagSubtotal(lines);
-  const fee = shippingFee(country, state);
-  const total = subtotal + (fee ?? 0);
+  const wholesaleLines = resolveWholesale(wholesaleItems);
+
+  const rows: SummaryRow[] = isWholesale
+    ? wholesaleLines.map((line) => {
+        const designs = Object.keys(line.breakdown).filter((d) =>
+          Object.values(line.breakdown[d]).some((n) => (n ?? 0) > 0),
+        );
+        const bySize = SIZE_ORDER.map((size) => [
+          size,
+          designs.reduce((n, d) => n + (line.breakdown[d][size as never] ?? 0), 0),
+        ]).filter(([, n]) => (n as number) > 0);
+        const info = (name: string) => line.product.designs.find((d) => d.name === name);
+        return {
+          key: line.product.slug,
+          image: info(designs[0])?.image ?? line.product.designs[0].image,
+          name: line.product.name,
+          badge: line.pieces,
+          hexes: designs.map((d) => info(d)?.hex ?? "#ccc"),
+          meta: `${designs.length > 1 ? `${designs.length} designs` : designs[0]} · ${bySize
+            .map(([size, n]) => `${size}×${n}`)
+            .join(" ")} · ${formatNaira(line.unit)}/pc`,
+          price: line.total,
+        };
+      })
+    : items.map((item) => ({
+        key: item.key,
+        image: item.colourInfo.image,
+        name: item.product.name,
+        badge: item.quantity,
+        hexes: [item.colourInfo.hex],
+        meta: `${item.colour} · Size ${item.size}`,
+        price: item.product.price * item.quantity,
+      }));
+
+  const count = isWholesale
+    ? wholesaleLines.reduce((n, line) => n + line.pieces, 0)
+    : bagCount(lines);
+  const subtotal = isWholesale
+    ? wholesaleLines.reduce((n, line) => n + line.baseTotal, 0)
+    : bagSubtotal(lines);
+  const discount = isWholesale
+    ? wholesaleLines.reduce((n, line) => n + (line.baseTotal - line.total), 0)
+    : 0;
+  const fee = shippingFee(country, state, isWholesale ? WHOLESALE_SHIPPING_FEES : SHIPPING_FEES);
+  const total = subtotal - discount + (fee ?? 0);
 
   if (!hydrated) return <div className="min-h-[60vh]" />;
 
-  if (items.length === 0) {
+  if (rows.length === 0) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
         <ShoppingBag className="text-muted size-10" strokeWidth={1.25} />
-        <h1 className="text-2xl">Your bag is empty</h1>
-        <p className="text-muted">Add something you love, then come back to check out.</p>
-        <Link href="/shop" className="bg-brand mt-2 rounded-lg px-8 py-3 text-white">
-          Shop all products
+        <h1 className="text-2xl">
+          {isWholesale ? "Your wholesale order is empty" : "Your bag is empty"}
+        </h1>
+        <p className="text-muted">
+          {isWholesale
+            ? "Pick a product, enter your pieces per size, then come back to check out."
+            : "Add something you love, then come back to check out."}
+        </p>
+        <Link
+          href={isWholesale ? "/wholesale" : "/shop"}
+          className="bg-brand mt-2 rounded-lg px-8 py-3 text-white"
+        >
+          {isWholesale ? "Browse wholesale" : "Shop all products"}
         </Link>
       </div>
     );
@@ -148,23 +218,46 @@ export function Checkout() {
     setPaying(true);
     // Test mode: no payment provider yet. Paystack or Flutterwave plugs in here.
     await new Promise((resolve) => setTimeout(resolve, 1400));
+    const orderLines: OrderLine[] = isWholesale
+      ? wholesaleLines.flatMap((line) =>
+          Object.entries(line.breakdown).flatMap(([design, sizes]) => {
+            const info = getWholesaleProduct(line.product.slug)?.designs.find(
+              (d) => d.name === design,
+            );
+            return Object.entries(sizes)
+              .filter(([, n]) => (n ?? 0) > 0)
+              .map(([size, n]) => ({
+                slug: line.product.slug,
+                name: line.product.name,
+                image: info?.image ?? line.product.designs[0].image,
+                colour: design,
+                colourHex: info?.hex ?? "#ccc",
+                size,
+                quantity: n ?? 0,
+                price: line.unit,
+              }));
+          }),
+        )
+      : items.map((item) => ({
+          slug: item.slug,
+          name: item.product.name,
+          image: item.colourInfo.image,
+          colour: item.colour,
+          colourHex: item.colourInfo.hex,
+          size: item.size,
+          quantity: item.quantity,
+          price: item.product.price,
+        }));
     const order = placeOrder({
-      lines: items.map((item) => ({
-        slug: item.slug,
-        name: item.product.name,
-        image: item.colourInfo.image,
-        colour: item.colour,
-        colourHex: item.colourInfo.hex,
-        size: item.size,
-        quantity: item.quantity,
-        price: item.product.price,
-      })),
-      subtotal,
+      lines: orderLines,
+      subtotal: subtotal - discount,
       shipping: fee,
       total,
       customer,
+      kind: variant,
     });
-    clearBag();
+    if (isWholesale) clearWholesale();
+    else clearBag();
     router.replace(`/order-complete?order=${order.trackingNumber}`);
   };
 
@@ -208,7 +301,28 @@ export function Checkout() {
               })}
               className="space-y-5"
             >
-              <h1 className="text-[32px] text-[#3a3a40]">Shipping Address</h1>
+              <div className="flex flex-wrap items-center gap-3">
+                <h1 className="text-[32px] text-[#3a3a40]">Shipping Address</h1>
+                {isWholesale && (
+                  <span className="bg-lilac rounded-full px-3 py-1 text-xs font-medium text-[#3f2b85]">
+                    Wholesale order
+                  </span>
+                )}
+              </div>
+              {isWholesale && (
+                <Field
+                  id="checkout-business"
+                  label="Business name (optional)"
+                  error={errors.business?.message}
+                >
+                  <input
+                    {...input("business")}
+                    autoComplete="organization"
+                    placeholder="Your store or company"
+                    className={fieldStyles}
+                  />
+                </Field>
+              )}
               <Field id="checkout-name" label="Name" error={errors.name?.message}>
                 <input
                   {...input("name")}
@@ -405,38 +519,41 @@ export function Checkout() {
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-xl font-bold text-[#3f2b85]">Order Summary</h2>
             <span className="text-sm text-[#56565f]">
-              {bagCount(lines)} {bagCount(lines) === 1 ? "item" : "items"}
+              {count} {isWholesale ? "pieces" : count === 1 ? "item" : "items"}
             </span>
           </div>
 
           <ul className="mt-5 max-h-[420px] space-y-3 overflow-y-auto pr-1">
-            {items.map((item) => (
-              <li key={item.key} className="flex items-center gap-3 rounded-xl bg-white p-2.5">
+            {rows.map((row) => (
+              <li key={row.key} className="flex items-center gap-3 rounded-xl bg-white p-2.5">
                 <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
                   <Image
-                    src={item.colourInfo.image}
-                    alt={item.product.name}
+                    src={row.image}
+                    alt={row.name}
                     fill
                     sizes="60px"
                     className="object-cover object-top"
                   />
-                  <span className="bg-ink absolute top-1 right-1 grid size-5 place-items-center rounded-full text-[11px] text-white">
-                    {item.quantity}
+                  <span className="bg-ink absolute top-1 right-1 grid h-5 min-w-5 place-items-center rounded-full px-1 text-[11px] text-white">
+                    {row.badge}
                   </span>
                 </div>
                 <div className="min-w-0 flex-1">
-                  <p className="truncate text-sm font-medium">{item.product.name}</p>
+                  <p className="truncate text-sm font-medium">{row.name}</p>
                   <p className="mt-1 flex items-center gap-1.5 text-xs text-[#56565f]">
-                    <span
-                      className="size-3 rounded-full ring-1 ring-black/10"
-                      style={{ backgroundColor: item.colourInfo.hex }}
-                    />
-                    {item.colour} · Size {item.size}
+                    <span className="flex shrink-0 -space-x-1">
+                      {row.hexes.map((hex, i) => (
+                        <span
+                          key={i}
+                          className="size-3 rounded-full ring-1 ring-white"
+                          style={{ backgroundColor: hex }}
+                        />
+                      ))}
+                    </span>
+                    <span className="truncate">{row.meta}</span>
                   </p>
                 </div>
-                <p className="shrink-0 text-sm font-medium">
-                  {formatNaira(item.product.price * item.quantity)}
-                </p>
+                <p className="shrink-0 text-sm font-medium">{formatNaira(row.price)}</p>
               </li>
             ))}
           </ul>
@@ -446,6 +563,12 @@ export function Checkout() {
               <dt className="text-[#56565f]">Subtotal</dt>
               <dd>{formatNaira(subtotal)}</dd>
             </div>
+            {discount > 0 && (
+              <div className="flex justify-between text-green-700">
+                <dt>Volume discount</dt>
+                <dd>−{formatNaira(discount)}</dd>
+              </div>
+            )}
             <div className="flex justify-between">
               <dt className="text-[#56565f]">Shipping</dt>
               <dd>

@@ -84,7 +84,9 @@ export function OrderTracking({ code }: { code: string }) {
           />
           <div className="relative flex flex-wrap items-start justify-between gap-4">
             <div>
-              <p className="text-sm text-white/75">Order Tracking</p>
+              <p className="text-sm text-white/75">
+                {order.kind === "wholesale" ? "Wholesale order tracking" : "Order Tracking"}
+              </p>
               <h1 className="font-display mt-1 text-2xl font-bold md:text-3xl">
                 {isDelivered ? "Delivered" : `Arriving by ${formatOrderDate(delivered)}`}
               </h1>
@@ -324,6 +326,7 @@ export function OrderTracking({ code }: { code: string }) {
               </h2>
               <address className="mt-3 text-sm leading-relaxed not-italic">
                 <span className="font-medium">{order.customer.name}</span>
+                {order.customer.business && <span> · {order.customer.business}</span>}
                 <br />
                 {order.customer.address}
                 <br />

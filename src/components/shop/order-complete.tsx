@@ -86,7 +86,7 @@ export function OrderComplete() {
           View Order Details
         </Link>
         <Link
-          href="/shop"
+          href={order.kind === "wholesale" ? "/wholesale" : "/shop"}
           className="bg-brand flex h-14 items-center justify-center rounded-lg text-2xl text-white transition-colors hover:bg-[#6a3ee6]"
         >
           Continue Shopping

@@ -30,6 +30,8 @@ export const POLICY = {
 
 // CONFIRM: delivery fees charged at checkout (Naira)
 export const SHIPPING_FEES = { lagos: 5000, nigeria: 10000, international: 25000 };
+// CONFIRM: bulk delivery fees for wholesale orders (Naira)
+export const WHOLESALE_SHIPPING_FEES = { lagos: 10000, nigeria: 20000, international: 60000 };
 
 // CONFIRM: replace with the real profile links
 export const SOCIAL_LINKS = [
