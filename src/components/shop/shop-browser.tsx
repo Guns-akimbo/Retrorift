@@ -1,9 +1,9 @@
 "use client";
 
-import { useMemo, useState } from "react";
+import { useMemo } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown, ChevronLeft, ChevronRight, SlidersHorizontal, X } from "lucide-react";
+import { ChevronLeft, ChevronRight, X } from "lucide-react";
 import {
   CATEGORIES,
   COLLECTIONS,
@@ -16,36 +16,17 @@ import {
   type SortId,
 } from "@/data/catalog";
 import { ProductCard } from "@/components/shop/product-card";
+import { FilterPopover } from "@/components/shop/filter-popover";
 import { cn } from "@/lib/utils";
 
-const PAGE_SIZE = 9;
+const PAGE_SIZE = 12;
 const list = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
-
-function Checkbox({
-  label,
-  checked,
-  onChange,
-}: {
-  label: string;
-  checked: boolean;
-  onChange: () => void;
-}) {
-  return (
-    <label className="flex cursor-pointer items-center gap-3 text-[15px]">
-      <input type="checkbox" checked={checked} onChange={onChange} className="peer sr-only" />
-      <span className="peer-focus-visible:ring-brand/40 grid size-[18px] place-items-center border border-[#9a9cab] peer-checked:border-[#121214] peer-checked:bg-[#121214] peer-focus-visible:ring-4">
-        {checked && <Check className="size-3 text-white" strokeWidth={3} />}
-      </span>
-      {label}
-    </label>
-  );
-}
+const SIZE_OPTIONS = SIZES.map((size) => ({ id: size, label: size }));
 
 export function ShopBrowser() {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
-  const [filtersOpen, setFiltersOpen] = useState(false);
 
   const categories = list(params.get("category"));
   const types = list(params.get("type"));
@@ -72,6 +53,7 @@ export function ShopBrowser() {
           ",",
         ) || null,
     });
+  const clearAll = () => router.replace(pathname, { scroll: false });
 
   const results = useMemo(() => {
     const filtered = PRODUCTS.filter(
@@ -87,246 +69,210 @@ export function ShopBrowser() {
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
   const visible = results.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
-  const activeCount = categories.length + types.length + sizes.length + (collection ? 1 : 0);
 
   const title =
     getCollection(collection ?? "")?.label ??
     (categories.length === 1 ? CATEGORIES.find((c) => c.id === categories[0])?.label : null) ??
     "All Products";
 
-  const filters = (
-    <div className="space-y-7">
-      <fieldset>
-        <legend className="mb-3 text-lg">Category</legend>
-        <div className="space-y-2.5">
-          {CATEGORIES.map((category) => (
-            <Checkbox
-              key={category.id}
-              label={category.label}
-              checked={categories.includes(category.id)}
-              onChange={() => toggle("category", categories, category.id)}
-            />
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-3 text-lg">Product</legend>
-        <div className="space-y-2.5">
-          {PRODUCT_TYPES.map((type) => (
-            <Checkbox
-              key={type.id}
-              label={type.label}
-              checked={types.includes(type.id)}
-              onChange={() => toggle("type", types, type.id)}
-            />
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-3 text-lg">Collection</legend>
-        <div className="space-y-2.5">
-          {COLLECTIONS.map((item) => (
-            <Checkbox
-              key={item.id}
-              label={item.label}
-              checked={collection === item.id}
-              onChange={() => update({ collection: collection === item.id ? null : item.id })}
-            />
-          ))}
-        </div>
-      </fieldset>
-      <fieldset>
-        <legend className="mb-3 text-lg">Size</legend>
-        <div className="flex flex-wrap gap-3">
-          {SIZES.map((size) => {
-            const on = sizes.includes(size);
-            return (
-              <button
-                key={size}
-                type="button"
-                aria-pressed={on}
-                onClick={() => toggle("size", sizes, size)}
-                className={cn(
-                  "grid h-9 min-w-9 place-items-center border px-1.5 text-sm transition-colors",
-                  on
-                    ? "border-[#121214] bg-[#121214] text-white"
-                    : "border-[#121214] hover:bg-[#f2f0f6]",
-                )}
-              >
-                {size}
-              </button>
-            );
-          })}
-        </div>
-      </fieldset>
-      {activeCount > 0 && (
-        <button
-          type="button"
-          onClick={() => router.replace(pathname, { scroll: false })}
-          className="text-brand text-sm font-medium underline underline-offset-4"
-        >
-          Clear all filters
-        </button>
-      )}
-    </div>
-  );
+  // Removable chips for everything except category (already visible as pills)
+  const chips = [
+    ...types.map((id) => ({
+      key: `type-${id}`,
+      label: PRODUCT_TYPES.find((t) => t.id === id)?.label ?? id,
+      remove: () => toggle("type", types, id),
+    })),
+    ...sizes.map((id) => ({
+      key: `size-${id}`,
+      label: `Size ${id}`,
+      remove: () => toggle("size", sizes, id),
+    })),
+    ...(collection
+      ? [
+          {
+            key: "collection",
+            label: getCollection(collection)?.label ?? collection,
+            remove: () => update({ collection: null }),
+          },
+        ]
+      : []),
+  ];
+  const anyFilter = chips.length > 0 || categories.length > 0;
+
+  const pill = (on: boolean) =>
+    cn(
+      "h-10 shrink-0 rounded-full px-5 text-sm whitespace-nowrap transition-colors",
+      on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] text-[#121214] hover:bg-[#e5dcfd]",
+    );
 
   return (
-    <div className="mx-auto grid max-w-[1440px] gap-8 px-4 pt-8 pb-20 md:px-[60px] md:pt-[37px] lg:grid-cols-[250px_1fr] lg:gap-[60px]">
-      <aside className="hidden lg:block lg:pt-[96px]">{filters}</aside>
+    <div className="mx-auto max-w-[1440px] px-4 pt-6 pb-20 md:px-[60px] md:pt-8 md:pb-24">
+      <div className="flex items-baseline gap-3">
+        <h1 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
+          {title}
+        </h1>
+        <p className="text-muted text-sm" aria-live="polite">
+          {results.length} {results.length === 1 ? "product" : "products"}
+        </p>
+      </div>
 
-      <section aria-label={title}>
-        <div className="flex flex-wrap items-end justify-between gap-4">
-          <div>
-            <h1 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
-              {title}
-            </h1>
-            <p className="text-muted mt-1 text-sm" aria-live="polite">
-              {results.length} {results.length === 1 ? "product" : "products"}
-            </p>
-          </div>
-          <div className="flex items-center gap-3">
+      {/* Filter bar: sticks under the header while browsing */}
+      <div className="sticky top-16 z-20 -mx-4 mt-4 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur md:top-[77px] md:-mx-[60px] md:px-[60px]">
+        <div className="flex flex-wrap items-center gap-2">
+          {/* Only the category pills scroll sideways on phones; menus stay outside so they aren't clipped */}
+          <div className="-my-1 flex max-w-full [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
             <button
               type="button"
-              onClick={() => setFiltersOpen(true)}
-              className="flex h-[34px] items-center gap-2 border border-[#121214] px-3 text-sm lg:hidden"
+              aria-pressed={categories.length === 0}
+              onClick={() => update({ category: null })}
+              className={pill(categories.length === 0)}
             >
-              <SlidersHorizontal className="size-4" />
-              Filters{activeCount > 0 && ` (${activeCount})`}
+              All
             </button>
-            <label className="relative flex h-[34px] items-center border border-[#121214] text-sm">
-              <span className="text-muted pl-2">Sort by:</span>
-              <select
-                value={sort}
-                onChange={(event) =>
-                  update({
-                    sort: event.target.value === "best-selling" ? null : event.target.value,
-                  })
-                }
-                className="h-full appearance-none bg-transparent pr-8 pl-1 focus:outline-none"
+            {CATEGORIES.map((category) => (
+              <button
+                key={category.id}
+                type="button"
+                aria-pressed={categories.includes(category.id)}
+                onClick={() => toggle("category", categories, category.id)}
+                className={pill(categories.includes(category.id))}
               >
-                {SORTS.map((option) => (
-                  <option key={option.id} value={option.id}>
-                    {option.label}
-                  </option>
-                ))}
-              </select>
-              <ChevronDown className="pointer-events-none absolute right-2 size-4" />
-            </label>
+                {category.label}
+              </button>
+            ))}
           </div>
+          <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-[#d9dae0] sm:block" />
+          <div className="flex flex-1 items-center gap-2">
+            <FilterPopover
+              label="Product"
+              options={PRODUCT_TYPES}
+              selected={types}
+              onToggle={(id) => toggle("type", types, id)}
+            />
+            <FilterPopover
+              label="Size"
+              options={SIZE_OPTIONS}
+              selected={sizes}
+              onToggle={(id) => toggle("size", sizes, id)}
+            />
+            <FilterPopover
+              label="Collection"
+              options={COLLECTIONS}
+              selected={collection ? [collection] : []}
+              onToggle={(id) => update({ collection: collection === id ? null : id })}
+              multiple={false}
+            />
+          </div>
+          <FilterPopover
+            label="Sort"
+            options={SORTS}
+            selected={[sort]}
+            valueLabel={SORTS.find((s) => s.id === sort)?.label}
+            onToggle={(id) => update({ sort: id === "best-selling" ? null : id })}
+            multiple={false}
+            align="right"
+          />
         </div>
 
-        {visible.length === 0 ? (
-          <div className="mt-16 flex flex-col items-center gap-3 py-16 text-center">
-            <p className="text-lg">No products match those filters.</p>
-            <button
-              type="button"
-              onClick={() => router.replace(pathname, { scroll: false })}
-              className="text-brand font-medium underline underline-offset-4"
-            >
-              Clear filters
-            </button>
-          </div>
-        ) : (
-          <motion.div
-            key={`${currentPage}-${params.toString()}`}
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            transition={{ duration: 0.3 }}
-            className="mt-6 grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3 md:gap-y-16"
-          >
-            {visible.map((product) => (
-              <ProductCard
-                key={product.slug}
-                product={product}
-                sizes="(min-width: 1024px) 22vw, (min-width: 640px) 33vw, 50vw"
-              />
-            ))}
-          </motion.div>
-        )}
-
-        {pageCount > 1 && (
-          <nav aria-label="Pagination" className="mt-16 flex items-center justify-center gap-3">
-            <button
-              type="button"
-              aria-label="Previous page"
-              disabled={currentPage === 1}
-              onClick={() => update({ page: String(currentPage - 1) })}
-              className="grid size-9 place-items-center border border-[#c9cbd4] disabled:opacity-40"
-            >
-              <ChevronLeft className="size-4" />
-            </button>
-            {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
-              <button
-                key={n}
-                type="button"
-                aria-current={n === currentPage ? "page" : undefined}
-                onClick={() => update({ page: n === 1 ? null : String(n) })}
-                className={cn(
-                  "grid size-9 place-items-center border text-sm",
-                  n === currentPage
-                    ? "border-[#121214] bg-[#121214] text-white"
-                    : "border-[#121214]",
-                )}
-              >
-                {n}
-              </button>
-            ))}
-            <button
-              type="button"
-              aria-label="Next page"
-              disabled={currentPage === pageCount}
-              onClick={() => update({ page: String(currentPage + 1) })}
-              className="grid size-9 place-items-center border border-[#c9cbd4] disabled:opacity-40"
-            >
-              <ChevronRight className="size-4" />
-            </button>
-          </nav>
-        )}
-      </section>
-
-      {/* Phone filter sheet */}
-      <AnimatePresence>
-        {filtersOpen && (
-          <motion.div
-            className="fixed inset-0 z-[60] lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="bg-ink/40 absolute inset-0" onClick={() => setFiltersOpen(false)} />
+        <AnimatePresence initial={false}>
+          {anyFilter && (
             <motion.div
-              role="dialog"
-              aria-label="Filters"
-              initial={{ y: "100%" }}
-              animate={{ y: 0 }}
-              exit={{ y: "100%" }}
-              transition={{ type: "spring", damping: 32, stiffness: 320 }}
-              className="absolute inset-x-0 bottom-0 max-h-[85vh] overflow-y-auto rounded-t-2xl bg-white px-5 pt-5 pb-8"
+              initial={{ height: 0, opacity: 0 }}
+              animate={{ height: "auto", opacity: 1 }}
+              exit={{ height: 0, opacity: 0 }}
+              className="overflow-hidden"
             >
-              <div className="mb-6 flex items-center justify-between">
-                <h2 className="font-display text-xl font-bold">Filters</h2>
+              <div className="flex flex-wrap items-center gap-2 pt-3">
+                {chips.map((chip) => (
+                  <button
+                    key={chip.key}
+                    type="button"
+                    onClick={chip.remove}
+                    aria-label={`Remove filter: ${chip.label}`}
+                    className="bg-lilac flex h-8 items-center gap-1.5 rounded-full pr-2.5 pl-3.5 text-xs text-[#2c1a6b] transition-colors hover:bg-[#d9cbfb]"
+                  >
+                    {chip.label}
+                    <X className="size-3.5" />
+                  </button>
+                ))}
                 <button
                   type="button"
-                  aria-label="Close filters"
-                  onClick={() => setFiltersOpen(false)}
-                  className="p-1"
+                  onClick={clearAll}
+                  className="text-brand ml-1 text-xs font-medium underline underline-offset-4"
                 >
-                  <X className="size-6" strokeWidth={1.5} />
+                  Clear all
                 </button>
               </div>
-              {filters}
-              <button
-                type="button"
-                onClick={() => setFiltersOpen(false)}
-                className="bg-brand mt-8 h-12 w-full rounded-lg font-medium text-white"
-              >
-                Show {results.length} {results.length === 1 ? "product" : "products"}
-              </button>
             </motion.div>
-          </motion.div>
-        )}
-      </AnimatePresence>
+          )}
+        </AnimatePresence>
+      </div>
+
+      {visible.length === 0 ? (
+        <div className="flex flex-col items-center gap-3 py-24 text-center">
+          <p className="text-lg">No products match those filters.</p>
+          <button
+            type="button"
+            onClick={clearAll}
+            className="text-brand font-medium underline underline-offset-4"
+          >
+            Clear filters
+          </button>
+        </div>
+      ) : (
+        <motion.div
+          key={`${currentPage}-${params.toString()}`}
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          transition={{ duration: 0.3 }}
+          className="mt-6 grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3 md:gap-x-3 lg:grid-cols-4"
+        >
+          {visible.map((product) => (
+            <ProductCard
+              key={product.slug}
+              product={product}
+              sizes="(min-width: 1024px) 25vw, (min-width: 640px) 33vw, 50vw"
+            />
+          ))}
+        </motion.div>
+      )}
+
+      {pageCount > 1 && (
+        <nav aria-label="Pagination" className="mt-16 flex items-center justify-center gap-2">
+          <button
+            type="button"
+            aria-label="Previous page"
+            disabled={currentPage === 1}
+            onClick={() => update({ page: String(currentPage - 1) })}
+            className="grid size-10 place-items-center rounded-full border border-[#d9dae0] disabled:opacity-40"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          {Array.from({ length: pageCount }, (_, i) => i + 1).map((n) => (
+            <button
+              key={n}
+              type="button"
+              aria-current={n === currentPage ? "page" : undefined}
+              onClick={() => update({ page: n === 1 ? null : String(n) })}
+              className={cn(
+                "grid size-10 place-items-center rounded-full text-sm",
+                n === currentPage ? "bg-[#121214] text-white" : "hover:bg-[#f2f0f6]",
+              )}
+            >
+              {n}
+            </button>
+          ))}
+          <button
+            type="button"
+            aria-label="Next page"
+            disabled={currentPage === pageCount}
+            onClick={() => update({ page: String(currentPage + 1) })}
+            className="grid size-10 place-items-center rounded-full border border-[#d9dae0] disabled:opacity-40"
+          >
+            <ChevronRight className="size-4" />
+          </button>
+        </nav>
+      )}
     </div>
   );
 }
