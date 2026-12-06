@@ -9,6 +9,7 @@ import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { useAdmin } from "@/store/admin";
 import { AdminBody, AdminHeader } from "@/components/admin/admin-header";
 import { StatusPill } from "@/components/admin/status-pill";
+import { OrderId } from "@/components/admin/order-id";
 import { cn } from "@/lib/utils";
 
 const TABS: { id: OrderStatus; label: string; empty: string; icon: typeof Truck }[] = [
@@ -89,7 +90,7 @@ function DeliveryCard({ order }: { order: AdminOrder }) {
       >
         <div className="min-w-0 flex-1">
           <div className="flex flex-wrap items-center gap-2">
-            <p className="font-medium tabular-nums">#{order.orderNumber}</p>
+            <OrderId value={order.orderNumber} />
             <StatusPill status={order.status} />
           </div>
           <p className="mt-2 flex items-start gap-2 text-sm">

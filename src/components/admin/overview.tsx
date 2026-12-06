@@ -21,6 +21,7 @@ import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { useAdmin } from "@/store/admin";
 import { AdminBody, AdminHeader, Panel } from "@/components/admin/admin-header";
 import { StatusPill } from "@/components/admin/status-pill";
+import { OrderId } from "@/components/admin/order-id";
 import { cn } from "@/lib/utils";
 
 const DAY = 864e5;
@@ -209,7 +210,7 @@ export function Overview() {
                       )}
                       style={{ height: `${Math.max(3, (d.total / peak) * 100)}%` }}
                     />
-                    <span className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 rounded-md bg-[#121214] px-2 py-1 text-[11px] whitespace-nowrap text-white group-hover:block">
+                    <span className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 rounded-md bg-[#121214] px-2 py-1 text-[11px] whitespace-nowrap text-white group-hover:block [@media(hover:none)]:!hidden">
                       {d.label}: {formatNaira(d.total)}
                     </span>
                   </div>
@@ -333,13 +334,13 @@ export function OrdersMiniTable({ orders }: { orders: AdminOrder[] }) {
               className="group border-b border-[#f1f1f4] last:border-0 hover:bg-[#fafafb]"
             >
               <td className="px-5 py-3">
-                <Link
-                  href={`/admin/orders/${o.orderNumber}`}
-                  className="group-hover:text-brand font-medium tabular-nums"
-                >
-                  #{o.orderNumber}
+                <Link href={`/admin/orders/${o.orderNumber}`} aria-label={`Order ${o.orderNumber}`}>
+                  <OrderId
+                    value={o.orderNumber}
+                    className="group-hover:border-brand group-hover:text-brand"
+                  />
                 </Link>
-                <p className="flex items-center gap-1 text-xs text-[#9a9cab]">
+                <p className="mt-1 flex items-center gap-1 text-xs text-[#9a9cab]">
                   <Clock className="size-3" />{" "}
                   {new Date(o.placedAt).toLocaleDateString("en-GB", {
                     day: "numeric",

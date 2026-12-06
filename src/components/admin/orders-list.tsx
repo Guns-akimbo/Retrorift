@@ -10,6 +10,8 @@ import { useCatalog } from "@/store/admin-catalog";
 import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { AdminBody, AdminHeader } from "@/components/admin/admin-header";
 import { StatusPill } from "@/components/admin/status-pill";
+import { OrderId } from "@/components/admin/order-id";
+import { Pagination, usePagination } from "@/components/admin/ui";
 import { cn } from "@/lib/utils";
 
 const TABS: { id: OrderStatus | "all"; label: string }[] = [
@@ -51,6 +53,7 @@ export function OrdersList() {
     );
   }, [orders, status, kind, query]);
 
+  const pager = usePagination(results, 10, `${status}|${kind}|${query}`);
   const partners = useCatalog((s) => s.partners);
   const partner = (id: string | null) => partners.find((p) => p.id === id)?.name;
   const date = (iso: string) =>
@@ -145,7 +148,7 @@ export function OrdersList() {
                   </tr>
                 </thead>
                 <tbody>
-                  {results.map((o) => (
+                  {pager.pageItems.map((o) => (
                     <tr
                       key={o.orderNumber}
                       onClick={() => router.push(`/admin/orders/${o.orderNumber}`)}
@@ -155,11 +158,14 @@ export function OrdersList() {
                         <Link
                           href={`/admin/orders/${o.orderNumber}`}
                           onClick={(e) => e.stopPropagation()}
-                          className="group-hover:text-brand font-medium tabular-nums"
+                          aria-label={`Order ${o.orderNumber}`}
                         >
-                          #{o.orderNumber}
+                          <OrderId
+                            value={o.orderNumber}
+                            className="group-hover:border-brand group-hover:text-brand"
+                          />
                         </Link>
-                        <p className="text-xs text-[#9a9cab]">
+                        <p className="mt-1 text-xs text-[#9a9cab]">
                           {date(o.placedAt)}
                           {o.kind === "wholesale" && (
                             <span className="ml-1.5 rounded bg-[#121214] px-1 py-px text-[10px] text-white">
@@ -169,7 +175,7 @@ export function OrdersList() {
                         </p>
                       </td>
                       <td className="px-3 py-3.5">
-                        <p>{o.customer.name}</p>
+                        <p className="font-medium">{o.customer.name}</p>
                         <p className="text-xs text-[#9a9cab]">
                           {o.customer.city}, {o.customer.state}
                         </p>
@@ -195,7 +201,7 @@ export function OrdersList() {
               </table>
               {/* Phone cards */}
               <ul className="divide-y divide-[#f1f1f4] md:hidden">
-                {results.map((o) => (
+                {pager.pageItems.map((o) => (
                   <li key={o.orderNumber}>
                     <Link
                       href={`/admin/orders/${o.orderNumber}`}
@@ -203,14 +209,20 @@ export function OrdersList() {
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-sm font-medium tabular-nums">
-                            #{o.orderNumber}
+                          <p className="truncate text-[15px] font-medium">{o.customer.name}</p>
+                          <p className="text-[15px] font-semibold tabular-nums">
+                            {formatNaira(o.total)}
                           </p>
-                          <p className="text-sm font-medium tabular-nums">{formatNaira(o.total)}</p>
                         </div>
-                        <p className="mt-0.5 truncate text-xs text-[#56565f]">
-                          {o.customer.name} · {date(o.placedAt)}
-                        </p>
+                        <div className="mt-1 flex items-center gap-2 text-xs text-[#9a9cab]">
+                          <OrderId value={o.orderNumber} />
+                          <span className="truncate">{date(o.placedAt)}</span>
+                          {o.kind === "wholesale" && (
+                            <span className="rounded bg-[#121214] px-1 py-px text-[10px] text-white">
+                              Wholesale
+                            </span>
+                          )}
+                        </div>
                         <div className="mt-2 flex items-center gap-2">
                           <StatusPill status={o.status} />
                           <span className="truncate text-xs text-[#9a9cab]">
@@ -226,6 +238,7 @@ export function OrdersList() {
             </>
           )}
         </div>
+        <Pagination {...pager} noun="orders" />
       </AdminBody>
     </>
   );

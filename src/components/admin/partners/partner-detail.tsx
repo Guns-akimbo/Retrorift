@@ -1,5 +1,7 @@
 "use client";
 
+import { OrderId } from "@/components/admin/order-id";
+
 import Link from "next/link";
 import { useState } from "react";
 import {
@@ -204,7 +206,7 @@ export function PartnerDetail({ id }: { id: string }) {
                         className="flex items-center gap-3 px-5 py-3 hover:bg-[#fafafb]"
                       >
                         <div className="min-w-0 flex-1">
-                          <p className="text-sm font-medium tabular-nums">#{o.orderNumber}</p>
+                          <OrderId value={o.orderNumber} />
                           <p className="truncate text-xs text-[#56565f]">
                             {o.customer.name} · {o.customer.city}, {o.customer.state} ·{" "}
                             {fmtDate(o.placedAt)}

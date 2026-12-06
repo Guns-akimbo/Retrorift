@@ -13,6 +13,7 @@ import { useAdmin } from "@/store/admin";
 import { copyWithToast } from "@/lib/notify";
 import { AdminBody, Panel } from "@/components/admin/admin-header";
 import { StatusPill } from "@/components/admin/status-pill";
+import { OrderId } from "@/components/admin/order-id";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
 import { cn } from "@/lib/utils";
 
@@ -119,8 +120,9 @@ export function OrderDetail({
         <div className="mt-4 flex flex-wrap items-start justify-between gap-4">
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
-              <h1 className="font-display text-[24px] font-bold tabular-nums md:text-[30px]">
-                #{order.orderNumber}
+              <h1 className="flex items-center gap-2">
+                <span className="font-display text-[22px] font-bold md:text-[28px]">Order</span>
+                <OrderId value={order.orderNumber} size="lg" />
               </h1>
               <StatusPill status={order.status} />
               {order.kind === "wholesale" && (

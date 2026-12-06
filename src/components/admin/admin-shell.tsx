@@ -257,7 +257,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
         )}
       </AnimatePresence>
 
-      <main className="min-w-0">{children}</main>
+      <main className="min-w-0 overflow-x-clip">{children}</main>
     </div>
   );
 }

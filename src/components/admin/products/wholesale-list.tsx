@@ -10,7 +10,16 @@ import { useCatalog, type AdminWholesaleProduct } from "@/store/admin-catalog";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { AdminBody, AdminHeader } from "@/components/admin/admin-header";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
-import { Badge, EmptyState, SearchInput, Segmented, Select, Toggle } from "@/components/admin/ui";
+import {
+  Badge,
+  EmptyState,
+  SearchInput,
+  Segmented,
+  Select,
+  Toggle,
+  Pagination,
+  usePagination,
+} from "@/components/admin/ui";
 import { CopyToRetailDialog, StockBadge, Thumb, categoryLabel, typeLabel } from "./shared";
 
 export const tierSummary = (p: AdminWholesaleProduct) =>
@@ -39,6 +48,8 @@ export function WholesaleList() {
         (status === "all" || p.status === status),
     );
   }, [products, query, category, status]);
+
+  const pager = usePagination(results, 10, `${query}|${category}|${status}`);
 
   if (!hydrated) return <AdminHeader title="Wholesale products" />;
 
@@ -130,7 +141,7 @@ export function WholesaleList() {
                   </tr>
                 </thead>
                 <tbody>
-                  {results.map((p) => (
+                  {pager.pageItems.map((p) => (
                     <tr
                       key={p.slug}
                       onClick={() => edit(p)}
@@ -198,7 +209,7 @@ export function WholesaleList() {
               </table>
 
               <ul className="divide-y divide-[#f1f1f4] lg:hidden">
-                {results.map((p) => (
+                {pager.pageItems.map((p) => (
                   <li key={p.slug} className="px-4 py-3">
                     <div className="flex items-center gap-3">
                       <Link
@@ -245,6 +256,7 @@ export function WholesaleList() {
             </div>
           )}
         </div>
+        <Pagination {...pager} noun="products" />
       </AdminBody>
 
       <CopyToRetailDialog product={copying} onClose={() => setCopying(null)} />

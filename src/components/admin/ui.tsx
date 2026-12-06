@@ -1,8 +1,17 @@
 "use client";
 
 import Image from "next/image";
-import { forwardRef, useId, useRef } from "react";
-import { ChevronDown, ImagePlus, Loader2, Search, Star, X } from "lucide-react";
+import { forwardRef, useId, useRef, useState } from "react";
+import {
+  ChevronDown,
+  ChevronLeft,
+  ChevronRight,
+  ImagePlus,
+  Loader2,
+  Search,
+  Star,
+  X,
+} from "lucide-react";
 import { cn } from "@/lib/utils";
 
 // Shared form controls and building blocks for the back office.
@@ -558,5 +567,113 @@ export function SaveBar({
         </div>
       </div>
     </div>
+  );
+}
+
+/**
+ * Splits a list into pages. `resetKey` changes (e.g. a new search or filter) send you back to
+ * page 1.
+ */
+export function usePagination<T>(items: T[], pageSize: number, resetKey: string) {
+  const [state, setState] = useState({ key: resetKey, page: 1 });
+  const pageCount = Math.max(1, Math.ceil(items.length / pageSize));
+  const page = state.key === resetKey ? Math.min(state.page, pageCount) : 1;
+  const setPage = (next: number) =>
+    setState({ key: resetKey, page: Math.min(Math.max(1, next), pageCount) });
+  const start = (page - 1) * pageSize;
+  return {
+    page,
+    pageCount,
+    setPage,
+    pageItems: items.slice(start, start + pageSize),
+    from: items.length ? start + 1 : 0,
+    to: Math.min(start + pageSize, items.length),
+    total: items.length,
+  };
+}
+
+/** Page numbers with gaps, e.g. 1 … 4 5 6 … 12 */
+function pageList(page: number, count: number): (number | "gap")[] {
+  if (count <= 7) return Array.from({ length: count }, (_, i) => i + 1);
+  const pages = new Set([1, count, page - 1, page, page + 1]);
+  const sorted = [...pages].filter((n) => n >= 1 && n <= count).sort((a, b) => a - b);
+  return sorted.flatMap((n, i) => (i > 0 && n - sorted[i - 1] > 1 ? (["gap", n] as const) : [n]));
+}
+
+export function Pagination({
+  page,
+  pageCount,
+  setPage,
+  from,
+  to,
+  total,
+  noun = "items",
+}: {
+  page: number;
+  pageCount: number;
+  setPage: (n: number) => void;
+  from: number;
+  to: number;
+  total: number;
+  noun?: string;
+}) {
+  if (total === 0) return null;
+  const go = (n: number) => {
+    setPage(n);
+    window.scrollTo({ top: 0, behavior: "smooth" });
+  };
+  return (
+    <nav
+      aria-label="Pages"
+      className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row"
+    >
+      <p className="text-sm text-[#56565f] tabular-nums">
+        Showing {from}–{to} of {total} {noun}
+      </p>
+      {pageCount > 1 && (
+        <div className="flex items-center gap-1">
+          <button
+            type="button"
+            onClick={() => go(page - 1)}
+            disabled={page === 1}
+            aria-label="Previous page"
+            className="grid size-9 place-items-center rounded-lg border border-[#e4e5ea] bg-white disabled:opacity-40"
+          >
+            <ChevronLeft className="size-4" />
+          </button>
+          {pageList(page, pageCount).map((n, i) =>
+            n === "gap" ? (
+              <span key={`gap-${i}`} className="px-1 text-[#9a9cab]">
+                …
+              </span>
+            ) : (
+              <button
+                key={n}
+                type="button"
+                onClick={() => go(n)}
+                aria-current={n === page ? "page" : undefined}
+                className={cn(
+                  "h-9 min-w-9 rounded-lg px-2 text-sm tabular-nums transition-colors",
+                  n === page
+                    ? "bg-[#121214] font-medium text-white"
+                    : "border border-[#e4e5ea] bg-white hover:border-[#121214]",
+                )}
+              >
+                {n}
+              </button>
+            ),
+          )}
+          <button
+            type="button"
+            onClick={() => go(page + 1)}
+            disabled={page === pageCount}
+            aria-label="Next page"
+            className="grid size-9 place-items-center rounded-lg border border-[#e4e5ea] bg-white disabled:opacity-40"
+          >
+            <ChevronRight className="size-4" />
+          </button>
+        </div>
+      )}
+    </nav>
   );
 }

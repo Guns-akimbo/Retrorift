@@ -10,7 +10,16 @@ import { useCatalog, type AdminRetailProduct } from "@/store/admin-catalog";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { AdminBody, AdminHeader } from "@/components/admin/admin-header";
 import { ConfirmDialog } from "@/components/admin/confirm-dialog";
-import { Badge, EmptyState, SearchInput, Segmented, Select, Toggle } from "@/components/admin/ui";
+import {
+  Badge,
+  EmptyState,
+  SearchInput,
+  Segmented,
+  Select,
+  Toggle,
+  Pagination,
+  usePagination,
+} from "@/components/admin/ui";
 import { LOW_STOCK, StockBadge, SummaryChips, Thumb, categoryLabel, typeLabel } from "./shared";
 
 type StockFilter = "all" | "low" | "out";
@@ -37,6 +46,8 @@ export function RetailList() {
         (stock === "all" || (stock === "out" ? p.stock <= 0 : p.stock > 0 && p.stock <= LOW_STOCK)),
     );
   }, [products, query, category, status, stock]);
+
+  const pager = usePagination(results, 10, `${query}|${category}|${status}|${stock}`);
 
   if (!hydrated) return <AdminHeader title="Retail products" />;
 
@@ -157,7 +168,7 @@ export function RetailList() {
                   </tr>
                 </thead>
                 <tbody>
-                  {results.map((p) => (
+                  {pager.pageItems.map((p) => (
                     <tr
                       key={p.slug}
                       onClick={() => edit(p)}
@@ -214,7 +225,7 @@ export function RetailList() {
               </table>
 
               <ul className="divide-y divide-[#f1f1f4] lg:hidden">
-                {results.map((p) => (
+                {pager.pageItems.map((p) => (
                   <li key={p.slug} className="flex items-center gap-3 px-4 py-3">
                     <Link
                       href={`/admin/products/retail/${p.slug}`}
@@ -254,6 +265,7 @@ export function RetailList() {
             </div>
           )}
         </div>
+        <Pagination {...pager} noun="products" />
       </AdminBody>
 
       <ConfirmDialog
