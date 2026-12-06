@@ -6,10 +6,11 @@ import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Plus } from "lucide-react";
-import { CATEGORIES, SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
+import { CATEGORIES, SIZES, formatNaira, isSoldOut, type Product, type Size } from "@/data/catalog";
 import { POLICY } from "@/data/site";
 import { useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
+import { RestockForm } from "@/components/shop/restock-form";
 import { cn } from "@/lib/utils";
 import { notifyAddedToBag } from "@/lib/notify";
 
@@ -33,6 +34,7 @@ export function ProductDetail({ product }: { product: Product }) {
   const [tab, setTab] = useState<(typeof TABS)[number]>("Product Details");
   const [sizeError, setSizeError] = useState(false);
 
+  const soldOut = isSoldOut(product);
   const colour = product.colours.find((c) => c.name === colourName) ?? product.colours[0];
   const gallery = [
     colour.image,
@@ -128,7 +130,14 @@ export function ProductDetail({ product }: { product: Product }) {
         <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3a3a40] uppercase">
           {product.name}
         </h1>
-        <p className="mt-1.5 text-xl text-[#3a3a40]">{formatNaira(product.price)}</p>
+        <p className="mt-1.5 flex items-center gap-3 text-xl text-[#3a3a40]">
+          {formatNaira(product.price)}
+          {soldOut && (
+            <span className="rounded-full bg-[#121214] px-2.5 py-0.5 text-xs font-medium text-white">
+              Sold out
+            </span>
+          )}
+        </p>
 
         <fieldset className="mt-6">
           <legend className="text-sm text-[#56565f]">
@@ -206,27 +215,33 @@ export function ProductDetail({ product }: { product: Product }) {
           </AnimatePresence>
         </fieldset>
 
-        <div className="mt-5 flex gap-2">
-          <QuantityStepper
-            value={quantity}
-            onChange={setQuantity}
-            className="h-11 w-[92px] shrink-0 rounded-lg border-[#c9cbd4] px-0 text-sm"
-          />
-          <button
-            type="button"
-            onClick={addToBag}
-            className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#121214] text-sm font-medium transition-colors hover:bg-[#121214] hover:text-white"
-          >
-            Add to cart <Plus className="size-4" />
-          </button>
-        </div>
-        <button
-          type="button"
-          onClick={buyNow}
-          className="bg-brand mt-2 h-11 w-full rounded-lg text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6]"
-        >
-          Buy it now
-        </button>
+        {soldOut ? (
+          <RestockForm slug={product.slug} name={product.name} />
+        ) : (
+          <>
+            <div className="mt-5 flex gap-2">
+              <QuantityStepper
+                value={quantity}
+                onChange={setQuantity}
+                className="h-11 w-[92px] shrink-0 rounded-lg border-[#c9cbd4] px-0 text-sm"
+              />
+              <button
+                type="button"
+                onClick={addToBag}
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#121214] text-sm font-medium transition-colors hover:bg-[#121214] hover:text-white"
+              >
+                Add to cart <Plus className="size-4" />
+              </button>
+            </div>
+            <button
+              type="button"
+              onClick={buyNow}
+              className="bg-brand mt-2 h-11 w-full rounded-lg text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6]"
+            >
+              Buy it now
+            </button>
+          </>
+        )}
 
         <div className="mt-8">
           <div

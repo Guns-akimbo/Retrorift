@@ -219,7 +219,7 @@ export const PRODUCTS: Product[] = [
     type: "sweatshirts",
     collection: "cozy",
     colours: [{ name: "Cream", hex: "#e8dcc6", image: img("home/cards/sweater.png") }],
-    inStock: ["S", "M", "L", "XL"],
+    inStock: [], // sold out: shows the sold-out card and the back-in-stock sign-up
     description: "A soft crew-neck sweater with a collar peek. Easy over shirts or on its own.",
     details: ["Regular fit", "Ribbed collar, cuffs and hem"],
     bestSelling: 10,
@@ -286,8 +286,15 @@ export const SORTS = [
 ] as const;
 export type SortId = (typeof SORTS)[number]["id"];
 
+export const isSoldOut = (product: Product) => product.inStock.length === 0;
+
+/** Sorts by the chosen order, always keeping sold-out pieces at the end. */
 export function sortProducts(products: Product[], sort: SortId) {
-  const list = [...products];
+  const sorted = sortBy([...products], sort);
+  return [...sorted.filter((p) => !isSoldOut(p)), ...sorted.filter(isSoldOut)];
+}
+
+function sortBy(list: Product[], sort: SortId) {
   switch (sort) {
     case "newest":
       return list.sort((a, b) => b.addedAt.localeCompare(a.addedAt));

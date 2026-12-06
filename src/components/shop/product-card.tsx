@@ -4,7 +4,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
+import { SIZES, formatNaira, isSoldOut, type Product, type Size } from "@/data/catalog";
 import { useBag } from "@/store/bag";
 import { QuickAddSheet } from "@/components/shop/quick-add-sheet";
 import { cn } from "@/lib/utils";
@@ -27,6 +27,7 @@ export function ProductCard({
   const [sheetOpen, setSheetOpen] = useState(false);
   const colour = product.colours[colourIndex];
   const href = `/product/${product.slug}`;
+  const soldOut = isSoldOut(product);
 
   const quickAdd = (size: Size) => {
     add({ slug: product.slug, colour: colour.name, size });
@@ -45,65 +46,80 @@ export function ProductCard({
             alt={`${product.name} in ${colour.name}`}
             fill
             sizes={sizes}
-            className="object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]"
+            className={cn(
+              "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]",
+              soldOut && "opacity-60 grayscale-[40%]",
+            )}
           />
         </Link>
 
+        {soldOut && (
+          <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-[#121214] px-2.5 py-1 text-[11px] font-medium text-white">
+            Sold out
+          </span>
+        )}
+
         {/* Desktop: sizes slide up on hover */}
-        <div className="absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-xl bg-white/95 p-2.5 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 md:block">
-          <p className="mb-2 text-xs text-[#56565f]">
-            {justAdded ? (
-              <span className="flex items-center gap-1 text-green-700">
-                <Check className="size-3.5" /> Added size {justAdded}
-              </span>
-            ) : (
-              <>Quick add{product.colours.length > 1 && ` · ${colour.name}`}</>
-            )}
-          </p>
-          <div className="grid grid-cols-5 gap-1">
-            {SIZES.map((size) => {
-              const available = product.inStock.includes(size);
-              return (
-                <button
-                  key={size}
-                  type="button"
-                  disabled={!available}
-                  onClick={() => quickAdd(size)}
-                  aria-label={
-                    available
-                      ? `Add ${product.name}, size ${size}, to bag`
-                      : `Size ${size} sold out`
-                  }
-                  className={cn(
-                    "h-8 rounded-md text-xs transition-colors",
-                    available
-                      ? "border border-[#d9dae0] hover:border-[#121214] hover:bg-[#121214] hover:text-white"
-                      : "cursor-not-allowed text-[#c9cbd4] line-through",
-                    justAdded === size && "border-[#121214] bg-[#121214] text-white",
-                  )}
-                >
-                  {size}
-                </button>
-              );
-            })}
+        {!soldOut && (
+          <div className="absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-xl bg-white/95 p-2.5 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 md:block">
+            <p className="mb-2 text-xs text-[#56565f]">
+              {justAdded ? (
+                <span className="flex items-center gap-1 text-green-700">
+                  <Check className="size-3.5" /> Added size {justAdded}
+                </span>
+              ) : (
+                <>Quick add{product.colours.length > 1 && ` · ${colour.name}`}</>
+              )}
+            </p>
+            <div className="grid grid-cols-5 gap-1">
+              {SIZES.map((size) => {
+                const available = product.inStock.includes(size);
+                return (
+                  <button
+                    key={size}
+                    type="button"
+                    disabled={!available}
+                    onClick={() => quickAdd(size)}
+                    aria-label={
+                      available
+                        ? `Add ${product.name}, size ${size}, to bag`
+                        : `Size ${size} sold out`
+                    }
+                    className={cn(
+                      "h-8 rounded-md text-xs transition-colors",
+                      available
+                        ? "border border-[#d9dae0] hover:border-[#121214] hover:bg-[#121214] hover:text-white"
+                        : "cursor-not-allowed text-[#c9cbd4] line-through",
+                      justAdded === size && "border-[#121214] bg-[#121214] text-white",
+                    )}
+                  >
+                    {size}
+                  </button>
+                );
+              })}
+            </div>
           </div>
-        </div>
+        )}
 
         {/* Phones: open the quick-add sheet */}
-        <button
-          type="button"
-          onClick={() => setSheetOpen(true)}
-          aria-label={`Quick add ${product.name}`}
-          className="bg-ink absolute right-2 bottom-2 grid size-9 place-items-center rounded-full text-white md:hidden"
-        >
-          <Plus className="size-5" />
-        </button>
+        {!soldOut && (
+          <button
+            type="button"
+            onClick={() => setSheetOpen(true)}
+            aria-label={`Quick add ${product.name}`}
+            className="bg-ink absolute right-2 bottom-2 grid size-9 place-items-center rounded-full text-white md:hidden"
+          >
+            <Plus className="size-5" />
+          </button>
+        )}
       </div>
 
       <div className="mt-3 flex items-start justify-between gap-3">
         <Link href={href} className="min-w-0">
           <h3 className="text-[15px] text-[#56565f]">{product.name}</h3>
-          <p className="mt-1 text-lg">{formatNaira(product.price)}</p>
+          <p className={cn("mt-1 text-lg", soldOut && "text-[#9a9cab]")}>
+            {formatNaira(product.price)}
+          </p>
         </Link>
         {product.colours.length > 1 && (
           <div className="flex shrink-0 gap-1 pt-1" role="group" aria-label="Colours">
@@ -131,12 +147,14 @@ export function ProductCard({
         )}
       </div>
 
-      <QuickAddSheet
-        product={product}
-        open={sheetOpen}
-        initialColour={colourIndex}
-        onClose={() => setSheetOpen(false)}
-      />
+      {!soldOut && (
+        <QuickAddSheet
+          product={product}
+          open={sheetOpen}
+          initialColour={colourIndex}
+          onClose={() => setSheetOpen(false)}
+        />
+      )}
     </article>
   );
 }
