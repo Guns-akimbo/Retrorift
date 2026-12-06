@@ -31,7 +31,7 @@ export function WholesaleBrowser() {
 
   const pill = (on: boolean) =>
     cn(
-      "h-9 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors sm:h-10 sm:px-5",
+      "h-10 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors sm:px-5",
       on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] hover:bg-[#e5dcfd]",
     );
 
@@ -44,8 +44,8 @@ export function WholesaleBrowser() {
         <p className="text-muted text-sm">{results.length} products</p>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 mt-3 flex flex-wrap items-center gap-2 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur md:top-[77px] md:-mx-[60px] md:px-[60px]">
-        <div className="-my-1 flex max-w-full [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
+      <div className="sticky top-16 z-20 -mx-4 mt-3 flex flex-col gap-2 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between md:top-[77px] md:-mx-[60px] md:px-[60px]">
+        <div className="-my-1 flex min-w-0 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
           <button
             type="button"
             onClick={() => setCategory(null)}
@@ -65,7 +65,7 @@ export function WholesaleBrowser() {
             </button>
           ))}
         </div>
-        <div className="flex flex-1 items-center gap-2">
+        <div className="flex shrink-0 items-center justify-between gap-2">
           <FilterPopover
             label="Product"
             options={PRODUCT_TYPES}
@@ -74,16 +74,16 @@ export function WholesaleBrowser() {
               setTypes((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]))
             }
           />
+          <FilterPopover
+            label="Sort"
+            options={SORTS}
+            selected={[sort]}
+            valueLabel={SORTS.find((s) => s.id === sort)?.label}
+            onToggle={(id) => setSort(id as typeof sort)}
+            multiple={false}
+            align="right"
+          />
         </div>
-        <FilterPopover
-          label="Sort"
-          options={SORTS}
-          selected={[sort]}
-          valueLabel={SORTS.find((s) => s.id === sort)?.label}
-          onToggle={(id) => setSort(id as typeof sort)}
-          multiple={false}
-          align="right"
-        />
       </div>
 
       {results.length === 0 ? (

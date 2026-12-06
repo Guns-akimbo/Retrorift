@@ -1,0 +1,36 @@
+"use client";
+
+import Link from "next/link";
+import { useRouter } from "next/navigation";
+import { ArrowLeft } from "lucide-react";
+
+/**
+ * "Back to …" link for detail pages. Goes back in history when the visitor came from inside the
+ * site (keeps their filters and scroll), otherwise links to the listing.
+ */
+export function BackLink({ href, label }: { href: string; label: string }) {
+  const router = useRouter();
+  return (
+    <div className="mx-auto max-w-[1200px] px-4 pt-4 md:px-[60px] md:pt-6">
+      <Link
+        href={href}
+        onClick={(event) => {
+          const fromSite =
+            typeof document !== "undefined" &&
+            document.referrer.startsWith(window.location.origin) &&
+            window.history.length > 1;
+          if (fromSite) {
+            event.preventDefault();
+            router.back();
+          }
+        }}
+        className="group inline-flex items-center gap-2 text-sm text-[#56565f] transition-colors hover:text-[#121214]"
+      >
+        <span className="grid size-8 place-items-center rounded-full bg-[#f2f0f6] transition-colors group-hover:bg-[#e5dcfd]">
+          <ArrowLeft className="size-4" />
+        </span>
+        {label}
+      </Link>
+    </div>
+  );
+}

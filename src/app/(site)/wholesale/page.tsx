@@ -26,23 +26,23 @@ export default function WholesalePage() {
     <>
       <section className="relative overflow-hidden bg-[#cfcfcf]">
         <div className="mx-auto grid max-w-[1440px] items-center md:grid-cols-[1fr_1.15fr]">
-          <Reveal className="relative z-10 px-4 pt-10 pb-4 md:py-24 md:pl-[90px]">
-            <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.05] font-bold">
+          <Reveal className="relative z-10 px-4 pt-10 pb-4 md:py-16 md:pl-[90px]">
+            <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.875rem)] leading-[1.1] font-bold">
               The collections you love, now <span className="text-brand">wholesale</span>
             </h1>
-            <p className="mt-5 max-w-[470px] text-lg leading-snug md:text-xl">
+            <p className="mt-4 max-w-[440px] text-base leading-snug md:text-lg">
               Explore our wholesale collection and access a wide range of fashion styles at
               competitive prices. Quality pieces, attractive pricing, and a simpler way to buy in
               bulk.
             </p>
             <a
               href="#products"
-              className="bg-brand mt-7 inline-flex h-12 items-center rounded-lg px-7 text-white transition-colors hover:bg-[#6a3ee6]"
+              className="bg-brand mt-6 inline-flex h-11 items-center rounded-lg px-7 text-white transition-colors hover:bg-[#6a3ee6]"
             >
               Browse wholesale
             </a>
           </Reveal>
-          <div className="relative aspect-[1672/941] md:aspect-auto md:h-full md:min-h-[600px]">
+          <div className="relative aspect-[1672/941] md:aspect-auto md:h-full md:min-h-[480px]">
             <Image
               src="/images/wholesale/hero-rack.png"
               alt="A rail of sweatshirts in many colours"

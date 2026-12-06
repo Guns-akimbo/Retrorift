@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/pages/back-link";
 import { WHOLESALE_PRODUCTS, getWholesaleProduct } from "@/data/wholesale";
 import { WholesaleBuilder } from "@/components/wholesale/wholesale-builder";
 import { WholesaleCard } from "@/components/wholesale/wholesale-card";
@@ -23,6 +24,7 @@ export default async function WholesaleProductPage({ params }: Params) {
 
   return (
     <>
+      <BackLink href="/wholesale#products" label="Back to wholesale" />
       <WholesaleBuilder key={product.slug} product={product} />
       <section className="mx-auto max-w-[1440px] px-4 pt-10 pb-28 md:px-[60px] md:pt-16">
         <Reveal>

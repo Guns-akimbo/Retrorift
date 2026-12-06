@@ -66,7 +66,7 @@ export function ProductDetail({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-6 md:px-[60px] md:pt-8 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
+    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-4 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
       {/* Gallery: thumbnails down the side on desktop, under the photo on phones */}
       <div className="flex flex-col gap-3 lg:flex-row-reverse">
         <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f2f0ee] lg:max-h-[calc(100vh-140px)]">

@@ -7,7 +7,7 @@ import type { WholesaleProduct } from "@/data/wholesale";
 export function WholesaleCard({ product }: { product: WholesaleProduct }) {
   const href = `/wholesale/${product.slug}`;
   return (
-    <article className="group flex flex-col">
+    <article className="group flex h-full flex-col">
       <Link href={href} className="relative block aspect-[262/322] overflow-hidden bg-[#f2f0ee]">
         <Image
           src={product.designs[0].image}
@@ -22,21 +22,22 @@ export function WholesaleCard({ product }: { product: WholesaleProduct }) {
           </span>
         )}
       </Link>
-      <div className="mt-3 flex items-start justify-between gap-2">
-        <Link href={href} className="min-w-0 text-[15px] text-[#56565f]">
-          {product.name}
-        </Link>
-        <span className="bg-lilac shrink-0 rounded-full px-2 py-0.5 text-[11px] text-[#3f2b85]">
+      <Link href={href} className="mt-3 line-clamp-1 text-[15px] text-[#56565f]">
+        {product.name}
+      </Link>
+      <div className="mt-1 flex items-center justify-between gap-2">
+        <p className="text-base whitespace-nowrap sm:text-lg">
+          {formatNaira(product.pricePerPiece)}
+          <span className="text-xs text-[#9a9cab] sm:text-sm">/piece</span>
+        </p>
+        <span className="bg-lilac shrink-0 rounded-full px-2 py-0.5 text-[11px] whitespace-nowrap text-[#3f2b85]">
           MOQ {product.moq}
         </span>
       </div>
-      <p className="mt-1 text-lg">
-        {formatNaira(product.pricePerPiece)}
-        <span className="text-sm text-[#9a9cab]">/piece</span>
-      </p>
+      <div className="min-h-3 flex-1" />
       <Link
         href={href}
-        className="mt-3 flex h-10 items-center justify-center rounded-lg border border-[#121214] text-sm transition-colors hover:bg-[#121214] hover:text-white"
+        className="flex h-10 items-center justify-center rounded-lg border border-[#121214] text-sm transition-colors hover:bg-[#121214] hover:text-white"
       >
         Place Order
       </Link>

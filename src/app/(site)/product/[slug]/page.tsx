@@ -1,5 +1,6 @@
 import type { Metadata } from "next";
 import { notFound } from "next/navigation";
+import { BackLink } from "@/components/pages/back-link";
 import { ProductDetail } from "@/components/shop/product-detail";
 import { ProductRow } from "@/components/home/product-row";
 import { PRODUCTS, getCollection, getProduct } from "@/data/catalog";
@@ -28,6 +29,7 @@ export default async function ProductPage({ params }: Params) {
 
   return (
     <>
+      <BackLink href="/shop" label="Back to shop" />
       <ProductDetail key={product.slug} product={product} />
       <div className="mx-auto mt-20 max-w-[1440px] px-4 pb-20 md:mt-[68px] md:px-[60px] md:pb-[130px]">
         <ProductRow
