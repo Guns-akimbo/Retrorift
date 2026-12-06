@@ -27,6 +27,10 @@ export default function BlogPage() {
         alt="A model standing still while two people walk past in motion blur"
         priority
       />
+      <p className="text-muted px-4 pt-4 text-center text-xs">
+        A little care goes a long way. Learn how to keep your favourite pieces looking fresh,
+        feeling good, and lasting longer.
+      </p>
 
       <div className="mx-auto max-w-[1440px] px-4 md:px-[60px]">
         <Reveal className="relative mt-16 grid items-center md:mt-[120px] md:grid-cols-[800px_1fr]">
@@ -36,7 +40,7 @@ export default function BlogPage() {
               alt="A model in a brown tank top and sunglasses outside a shop"
               fill
               sizes="(min-width: 768px) 800px, 100vw"
-              className="object-cover"
+              className="object-cover object-top"
             />
           </div>
           <div className="relative -mt-16 mr-4 ml-4 border border-[#c7b5f8] p-3 md:mt-0 md:mr-0 md:-ml-[60px]">
