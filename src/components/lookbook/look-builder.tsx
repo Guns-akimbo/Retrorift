@@ -154,7 +154,7 @@ export function LookBuilder() {
                 <div
                   role="radiogroup"
                   aria-labelledby="gender-label"
-                  className="grid h-12 flex-1 grid-cols-3 rounded-lg bg-[#f2f0f6] p-1"
+                  className="grid h-12 shrink-0 grid-cols-3 rounded-lg bg-[#f2f0f6] p-1 sm:flex-1"
                 >
                   {GENDERS.map((g) => (
                     <button
@@ -177,7 +177,7 @@ export function LookBuilder() {
                 <button
                   type="button"
                   onClick={generate}
-                  className="bg-brand flex h-12 flex-1 items-center justify-center gap-2 rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6]"
+                  className="bg-brand flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6] sm:flex-1"
                 >
                   Generate look <Shuffle className="size-4" />
                 </button>
