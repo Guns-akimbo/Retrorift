@@ -5,6 +5,7 @@ import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Check } from "lucide-react";
+import { useLeads } from "@/store/leads";
 
 const schema = z.object({ email: z.email("Enter a valid email address") });
 type FormValues = z.infer<typeof schema>;
@@ -17,9 +18,11 @@ export function Newsletter() {
     formState: { errors, isSubmitting },
   } = useForm<FormValues>({ resolver: zodResolver(schema) });
 
-  // No email service connected yet; this confirms on screen only.
-  const onSubmit = async () => {
-    await new Promise((resolve) => setTimeout(resolve, 500));
+  const subscribe = useLeads((s) => s.subscribe);
+  // Saved as a lead; CONFIRM: no email service connected yet to send to.
+  const onSubmit = async ({ email }: FormValues) => {
+    await new Promise((resolve) => setTimeout(resolve, 400));
+    subscribe(email, "newsletter");
     setDone(true);
   };
 

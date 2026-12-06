@@ -8,10 +8,12 @@ import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
-import { CreditCard, Landmark, Loader2, Lock, ShoppingBag } from "lucide-react";
+import { CreditCard, Landmark, Loader2, Lock, ShoppingBag, Tag, X } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
 import { SHIPPING_FEES, WHOLESALE_SHIPPING_FEES } from "@/data/site";
 import { getWholesaleProduct } from "@/data/wholesale";
+import { checkPromo } from "@/data/promo";
+import { useLeads } from "@/store/leads";
 import { bagCount, bagSubtotal, resolveLines, useBag } from "@/store/bag";
 import { useOrders, type Customer, type OrderLine } from "@/store/orders";
 import { resolveWholesale, useWholesale } from "@/store/wholesale";
@@ -119,6 +121,13 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
   const [customer, setCustomer] = useState<Customer | null>(null);
   const [method, setMethod] = useState<"card" | "transfer">("card");
   const [paying, setPaying] = useState(false);
+  // Discount code (retail only). A code saved from the welcome pop-up is applied for the shopper.
+  const savedCode = useLeads((state) => state.code);
+  const hasOrdered = useOrders((state) => state.orders.some((o) => o.kind !== "wholesale"));
+  const [promoInput, setPromoInput] = useState("");
+  const [promoCode, setPromoCode] = useState<string | null>(null);
+  const [removedSaved, setRemovedSaved] = useState(false);
+  const [promoError, setPromoError] = useState("");
 
   const {
     register,
@@ -179,7 +188,29 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
     ? wholesaleLines.reduce((n, line) => n + (line.baseTotal - line.total), 0)
     : 0;
   const fee = shippingFee(country, state, isWholesale ? WHOLESALE_SHIPPING_FEES : SHIPPING_FEES);
-  const total = subtotal - discount + (fee ?? 0);
+  const appliedCode = isWholesale
+    ? null
+    : (promoCode ?? (!removedSaved && savedCode && !hasOrdered ? savedCode : null));
+  const promoCheck = appliedCode ? checkPromo(appliedCode, subtotal, hasOrdered) : null;
+  const promoAmount = promoCheck?.ok ? promoCheck.amount : 0;
+  const total = subtotal - discount - promoAmount + (fee ?? 0);
+
+  const applyPromo = (event: React.FormEvent) => {
+    event.preventDefault();
+    if (!promoInput.trim()) return;
+    const result = checkPromo(promoInput, subtotal, hasOrdered);
+    if (!result.ok) {
+      setPromoError(result.reason);
+      return;
+    }
+    setPromoError("");
+    setPromoCode(promoInput.trim().toUpperCase());
+    setPromoInput("");
+  };
+  const removePromo = () => {
+    setPromoCode(null);
+    setRemovedSaved(true);
+  };
 
   if (!hydrated) return <div className="min-h-[60vh]" />;
 
@@ -250,7 +281,9 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         }));
     const order = placeOrder({
       lines: orderLines,
-      subtotal: subtotal - discount,
+      subtotal: subtotal - discount - promoAmount,
+      promo:
+        promoAmount > 0 && appliedCode ? { code: appliedCode, amount: promoAmount } : undefined,
       shipping: fee,
       total,
       customer,
@@ -558,6 +591,63 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
             ))}
           </ul>
 
+          {!isWholesale && (
+            <div className="mt-5 border-t border-[#e4e0ee] pt-5">
+              {promoAmount > 0 && appliedCode ? (
+                <div className="flex items-center justify-between rounded-lg bg-[#f6f2ff] px-3 py-2.5 text-sm">
+                  <span className="flex items-center gap-2">
+                    <Tag className="text-brand size-4" />
+                    <span className="font-medium tracking-wide">{appliedCode}</span>
+                    <span className="text-[#56565f]">applied</span>
+                  </span>
+                  <button
+                    type="button"
+                    onClick={removePromo}
+                    aria-label={`Remove code ${appliedCode}`}
+                    className="grid size-7 place-items-center rounded-full text-[#56565f] hover:bg-white hover:text-[#121214]"
+                  >
+                    <X className="size-4" />
+                  </button>
+                </div>
+              ) : (
+                <form onSubmit={applyPromo} noValidate>
+                  <label htmlFor="promo-code" className="text-sm text-[#56565f]">
+                    Discount code
+                  </label>
+                  <div className="mt-1.5 flex gap-2">
+                    <input
+                      id="promo-code"
+                      value={promoInput}
+                      onChange={(e) => {
+                        setPromoInput(e.target.value);
+                        setPromoError("");
+                      }}
+                      placeholder="Enter code"
+                      autoCapitalize="characters"
+                      aria-invalid={!!promoError}
+                      aria-describedby={promoError ? "promo-error" : undefined}
+                      className={cn(
+                        "focus:border-brand focus:ring-brand/15 h-11 min-w-0 flex-1 rounded-lg border border-[#c9cbd4] bg-white px-3 text-sm uppercase placeholder:normal-case focus:ring-4 focus:outline-none",
+                        promoError && "border-red-500",
+                      )}
+                    />
+                    <button
+                      type="submit"
+                      className="h-11 shrink-0 rounded-lg border border-[#121214] px-4 text-sm transition-colors hover:bg-[#121214] hover:text-white"
+                    >
+                      Apply
+                    </button>
+                  </div>
+                  {promoError && (
+                    <p id="promo-error" role="alert" className="mt-1.5 text-sm text-red-600">
+                      {promoError}
+                    </p>
+                  )}
+                </form>
+              )}
+            </div>
+          )}
+
           <dl className="mt-5 space-y-2.5 border-t border-[#e4e0ee] pt-5 text-sm">
             <div className="flex justify-between">
               <dt className="text-[#56565f]">Subtotal</dt>
@@ -567,6 +657,12 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               <div className="flex justify-between text-green-700">
                 <dt>Volume discount</dt>
                 <dd>−{formatNaira(discount)}</dd>
+              </div>
+            )}
+            {promoAmount > 0 && (
+              <div className="flex justify-between text-green-700">
+                <dt>Welcome offer</dt>
+                <dd>−{formatNaira(promoAmount)}</dd>
               </div>
             )}
             <div className="flex justify-between">

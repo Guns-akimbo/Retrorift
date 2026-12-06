@@ -305,8 +305,14 @@ export function OrderTracking({ code }: { code: string }) {
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
                   <dt className="text-[#56565f]">Subtotal</dt>
-                  <dd>{formatNaira(order.subtotal)}</dd>
+                  <dd>{formatNaira(order.subtotal + (order.promo?.amount ?? 0))}</dd>
                 </div>
+                {order.promo && (
+                  <div className="flex justify-between text-green-700">
+                    <dt>Discount ({order.promo.code})</dt>
+                    <dd>−{formatNaira(order.promo.amount)}</dd>
+                  </div>
+                )}
                 <div className="flex justify-between">
                   <dt className="text-[#56565f]">Shipping</dt>
                   <dd>{formatNaira(order.shipping)}</dd>

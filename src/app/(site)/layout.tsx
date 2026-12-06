@@ -1,6 +1,7 @@
 import { Header } from "@/components/layout/header";
 import { Footer } from "@/components/layout/footer";
 import { SupportButton } from "@/components/layout/support-button";
+import { WelcomeOffer } from "@/components/leads/welcome-offer";
 
 export default function SiteLayout({ children }: { children: React.ReactNode }) {
   return (
@@ -9,6 +10,7 @@ export default function SiteLayout({ children }: { children: React.ReactNode }) 
       <main>{children}</main>
       <Footer />
       <SupportButton />
+      <WelcomeOffer />
     </>
   );
 }

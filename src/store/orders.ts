@@ -34,6 +34,8 @@ export type Order = {
   placedAt: string; // ISO
   lines: OrderLine[];
   subtotal: number;
+  /** Discount code used, already taken off the subtotal */
+  promo?: { code: string; amount: number };
   shipping: number;
   total: number;
   customer: Customer;
