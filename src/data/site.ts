@@ -14,11 +14,13 @@ export const STORE = {
     "https://www.google.com/maps/search/?api=1&query=Landmark+Towers+Water+Corporation+Road+Victoria+Island+Lagos",
   // From the Contact design in Figma. CONFIRM: a branded address (e.g. hello@…) reads better.
   email: "Retrorift@gmail.com",
+  // CONFIRM: the live web address, shown in the Privacy Policy once set
+  website: "",
 };
 
 export const POLICY = {
   // CONFIRM every value here with the team
-  returnWindowDays: 14,
+  returnWindowDays: 7, // the org policy's suggested return/exchange period
   lagosDelivery: "1–3 working days",
   nationwideDelivery: "3–7 working days",
   warrantyDays: 90,

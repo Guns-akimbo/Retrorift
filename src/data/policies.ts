@@ -50,56 +50,6 @@ export const SHIPPING: Page = {
   ],
 };
 
-export const RETURNS: Page = {
-  title: "Returns & Exchanges",
-  intro: `Changed your mind? You have ${POLICY.returnWindowDays} days to send it back.`,
-  sections: [
-    {
-      heading: "What you can return",
-      body: [
-        `You can return or exchange items within ${POLICY.returnWindowDays} days of delivery, as long as they are:`,
-        {
-          list: [
-            "Unworn, unwashed and in their original condition",
-            "Returned with all tags attached",
-            "In their original packaging where possible",
-          ],
-        },
-      ],
-    },
-    {
-      heading: "How to start a return",
-      body: [
-        {
-          list: [
-            "Select Start a return above and enter your order number and email address.",
-            "We'll email you a return form and instructions.",
-            "Pack the items securely and drop them at the store or send them with the courier we arrange.",
-          ],
-        },
-      ],
-    },
-    {
-      heading: "Exchanges",
-      body: [
-        "Need another size or colour? Choose Exchange on the return form. We'll send the new item as soon as your return reaches us, subject to stock.",
-      ],
-    },
-    {
-      heading: "Refunds",
-      body: [
-        "Once we receive and check your return we refund the original payment method. Your bank may take a few working days to show it in your account. Original delivery charges are not refunded unless the item was faulty or we sent the wrong one.",
-      ],
-    },
-    {
-      heading: "Faulty or wrong items",
-      body: [
-        `If an item arrives damaged or isn't what you ordered, contact us within ${POLICY.reportIssueHours} hours of delivery with your order number and a photo. We'll cover the return and send a replacement or refund in full.`,
-      ],
-    },
-  ],
-};
-
 export const WARRANTY: Page = {
   title: "Warranty",
   intro: "We stand behind how our pieces are made.",
@@ -138,60 +88,6 @@ export const WARRANTY: Page = {
   ],
 };
 
-export const TERMS: Page = {
-  title: "Terms & Conditions",
-  intro: "The rules for using this website and buying from Retrorift.",
-  draft: true,
-  sections: [
-    {
-      heading: "About these terms",
-      body: [
-        "These terms apply when you use this website or buy from Retrorift. By placing an order you agree to them. Please read them alongside our Privacy Policy and Cookie Policy.",
-      ],
-    },
-    {
-      heading: "Orders and payment",
-      body: [
-        "Your order is an offer to buy. We accept it when we email your order confirmation. Prices are shown in Naira and include VAT where it applies. We may cancel an order and refund you in full if an item is out of stock or was priced wrongly.",
-      ],
-    },
-    {
-      heading: "Delivery",
-      body: ["Delivery times and costs are set out on our Shipping Details page."],
-    },
-    {
-      heading: "Returns and refunds",
-      body: [
-        "You can return eligible items as described on our Returns & Exchanges page. This does not affect your rights under Nigerian consumer protection law.",
-      ],
-    },
-    {
-      heading: "Our content",
-      body: [
-        "All text, images, logos and designs on this site belong to Retrorift or are used with permission. You may not copy or reuse them without our written consent.",
-      ],
-    },
-    {
-      heading: "Liability",
-      body: [
-        "We are responsible for loss or damage you suffer that is a foreseeable result of us breaking these terms. We are not responsible for losses that are not foreseeable or that are caused by events outside our control.",
-      ],
-    },
-    {
-      heading: "Governing law",
-      body: [
-        "These terms are governed by the laws of the Federal Republic of Nigeria, and the courts of Lagos State will deal with any dispute.",
-      ],
-    },
-    {
-      heading: "Changes and contact",
-      body: [
-        `We may update these terms from time to time; the date at the top shows the latest version. Questions? Email ${STORE.email}.`,
-      ],
-    },
-  ],
-};
-
 export const COOKIES: Page = {
   title: "Cookie Policy",
   intro: "What cookies we use and how you can control them.",
@@ -225,68 +121,6 @@ export const COOKIES: Page = {
     {
       heading: "Contact",
       body: [`Questions about cookies? Email ${STORE.email}.`],
-    },
-  ],
-};
-
-export const PRIVACY: Page = {
-  title: "Privacy Policy",
-  intro: "How we collect, use and protect your personal data.",
-  draft: true,
-  sections: [
-    {
-      heading: "Who we are",
-      body: [
-        `Retrorift is responsible for the personal data you share with us. You can reach us at ${STORE.email} or at our store: ${STORE.addressLines.join(" ")}`,
-      ],
-    },
-    {
-      heading: "What we collect",
-      body: [
-        {
-          list: [
-            "Details you give us: name, email, phone number and delivery address",
-            "Order details: what you bought, when, and how you paid (we never see or store full card numbers)",
-            "Messages you send through our contact and return forms",
-            "Basic technical data such as browser type and pages visited",
-          ],
-        },
-      ],
-    },
-    {
-      heading: "How we use it",
-      body: [
-        {
-          list: [
-            "To process, deliver and support your orders",
-            "To answer your questions and handle returns",
-            "To send newsletters, only if you've signed up, and you can unsubscribe at any time",
-            "To keep the site secure and improve it",
-          ],
-        },
-      ],
-    },
-    {
-      heading: "Who we share it with",
-      body: [
-        "We share only what's needed with the companies that help us run the shop, such as payment processors and delivery partners. We never sell your data.",
-      ],
-    },
-    {
-      heading: "How long we keep it",
-      body: [
-        "We keep order records for as long as the law requires for tax and accounting, and other data only for as long as we need it for the purposes above.",
-      ],
-    },
-    {
-      heading: "Your rights",
-      body: [
-        "Under the Nigeria Data Protection Act 2023 you can ask to see, correct or delete your personal data, object to how we use it, or withdraw consent. Email us to make a request. You can also complain to the Nigeria Data Protection Commission.",
-      ],
-    },
-    {
-      heading: "Changes",
-      body: ["We'll post any changes to this policy here and update the date at the top."],
     },
   ],
 };

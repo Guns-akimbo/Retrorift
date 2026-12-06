@@ -18,7 +18,13 @@ const schema = z.object({
 type Values = z.infer<typeof schema>;
 
 // "Start a return" button that opens the Figma return form in a native <dialog>.
-export function ReturnStarter() {
+export function ReturnStarter({
+  label = "Start a return",
+  className = "mt-6 h-[50px] w-full rounded-lg sm:w-[280px]",
+}: {
+  label?: string;
+  className?: string;
+}) {
   const dialog = useRef<HTMLDialogElement>(null);
   const [done, setDone] = useState(false);
   const {
@@ -49,9 +55,9 @@ export function ReturnStarter() {
       <button
         type="button"
         onClick={() => dialog.current?.showModal()}
-        className={buttonStyles("brand", "mt-6 h-[50px] w-full rounded-lg sm:w-[280px]")}
+        className={buttonStyles("brand", className)}
       >
-        Start a return
+        {label}
       </button>
 
       <dialog

@@ -1,9 +1,11 @@
 import type { Metadata } from "next";
-import { PolicyPage } from "@/components/pages/policy-page";
-import { PRIVACY } from "@/data/policies";
+import { LegalDocument } from "@/components/pages/legal-document";
+import { LEGAL_LAST_UPDATED, PRIVACY_DOC } from "@/data/legal";
 
 export const metadata: Metadata = { title: "Privacy Policy | Retrorift" };
 
-export default function Page() {
-  return <PolicyPage {...PRIVACY} />;
+export default function PrivacyPage() {
+  return (
+    <LegalDocument title="Privacy Policy" lastUpdated={LEGAL_LAST_UPDATED} blocks={PRIVACY_DOC} />
+  );
 }
