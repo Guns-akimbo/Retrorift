@@ -1,7 +1,29 @@
 import Image from "next/image";
 import { Reveal } from "@/components/ui/reveal";
+import { ButtonLink } from "@/components/ui/button-link";
 
-// "Hoodie or Sweatshirt?" (1320 × 899) and "One pair, endless plans." (1307 × 1633) photo banners.
+// Full-width photo banners: "Explore Collections" and "Hoodie or Sweatshirt?" (1320 × 899),
+// "One pair, endless plans." (1307 × 1633).
+
+export function CollectionBanner() {
+  return (
+    <div className="group relative aspect-[4/5] overflow-hidden sm:aspect-[4/3] md:aspect-[1320/899]">
+      <Image
+        src="/images/home/slide-cargo.png"
+        alt="Two models in pink and tan cargo sets against a purple and orange backdrop"
+        fill
+        sizes="(min-width: 1440px) 1320px, 100vw"
+        className="object-cover transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
+      />
+      <ButtonLink
+        href="/shop"
+        className="absolute bottom-6 left-6 min-w-[240px] md:bottom-10 md:left-16 md:min-w-[283px]"
+      >
+        Explore Collections
+      </ButtonLink>
+    </div>
+  );
+}
 
 export function HoodieBanner() {
   return (

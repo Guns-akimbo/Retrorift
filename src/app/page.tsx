@@ -3,10 +3,10 @@ import { Footer } from "@/components/layout/footer";
 import { Hero } from "@/components/home/hero";
 import { SectionIntro } from "@/components/home/section-intro";
 import { ImageTile } from "@/components/home/image-tile";
-import { CollectionSlider } from "@/components/home/collection-slider";
+import { LookbookStrip } from "@/components/home/lookbook-strip";
 import { ProductRow } from "@/components/home/product-row";
 import { CategoryGrid } from "@/components/home/category-grid";
-import { HoodieBanner, OnePairBanner } from "@/components/home/feature-banners";
+import { CollectionBanner, HoodieBanner, OnePairBanner } from "@/components/home/feature-banners";
 import { Wholesale } from "@/components/home/wholesale";
 import { Newsletter, PatternBand } from "@/components/home/newsletter";
 import { Reveal } from "@/components/ui/reveal";
@@ -39,10 +39,14 @@ export default function Home() {
           </Reveal>
         </section>
 
-        <section className={`${container} mt-20 md:mt-[93px]`}>
+        <div className="mt-10 md:mt-[60px]">
+          <LookbookStrip />
+        </div>
+
+        <section className={`${container} mt-10 md:mt-[61px]`}>
           <SectionIntro />
           <Reveal className="mt-8 md:mt-[76px]">
-            <CollectionSlider />
+            <CollectionBanner />
           </Reveal>
         </section>
 

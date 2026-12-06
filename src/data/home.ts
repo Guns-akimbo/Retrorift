@@ -35,27 +35,6 @@ export const DECEMBER_COLLECTION: Product[] = [
   { id: "dc-4", name: "Crop Top", price: 55000, image: "/images/home/product-green.png" },
 ];
 
-export const COLLECTION_SLIDES = [
-  {
-    image: "/images/home/slide-cargo.png",
-    alt: "Two models in pink and tan cargo sets against a purple and orange backdrop",
-    cta: "Explore Collections",
-    href: "/shop",
-  },
-  {
-    image: "/images/home/hoodie-or-sweatshirt.png",
-    alt: "Two models in brown and navy hoodies sitting against a colour-blocked wall",
-    cta: "Shop Hoodies",
-    href: "/shop?category=hoodies",
-  },
-  {
-    image: "/images/home/unisex-rack.png",
-    alt: "A rail of colourful t-shirts on white hangers",
-    cta: "Shop Tees",
-    href: "/shop?category=tees",
-  },
-];
-
 export const FOOTER_COLUMNS = [
   {
     title: "Help",

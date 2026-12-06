@@ -16,6 +16,27 @@
   --font-display: var(--font-syne), var(--font-inter), sans-serif;
 }
 
+/* Lookbook strip: scrolls left forever; the content is doubled, so -50% is one full loop */
+@keyframes marquee {
+  to {
+    transform: translateX(-50%);
+  }
+}
+.marquee {
+  animation: marquee 45s linear infinite;
+}
+@media (prefers-reduced-motion: reduce) {
+  .marquee {
+    animation: none;
+  }
+  .marquee > [aria-hidden="true"] {
+    display: none;
+  }
+  .marquee-wrap {
+    overflow-x: auto;
+  }
+}
+
 body {
   background: var(--color-paper);
   color: var(--color-ink);

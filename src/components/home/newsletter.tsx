@@ -37,7 +37,12 @@ export function Newsletter() {
           Sign up for our newsletter for new arrivals, events, and competitions.
         </h2>
 
-        <form onSubmit={handleSubmit(onSubmit)} noValidate className="w-full max-w-[656px]">
+        <form
+          onSubmit={handleSubmit(onSubmit)}
+          noValidate
+          suppressHydrationWarning
+          className="w-full max-w-[656px]"
+        >
           <label htmlFor="newsletter-email" className="text-sm">
             Email Address
           </label>
