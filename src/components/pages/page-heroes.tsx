@@ -17,13 +17,13 @@ export function PageTitle({
 }) {
   return (
     <div className="bg-mist">
-      <Reveal className="mx-auto max-w-[1440px] px-4 pt-10 pb-8 md:px-[60px] md:pt-12 md:pb-10">
+      <Reveal className="mx-auto max-w-[1440px] px-4 pt-10 pb-8 md:px-[96px] md:pt-[62px] md:pb-9">
         <h1
-          className={`font-display text-[clamp(2.25rem,6vw,4.5rem)] leading-none font-extrabold ${uppercase ? "uppercase" : ""}`}
+          className={`font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-none font-extrabold ${uppercase ? "uppercase" : ""}`}
         >
           {lead} <span className="text-brand">{accent}</span>
         </h1>
-        {intro && <p className="mt-3 max-w-[560px] text-base md:text-lg">{intro}</p>}
+        {intro && <p className="mt-3 max-w-[600px] text-base md:text-xl">{intro}</p>}
       </Reveal>
     </div>
   );

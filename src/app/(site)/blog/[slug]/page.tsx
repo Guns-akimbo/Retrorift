@@ -3,6 +3,7 @@ import Image from "next/image";
 import Link from "next/link";
 import { notFound } from "next/navigation";
 import { PostCard } from "@/components/pages/post-card";
+import { FramedPhoto } from "@/components/pages/framed-photo";
 import { Reveal } from "@/components/ui/reveal";
 import { POSTS, formatPostDate, getPost, type Block } from "@/data/blog";
 
@@ -64,16 +65,7 @@ export default async function BlogPostPage({ params }: Params) {
       </header>
 
       <figure>
-        <div className="relative aspect-[4/3] md:aspect-[1440/720]">
-          <Image
-            src={post.image}
-            alt={post.imageAlt}
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
+        <FramedPhoto src={post.image} alt={post.imageAlt} priority />
         {post.caption && (
           <figcaption className="text-muted px-4 pt-3 text-center text-xs">
             {post.caption}

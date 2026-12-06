@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PageTitle } from "@/components/pages/page-heroes";
+import { FramedPhoto } from "@/components/pages/framed-photo";
 import { PostCard } from "@/components/pages/post-card";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
@@ -17,22 +18,15 @@ export default function BlogPage() {
       <PageTitle
         lead="The"
         accent="Blog"
-        intro="Style notes, care tips and stories from the Retrorift crew."
+        intro="Good clothes deserve good care."
         uppercase={false}
       />
 
-      <figure>
-        <div className="relative aspect-[4/3] md:aspect-[1440/720]">
-          <Image
-            src="/images/pages/blog-hero.jpg"
-            alt="A model standing still while two people walk past in motion blur"
-            fill
-            priority
-            sizes="100vw"
-            className="object-cover"
-          />
-        </div>
-      </figure>
+      <FramedPhoto
+        src="/images/pages/blog-hero.jpg"
+        alt="A model standing still while two people walk past in motion blur"
+        priority
+      />
 
       <div className="mx-auto max-w-[1440px] px-4 md:px-[60px]">
         <Reveal className="relative mt-16 grid items-center md:mt-[120px] md:grid-cols-[800px_1fr]">

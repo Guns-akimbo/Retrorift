@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import Image from "next/image";
 import { PatternHero } from "@/components/pages/page-heroes";
+import { FramedPhoto } from "@/components/pages/framed-photo";
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = { title: "Sustainability | Retrorift" };
@@ -77,17 +78,10 @@ export default function SustainabilityPage() {
         </div>
       </section>
 
-      <div className="relative h-[360px] overflow-hidden bg-[#ddd8d8] md:h-[722px]">
-        <Image
-          src="/images/pages/sus-photo.jpg"
-          alt="A model standing still while two people walk past in motion blur"
-          fill
-          sizes="100vw"
-          className="object-cover object-top"
-        />
-        <div className="absolute inset-0 bg-black/10" />
-        <div className="absolute inset-4 border border-[#b297f8] md:inset-x-[51px] md:inset-y-[44px]" />
-      </div>
+      <FramedPhoto
+        src="/images/pages/sus-photo.jpg"
+        alt="A model standing still while two people walk past in motion blur"
+      />
 
       <section className={grey}>
         <Reveal className={`${container} space-y-5 py-14 md:py-20`}>

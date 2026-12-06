@@ -65,7 +65,7 @@ export default function ProductCarePage() {
             fill
             priority
             sizes="100vw"
-            className="object-cover"
+            className="object-cover object-top"
           />
         </div>
         <figcaption className="px-4 pt-5 text-center text-sm">
