@@ -23,7 +23,8 @@ export function FilterPopover({
   selected: string[];
   onToggle: (id: string) => void;
   multiple?: boolean;
-  align?: "left" | "right";
+  /** "end-phone": opens leftwards on phones (pill near the right edge), rightwards from tablet up */
+  align?: "left" | "right" | "end-phone";
   /** Shown instead of the count, e.g. the chosen sort */
   valueLabel?: string;
   /** Icon-only round button that opens to the left, for tight phone rows */
@@ -73,7 +74,7 @@ export function FilterPopover({
           aria-controls={id}
           onClick={() => setOpen((value) => !value)}
           className={cn(
-            "flex h-10 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors",
+            "flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors sm:gap-2 sm:px-4",
             active || open
               ? "border-[#121214] bg-[#121214] text-white"
               : "border-[#d9dae0] bg-white hover:border-[#121214]",
@@ -111,7 +112,13 @@ export function FilterPopover({
             className={cn(
               "absolute top-full z-30 mt-2 min-w-[220px] rounded-2xl border border-[#ececef] bg-white p-2 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]",
               // "right" only from tablet up: on phones the pill wraps to the left edge
-              compact ? "right-0" : align === "right" ? "left-0 sm:right-0 sm:left-auto" : "left-0",
+              compact
+                ? "right-0"
+                : align === "right"
+                  ? "left-0 sm:right-0 sm:left-auto"
+                  : align === "end-phone"
+                    ? "right-0 sm:right-auto sm:left-0"
+                    : "left-0",
             )}
           >
             {options.map((option) => {

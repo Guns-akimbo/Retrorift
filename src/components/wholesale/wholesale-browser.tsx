@@ -36,13 +36,14 @@ export function WholesaleBrowser() {
 
   const pill = (on: boolean) =>
     cn(
-      "h-10 shrink-0 rounded-full px-3.5 text-sm whitespace-nowrap transition-colors sm:px-5",
+      "h-10 shrink-0 rounded-full px-3 text-sm whitespace-nowrap transition-colors sm:px-5",
       on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] hover:bg-[#e5dcfd]",
     );
 
   const productFilter = (
     <FilterPopover
       label="Product"
+      align="end-phone"
       options={PRODUCT_TYPES}
       selected={types}
       onToggle={(id) => setTypes((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]))}
@@ -66,8 +67,8 @@ export function WholesaleBrowser() {
         <p className="text-muted text-sm">{results.length} products</p>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 mt-3 flex items-center gap-2 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur md:top-[77px] md:-mx-[60px] md:px-[60px]">
-        <div className="-my-1 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
+      <div className="sticky top-16 z-20 -mx-4 mt-3 flex items-center gap-1.5 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur sm:gap-2 md:top-[77px] md:-mx-[60px] md:px-[60px]">
+        <div className="-my-1 flex min-w-0 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto py-1 sm:gap-2">
           <button
             type="button"
             onClick={() => setCategory(null)}
@@ -87,13 +88,13 @@ export function WholesaleBrowser() {
               {c.label}
             </button>
           ))}
-          <div className="sm:hidden">{productFilter}</div>
         </div>
-        <div className="hidden sm:block">{productFilter}</div>
-        <div className="sm:hidden">
+        {/* Outside the scrolling row, which would clip its menu */}
+        {productFilter}
+        <div className="ml-auto sm:hidden">
           <FilterPopover {...sortProps} compact />
         </div>
-        <div className="hidden sm:block">
+        <div className="ml-auto hidden sm:block">
           <FilterPopover {...sortProps} align="right" />
         </div>
       </div>
