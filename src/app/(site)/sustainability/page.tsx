@@ -1,213 +1,151 @@
 import type { Metadata } from "next";
 import Image from "next/image";
-import Link from "next/link";
-import { ArrowRight } from "lucide-react";
-import { PageTitle } from "@/components/pages/page-heroes";
-import { ButtonLink } from "@/components/ui/button-link";
+import { PatternHero } from "@/components/pages/page-heroes";
 import { Reveal } from "@/components/ui/reveal";
 
 export const metadata: Metadata = { title: "Sustainability | Retrorift" };
 
-// No Figma design exists for this page; it follows the Our Story / Product Care layout.
-// CONFIRM: every statement about how Retrorift makes and packs its clothes, before launch.
+// Built from the Figma "Sustainability" frame (660:9432); copy is the design's text.
+// The design said "At Kai," in the third paragraph, which reads as a leftover from another
+// brand, so it says "At Retrorift" here.
 
-const PILLARS = [
-  {
-    number: "01",
-    title: "Made to last",
-    text: "The most sustainable garment is the one you keep wearing. We choose fabrics and construction that hold their shape and colour wash after wash, and cuts that outlive the trend cycle.",
-    image: "/images/home/ws-sweatpants.jpg",
-    alt: "Close-up of folded sweatpants in cream, grey, brown and black",
-  },
-  {
-    number: "02",
-    title: "Small drops, not mountains of stock",
-    text: "We release considered collections in small runs instead of flooding the rails with new stock every week. Less overproduction means less waste, and every piece is worth owning.",
-    image: "/images/home/tracksuit-product.jpg",
-    alt: "A brown and a black hoodie-and-sweatpant set side by side",
-  },
-  {
-    number: "03",
-    title: "Lighter packaging",
-    text: "We're moving our packaging to recyclable and reusable materials and cutting single-use plastic wherever we can, without letting your order arrive damaged.",
-    image: "/images/pages/care-store.jpg",
-    alt: "Neatly folded sweatshirts stacked on a wooden shelf",
-  },
-  {
-    number: "04",
-    title: "Care that extends life",
-    text: "How you wash, dry and store clothes decides how long they last. Our Product Care guide shows the small habits that keep pieces looking new for longer.",
-    image: "/images/pages/care-air-dry.jpg",
-    alt: "Clothes air-drying on a wooden rail in a bright room",
-    link: { label: "Read the care guide", href: "/product-care" },
-  },
-];
-
-const WORKING_ON = [
-  "Publishing where our fabrics come from and who makes our clothes",
-  "Switching every mailer and swing tag to recyclable or reusable materials",
-  "Offering repairs for seams, drawcords and zips, so a small fault doesn't end a garment's life",
-  "Finding a partner to take back pieces you no longer wear",
-];
-
-const YOUR_PART = [
-  { title: "Wash less, wash cool", text: "Most pieces don't need a wash after every wear." },
-  { title: "Skip the dryer", text: "Air-drying protects shape and saves energy." },
-  { title: "Repair before replacing", text: "A loose seam or drawcord is an easy fix." },
-  { title: "Pass it on", text: "Swap, gift or donate what you've stopped wearing." },
-];
-
-const container = "mx-auto max-w-[1440px] px-4 md:px-[60px]";
+const grey = "bg-[#eaebee]"; // the design's 80% white over grey #989AAB
+const container = "mx-auto max-w-[1440px] px-4 md:px-[100px]";
 
 export default function SustainabilityPage() {
   return (
-    <div className="bg-mist">
-      <PageTitle
-        lead="Wear it"
-        accent="longer."
-        intro="Fewer, better pieces, made to be worn for years, not weeks."
-      />
+    <>
+      <PatternHero title="Sustainability at Retrorift" tall />
 
-      <div className="relative aspect-[4/3] md:aspect-[1440/640]">
-        <Image
-          src="/images/home/ws-hoodies.png"
-          alt="Hoodies in black, tan, olive and cream laid together"
-          fill
-          priority
-          sizes="100vw"
-          className="object-cover"
-        />
-      </div>
-
-      <Reveal className="mx-auto max-w-[900px] px-4 py-16 text-center md:py-24">
-        <p className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] leading-snug font-bold">
-          Streetwear moves fast. Our clothes don&apos;t have to.{" "}
-          <span className="text-brand">We design for the long run.</span>
+      <Reveal className="mx-auto max-w-[1440px] space-y-3 px-4 py-14 text-lg leading-snug md:px-[58px] md:py-[77px] md:text-2xl">
+        <p>
+          We acknowledge that the fashion and textile industry is not inherently sustainable. In
+          fact, the idea of a &ldquo;sustainable fashion brand&rdquo; can seem contradictory.
         </p>
-        <p className="mx-auto mt-5 max-w-[640px] text-base leading-relaxed md:text-lg">
-          Fashion is one of the world&apos;s most wasteful industries. We can&apos;t fix that alone,
-          but we can make fewer things, make them well and help you keep them going.
+        <p>
+          Ideally, the most sustainable choice would be to stop producing new clothes altogether.
+          However, we understand that this is not realistic. Fashion plays an important role in our
+          everyday lives, and the textile industry is one of the largest industries in the world,
+          providing livelihoods for millions of people.
+        </p>
+        <p>
+          At Retrorift, we are committed to making continuous improvements by adopting more
+          sustainable practices that reduce the environmental impact of our production and daily
+          operations.
+        </p>
+        <p>
+          We are always exploring better fabric options and more responsible production methods. Our
+          journey involves constant learning, growth, and a commitment to doing better. Above all,
+          we believe in being transparent and honest with our customers. We will never make
+          misleading sustainability claims or use environmental responsibility as a marketing
+          gimmick.
         </p>
       </Reveal>
 
-      <section className={`${container} space-y-16 md:space-y-24`}>
-        {PILLARS.map((pillar, i) => (
-          <Reveal key={pillar.title} className="grid items-center gap-8 md:grid-cols-2 md:gap-16">
-            <div
-              className={`group relative aspect-[4/3] overflow-hidden ${i % 2 ? "md:order-2" : ""}`}
-            >
-              <Image
-                src={pillar.image}
-                alt={pillar.alt}
-                fill
-                sizes="(min-width: 768px) 50vw, 100vw"
-                className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
-              />
-            </div>
-            <div className="max-w-[480px]">
-              <p className="font-display text-brand text-sm font-bold">{pillar.number}</p>
-              <h2 className="font-display mt-2 text-[clamp(1.5rem,2.4vw,2rem)] leading-tight font-bold">
-                {pillar.title}
-              </h2>
-              <p className="mt-4 text-base leading-relaxed">{pillar.text}</p>
-              {pillar.link && (
-                <Link
-                  href={pillar.link.href}
-                  className="text-brand group/link mt-5 inline-flex items-center gap-1.5 font-medium"
-                >
-                  {pillar.link.label}
-                  <ArrowRight className="size-4 transition-transform group-hover/link:translate-x-1" />
-                </Link>
-              )}
-            </div>
-          </Reveal>
-        ))}
-      </section>
-
-      <section
-        className="bg-brand mt-20 text-white md:mt-[120px]"
-        style={{
-          backgroundImage:
-            "radial-gradient(circle at 85% 20%, #5f22f0 0, transparent 40%), radial-gradient(circle at 10% 90%, #8a5ff5 0, transparent 40%)",
-        }}
-      >
-        <div
-          className={`${container} grid gap-10 py-16 md:grid-cols-[1fr_1.3fr] md:gap-20 md:py-24`}
-        >
+      <section className={grey}>
+        <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 md:grid-cols-[766fr_614fr] md:px-[30px] md:py-[68px]">
           <Reveal>
-            <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-bold">
-              What we&apos;re working on
-            </h2>
-            <p className="mt-4 max-w-[420px] text-base leading-relaxed text-white/85">
-              We&apos;re a young brand and we&apos;d rather be honest than make big claims. These
-              are the next steps we&apos;re taking. We&apos;ll report progress on this page.
-            </p>
-          </Reveal>
-          <Reveal delay={0.1}>
-            <ol className="divide-y divide-white/20 border-y border-white/20">
-              {WORKING_ON.map((item, i) => (
-                <li key={item} className="flex gap-5 py-5">
-                  <span className="font-display text-sm font-bold text-white/60">
-                    {String(i + 1).padStart(2, "0")}
-                  </span>
-                  <span className="text-base md:text-lg">{item}</span>
-                </li>
-              ))}
-            </ol>
-          </Reveal>
-        </div>
-      </section>
-
-      <section className={`${container} py-16 md:py-24`}>
-        <Reveal>
-          <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">Your part</h2>
-          <p className="mt-2 text-base md:text-lg">Small habits that make a real difference.</p>
-        </Reveal>
-        <div className="mt-8 grid gap-4 sm:grid-cols-2 lg:grid-cols-4">
-          {YOUR_PART.map((tip, i) => (
-            <Reveal key={tip.title} delay={i * 0.06}>
-              <div className="h-full rounded-xl bg-white p-6 transition-transform duration-300 hover:-translate-y-1">
-                <span className="bg-lilac font-display text-brand grid size-10 place-items-center rounded-full text-sm font-bold">
-                  {i + 1}
-                </span>
-                <h3 className="mt-4 font-semibold">{tip.title}</h3>
-                <p className="mt-1 text-sm leading-relaxed">{tip.text}</p>
-              </div>
-            </Reveal>
-          ))}
-        </div>
-      </section>
-
-      <section className="relative overflow-hidden bg-[#ececee]">
-        <div
-          aria-hidden
-          className="absolute inset-x-0 bottom-0 h-1/2 bg-[url('/brand/pattern-band.png')] bg-[length:900px_auto] opacity-20"
-        />
-        <div className="relative mx-auto grid max-w-[1440px] items-center md:grid-cols-2">
-          <Reveal className="px-4 py-16 md:py-0 md:pr-10 md:pl-[100px]">
-            <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight font-bold">
-              Got an idea or a question?
-            </h2>
-            <p className="mt-4 max-w-[460px] text-base leading-relaxed">
-              We&apos;re still learning, and we&apos;d love to hear how we can do better, whether
-              it&apos;s about fabrics, packaging or what happens to clothes at the end of their
-              life.
-            </p>
-            <ButtonLink href="/contact-us" className="mt-6 w-full rounded-lg sm:w-[420px]">
-              Talk to us
-            </ButtonLink>
-          </Reveal>
-          <div className="relative aspect-[4/3] md:aspect-auto md:h-[560px]">
             <Image
-              src="/images/home/one-pair.png"
-              alt="A model carrying an armful of sweatpants and hoodies"
-              fill
-              sizes="(min-width: 768px) 50vw, 100vw"
-              className="object-cover object-[50%_30%]"
+              src="/images/pages/sus-pillars-wheel.png"
+              alt="The pillars of a great fashion product: Style (does it align with the brand's aesthetic and current fashion trends?), Performance (does it deliver on quality, durability, comfort and value?) and Impact (does the material and production process minimise environmental impact and support responsible fashion?)"
+              width={1319}
+              height={1193}
+              sizes="(min-width: 768px) 53vw, 100vw"
+              className="h-auto w-full"
             />
-          </div>
+          </Reveal>
+          <Reveal delay={0.1} className="max-w-[487px] md:max-w-[614px]">
+            <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">
+              Product Performance
+            </h2>
+            <div className="mt-6 max-w-[487px] space-y-6 text-lg leading-snug md:mt-8 md:text-2xl">
+              <p>
+                Every product from our brand is expected to meet customer expectations and comply
+                with our Performance Standards for Raw Materials and Finished Products. These
+                standards help ensure that products remain durable under different environmental
+                conditions and that materials do not cause unwanted reactions during the
+                manufacturing process.
+              </p>
+              <p>
+                To maintain our high standards of craftsmanship, we use an internal framework called
+                &ldquo;Style, Performance and Impact.&rdquo; This framework guides the development
+                of every product across our brands while informing decisions about environmentally
+                responsible materials and investments in material innovation.
+              </p>
+            </div>
+          </Reveal>
         </div>
       </section>
-    </div>
+
+      <div className="relative h-[360px] overflow-hidden bg-[#ddd8d8] md:h-[722px]">
+        <Image
+          src="/images/pages/sus-photo.jpg"
+          alt="A model standing still while two people walk past in motion blur"
+          fill
+          sizes="100vw"
+          className="object-cover object-top"
+        />
+        <div className="absolute inset-0 bg-black/10" />
+        <div className="absolute inset-4 border border-[#b297f8] md:inset-x-[51px] md:inset-y-[44px]" />
+      </div>
+
+      <section className={grey}>
+        <Reveal className={`${container} space-y-5 py-14 md:py-20`}>
+          <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">
+            Creating Products with Care
+          </h2>
+          <p className="max-w-[1000px] text-lg leading-snug md:text-2xl">
+            We are committed to exploring innovative materials and adopting more responsible
+            production methods. Our approach focuses on reducing waste and pollution, extending the
+            life of our products, and supporting practices that help protect and restore the natural
+            environment.
+          </p>
+        </Reveal>
+      </section>
+
+      <section>
+        <Reveal className={`${container} space-y-5 py-14 md:py-20`}>
+          <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">
+            Supporting Our Communities
+          </h2>
+          <p className="max-w-[1000px] text-lg leading-snug md:text-2xl">
+            We are committed to strengthening the communities where our employees live and work. We
+            also strive to equip our supply chain partners with the resources, knowledge, and
+            support they need to grow and thrive in the regions where we operate.
+          </p>
+        </Reveal>
+      </section>
+
+      <section className="relative overflow-hidden bg-[#7f51f3] text-white md:h-[663px]">
+        <div className="relative aspect-[16/10] md:absolute md:inset-0 md:aspect-auto">
+          <Image
+            src="/images/pages/sus-ceo.jpg"
+            alt="Blessing Friday, Chief Executive Officer of Retrorift, smiling in a burgundy suit"
+            fill
+            sizes="100vw"
+            className="object-cover object-[75%_20%]"
+          />
+          <div
+            className="absolute inset-0 hidden md:block"
+            style={{
+              backgroundImage:
+                "linear-gradient(90.8deg, #7f51f3 16%, rgba(127,81,243,0.8) 48%, rgba(127,81,243,0.5) 59%, rgba(127,81,243,0.23) 68%, rgba(127,81,243,0) 83%)",
+            }}
+          />
+        </div>
+        <Reveal className="relative px-4 py-12 md:absolute md:top-[223px] md:left-[111px] md:p-0">
+          <blockquote className="font-display max-w-[635px] text-xl leading-snug font-semibold md:text-2xl">
+            Through thoughtful design, innovative materials, and more responsible sourcing, we are
+            bringing together timeless style and modern creativity to shape fashion that evolves
+            with changing trends while staying true to our brand identity.
+          </blockquote>
+          <div className="mt-8 md:mt-10">
+            <p className="text-2xl md:text-[28px]">Blessing Friday</p>
+            <p className="text-lg md:text-xl">Chief Executive Officer</p>
+            <p className="text-base">Retrorift</p>
+          </div>
+        </Reveal>
+      </section>
+    </>
   );
 }

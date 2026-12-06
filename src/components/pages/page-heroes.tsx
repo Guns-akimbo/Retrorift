@@ -56,10 +56,18 @@ export function PhotoHero({
 }
 
 /** Purple band with the faint brand pattern (FAQ and the policy pages). */
-export function PatternHero({ title, intro }: { title: string; intro?: string }) {
+export function PatternHero({
+  title,
+  intro,
+  tall = false,
+}: {
+  title: string;
+  intro?: string;
+  tall?: boolean;
+}) {
   return (
     <section
-      className="bg-brand relative isolate overflow-hidden px-4 py-20 text-center text-white md:py-[150px]"
+      className={`bg-brand relative isolate flex items-center justify-center overflow-hidden px-4 py-20 text-center text-white md:py-[150px] ${tall ? "md:min-h-[553px] md:pt-[190px]" : ""}`}
       style={{
         backgroundImage:
           "radial-gradient(circle at 85% 0%, #5f22f0 0, transparent 40%), radial-gradient(circle at 0% 100%, #6a35f1 0, transparent 35%)",
