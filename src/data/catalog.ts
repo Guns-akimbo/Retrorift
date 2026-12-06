@@ -39,7 +39,13 @@ export const COLLECTIONS = [
 ] as const;
 export type CollectionId = (typeof COLLECTIONS)[number]["id"];
 
-export type Colour = { name: string; hex: string; image: string };
+export type Colour = {
+  name: string;
+  hex: string;
+  image: string;
+  /** Transparent cut-out of the garment alone, used to stack outfits in the Lookbook */
+  cutout?: string;
+};
 
 export type Product = {
   slug: string;
@@ -277,6 +283,74 @@ export const PRODUCTS: Product[] = [
     details: ["Fitted, cropped length", "Short sleeves"],
     bestSelling: 13,
     addedAt: "2026-10-28",
+  },
+  // From the Figma Lookbook. CONFIRM: names and prices are placeholders.
+  {
+    slug: "classic-crew-sweatshirt",
+    name: "Classic Crew Sweatshirt",
+    price: 38000,
+    category: "unisex",
+    type: "sweatshirts",
+    collection: "cozy",
+    colours: (
+      [
+        ["Burgundy", "#5c1420", "burgundy"],
+        ["Cream", "#efece4", "cream"],
+        ["Navy", "#1c2a55", "navy"],
+        ["Olive", "#4b5a26", "olive"],
+        ["Black", "#141416", "black"],
+      ] as const
+    ).map(([name, hex, file]) => {
+      const image = img(`lookbook/sweat-${file}.webp`);
+      return { name, hex, image, cutout: image };
+    }),
+    inStock: ["S", "M", "L", "XL", "2XL"],
+    description: "A heavyweight crew-neck sweatshirt with a kangaroo pocket, in five easy colours.",
+    details: ["Relaxed, dropped-shoulder fit", "Kangaroo pocket", "Ribbed collar, cuffs and hem"],
+    bestSelling: 3,
+    addedAt: "2026-12-01",
+  },
+  {
+    slug: "cropped-tee",
+    name: "Cropped Tee",
+    price: 18000,
+    category: "women",
+    type: "t-shirts",
+    collection: "cozy",
+    colours: [
+      {
+        name: "Burgundy",
+        hex: "#5c1420",
+        image: img("lookbook/cutout-cropped-tee.webp"),
+        cutout: img("lookbook/cutout-cropped-tee.webp"),
+      },
+    ],
+    inStock: ["S", "M", "L", "XL"],
+    description: "A boxy cropped tee that sits right at the waist of high-rise bottoms.",
+    details: ["Boxy, cropped fit", "Short sleeves", "Heavy cotton jersey"],
+    bestSelling: 6,
+    addedAt: "2026-12-01",
+  },
+  {
+    slug: "cuffed-joggers",
+    name: "Cuffed Joggers",
+    price: 40000,
+    category: "unisex",
+    type: "baggie-pants",
+    collection: "cozy",
+    colours: [
+      {
+        name: "Black",
+        hex: "#141416",
+        image: img("lookbook/cutout-joggers.webp"),
+        cutout: img("lookbook/cutout-joggers.webp"),
+      },
+    ],
+    inStock: ["S", "M", "L", "XL", "2XL"],
+    description: "Roomy joggers with a drawcord waist and cuffed ankles.",
+    details: ["Baggy leg", "Elasticated cuffs", "Drawcord waist", "Side pockets"],
+    bestSelling: 5,
+    addedAt: "2026-12-01",
   },
 ];
 

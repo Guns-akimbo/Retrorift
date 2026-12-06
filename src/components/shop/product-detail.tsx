@@ -43,6 +43,8 @@ export function ProductDetail({ product }: { product: Product }) {
   ];
   const [activeImage, setActiveImage] = useState(0);
   const mainImage = gallery[Math.min(activeImage, gallery.length - 1)];
+  // Garment cut-outs (no background) sit inside the frame instead of filling it
+  const isCutout = (src: string) => product.colours.some((c) => c.cutout === src);
 
   const requireSize = () => {
     if (!size) {
@@ -87,7 +89,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 fill
                 priority
                 sizes="(min-width: 1024px) 560px, 100vw"
-                className="object-cover object-top"
+                className={isCutout(mainImage) ? "object-contain p-10" : "object-cover object-top"}
               />
             </motion.div>
           </AnimatePresence>
@@ -115,7 +117,13 @@ export function ProductDetail({ product }: { product: Product }) {
                   image === mainImage ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
                 )}
               >
-                <Image src={image} alt="" fill sizes="80px" className="object-cover object-top" />
+                <Image
+                  src={image}
+                  alt=""
+                  fill
+                  sizes="80px"
+                  className={isCutout(image) ? "object-contain p-1.5" : "object-cover object-top"}
+                />
               </button>
             ))}
           </div>

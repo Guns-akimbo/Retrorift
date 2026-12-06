@@ -47,7 +47,8 @@ export function ProductCard({
             fill
             sizes={sizes}
             className={cn(
-              "object-cover transition-transform duration-700 ease-out group-hover:scale-[1.05]",
+              "transition-transform duration-700 ease-out group-hover:scale-[1.05]",
+              colour.cutout ? "object-contain p-6" : "object-cover",
               soldOut && "opacity-60 grayscale-[40%]",
             )}
           />

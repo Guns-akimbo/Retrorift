@@ -47,6 +47,9 @@ const fits = (p: Product, gender: Gender) =>
   p.category === "unisex" ||
   (gender === "female" ? p.category === "women" : p.category === "men");
 
+export const TOP_TYPE_OPTIONS = TOP_TYPES;
+export const BOTTOM_TYPE_OPTIONS = BOTTOM_TYPES;
+
 export const lookTops = (gender: Gender) =>
   wearable.filter((p) => TOP_TYPES.includes(p.type) && fits(p, gender));
 export const lookBottoms = (gender: Gender) =>
