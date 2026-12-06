@@ -34,7 +34,6 @@ export const useBag = create<BagState>()(
           const key = lineKey(slug, colour, size);
           const existing = lines.find((line) => line.key === key);
           return {
-            isOpen: true,
             lines: existing
               ? lines.map((line) =>
                   line.key === key

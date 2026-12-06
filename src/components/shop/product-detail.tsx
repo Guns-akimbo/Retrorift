@@ -11,6 +11,7 @@ import { POLICY } from "@/data/site";
 import { useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { cn } from "@/lib/utils";
+import { notifyAddedToBag } from "@/lib/notify";
 
 // CONFIRM: body measurements are a generic guide until the real size chart arrives.
 const SIZE_GUIDE = [
@@ -55,12 +56,12 @@ export function ProductDetail({ product }: { product: Product }) {
   const addToBag = () => {
     if (!requireSize() || !size) return;
     add({ slug: product.slug, colour: colour.name, size }, quantity);
+    notifyAddedToBag(product.name, `${colour.name} · Size ${size}`, quantity);
   };
 
   const buyNow = () => {
     if (!requireSize() || !size) return;
     add({ slug: product.slug, colour: colour.name, size }, quantity);
-    useBag.getState().close();
     router.push("/checkout");
   };
 

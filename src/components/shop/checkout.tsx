@@ -4,17 +4,18 @@ import Image from "next/image";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
-import { useForm } from "react-hook-form";
+import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, CreditCard, Landmark, Loader2, Lock, ShoppingBag } from "lucide-react";
+import { CreditCard, Landmark, Loader2, Lock, ShoppingBag } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
 import { SHIPPING_FEES } from "@/data/site";
-import { bagSubtotal, resolveLines, useBag } from "@/store/bag";
+import { bagCount, bagSubtotal, resolveLines, useBag } from "@/store/bag";
 import { useOrders, type Customer } from "@/store/orders";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { Field, fieldStyles } from "@/components/pages/field";
+import { Combobox } from "@/components/pages/combobox";
 import { cn } from "@/lib/utils";
 
 const NIGERIAN_STATES = [
@@ -89,25 +90,6 @@ export function shippingFee(country: string, state: string) {
   return state === "Lagos" ? SHIPPING_FEES.lagos : SHIPPING_FEES.nigeria;
 }
 
-function SelectField({
-  id,
-  children,
-  ...props
-}: React.SelectHTMLAttributes<HTMLSelectElement> & { id: string }) {
-  return (
-    <div className="relative">
-      <select
-        id={id}
-        {...props}
-        className={cn(fieldStyles, "appearance-none pr-10 invalid:text-[#b3b5c2]")}
-      >
-        {children}
-      </select>
-      <ChevronDown className="pointer-events-none absolute top-1/2 right-4 size-5 -translate-y-1/2" />
-    </div>
-  );
-}
-
 export function Checkout() {
   const router = useRouter();
   const hydrated = useHydrated();
@@ -121,6 +103,7 @@ export function Checkout() {
 
   const {
     register,
+    control,
     handleSubmit,
     watch,
     setValue,
@@ -256,26 +239,42 @@ export function Checkout() {
               </div>
               <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
                 <Field id="checkout-country" label="Country" error={errors.country?.message}>
-                  <SelectField
-                    {...input("country")}
-                    onChange={(event) => {
-                      setValue("country", event.target.value, { shouldValidate: true });
-                      setValue("state", "");
-                    }}
-                  >
-                    {COUNTRIES.map((name) => (
-                      <option key={name}>{name}</option>
-                    ))}
-                  </SelectField>
+                  <Controller
+                    control={control}
+                    name="country"
+                    render={({ field }) => (
+                      <Combobox
+                        id="checkout-country"
+                        value={field.value}
+                        onChange={(value) => {
+                          field.onChange(value);
+                          setValue("state", "");
+                        }}
+                        options={COUNTRIES}
+                        placeholder="Select country"
+                        invalid={!!errors.country}
+                        describedBy={describe("country")}
+                      />
+                    )}
+                  />
                 </Field>
                 <Field id="checkout-state" label="State" error={errors.state?.message}>
                   {country === "Nigeria" ? (
-                    <SelectField {...input("state")} required>
-                      <option value="">Select state</option>
-                      {NIGERIAN_STATES.map((name) => (
-                        <option key={name}>{name}</option>
-                      ))}
-                    </SelectField>
+                    <Controller
+                      control={control}
+                      name="state"
+                      render={({ field }) => (
+                        <Combobox
+                          id="checkout-state"
+                          value={field.value}
+                          onChange={(value) => field.onChange(value)}
+                          options={NIGERIAN_STATES}
+                          placeholder="Select state"
+                          invalid={!!errors.state}
+                          describedBy={describe("state")}
+                        />
+                      )}
+                    />
                   ) : (
                     <input
                       {...input("state")}
@@ -402,57 +401,81 @@ export function Checkout() {
 
       {/* Right: order summary */}
       <aside aria-label="Order summary" className="lg:sticky lg:top-28 lg:self-start">
-        <h2 className="border-b border-[#c9cbd4] pb-5 text-[32px] text-[#3a3a40]">Order Summary</h2>
-        <ul className="max-h-[520px] space-y-4 overflow-y-auto py-6 pr-1">
-          {items.map((item) => (
-            <li key={item.key} className="flex gap-3">
-              <div className="relative h-[114px] w-[134px] shrink-0 overflow-hidden bg-[#f2f0ee]">
-                <Image
-                  src={item.colourInfo.image}
-                  alt={item.product.name}
-                  fill
-                  sizes="134px"
-                  className="object-cover"
-                />
-              </div>
-              <div className="flex flex-1 items-end justify-between gap-3">
-                <div className="space-y-1.5 self-start text-base text-[#3a3a40]">
-                  <p>{item.quantity}x</p>
-                  <p>{item.product.name}</p>
-                  <p className="text-[#9a9cab]">Size: {item.size}</p>
-                  <span
-                    title={item.colour}
-                    className="block size-5 rounded-full ring-1 ring-black/10"
-                    style={{ backgroundColor: item.colourInfo.hex }}
+        <div className="rounded-2xl bg-[#f6f4fa] p-5 md:p-7">
+          <div className="flex items-baseline justify-between">
+            <h2 className="font-display text-xl font-bold text-[#3f2b85]">Order Summary</h2>
+            <span className="text-sm text-[#56565f]">
+              {bagCount(lines)} {bagCount(lines) === 1 ? "item" : "items"}
+            </span>
+          </div>
+
+          <ul className="mt-5 max-h-[420px] space-y-3 overflow-y-auto pr-1">
+            {items.map((item) => (
+              <li key={item.key} className="flex items-center gap-3 rounded-xl bg-white p-2.5">
+                <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+                  <Image
+                    src={item.colourInfo.image}
+                    alt={item.product.name}
+                    fill
+                    sizes="60px"
+                    className="object-cover object-top"
                   />
+                  <span className="bg-ink absolute top-1 right-1 grid size-5 place-items-center rounded-full text-[11px] text-white">
+                    {item.quantity}
+                  </span>
                 </div>
-                <p className="text-base text-[#3a3a40]">
+                <div className="min-w-0 flex-1">
+                  <p className="truncate text-sm font-medium">{item.product.name}</p>
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#56565f]">
+                    <span
+                      className="size-3 rounded-full ring-1 ring-black/10"
+                      style={{ backgroundColor: item.colourInfo.hex }}
+                    />
+                    {item.colour} · Size {item.size}
+                  </p>
+                </div>
+                <p className="shrink-0 text-sm font-medium">
                   {formatNaira(item.product.price * item.quantity)}
                 </p>
-              </div>
-            </li>
-          ))}
-        </ul>
-        <dl className="space-y-3 text-xl text-[#56565f]">
-          <div className="flex justify-between">
-            <dt>Subtotal</dt>
-            <dd className="text-[#121214]">{formatNaira(subtotal)}</dd>
+              </li>
+            ))}
+          </ul>
+
+          <dl className="mt-5 space-y-2.5 border-t border-[#e4e0ee] pt-5 text-sm">
+            <div className="flex justify-between">
+              <dt className="text-[#56565f]">Subtotal</dt>
+              <dd>{formatNaira(subtotal)}</dd>
+            </div>
+            <div className="flex justify-between">
+              <dt className="text-[#56565f]">Shipping</dt>
+              <dd>
+                {fee === null ? (
+                  <span className="text-[#9a9cab]">Select your state</span>
+                ) : (
+                  <>
+                    <span className="mr-1.5 text-xs text-[#9a9cab]">
+                      {country !== "Nigeria"
+                        ? "International"
+                        : state === "Lagos"
+                          ? "Lagos"
+                          : "Nigeria"}
+                    </span>
+                    {formatNaira(fee)}
+                  </>
+                )}
+              </dd>
+            </div>
+          </dl>
+          <div className="mt-5 flex items-baseline justify-between border-t border-[#e4e0ee] pt-5">
+            <span className="font-medium">Total</span>
+            <span className="font-display text-2xl font-bold text-[#3f2b85]">
+              {formatNaira(total)}
+            </span>
           </div>
-          <div className="flex justify-between">
-            <dt>Shipping</dt>
-            <dd className="text-[#121214]">
-              {fee === null ? (
-                <span className="text-base text-[#9a9cab]">Select your state</span>
-              ) : (
-                formatNaira(fee)
-              )}
-            </dd>
-          </div>
-        </dl>
-        <div className="mt-8 flex justify-between border-t border-[#c9cbd4] pt-8 text-[28px] text-[#3a3a40]">
-          <span>Total</span>
-          <span className="text-[#121214]">{formatNaira(total)}</span>
         </div>
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#9a9cab]">
+          <Lock className="size-3.5" /> Secure checkout
+        </p>
       </aside>
     </div>
   );

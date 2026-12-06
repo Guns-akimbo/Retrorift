@@ -9,6 +9,7 @@ import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
 import { useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { cn } from "@/lib/utils";
+import { notifyAddedToBag } from "@/lib/notify";
 
 /** Phone quick add: pick colour and size in a bottom sheet without leaving the grid. */
 export function QuickAddSheet({
@@ -158,6 +159,7 @@ export function QuickAddSheet({
                 onClick={() => {
                   if (!size) return;
                   add({ slug: product.slug, colour: colour.name, size }, quantity);
+                  notifyAddedToBag(product.name, `${colour.name} · Size ${size}`, quantity);
                   onClose();
                 }}
                 className="bg-brand h-12 min-w-0 flex-1 rounded-lg text-sm font-medium text-white transition-opacity disabled:opacity-40"

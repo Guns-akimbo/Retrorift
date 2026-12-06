@@ -7,6 +7,7 @@ import { motion } from "motion/react";
 import { Check, Copy } from "lucide-react";
 import { findOrder, useOrders } from "@/store/orders";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { copyWithToast } from "@/lib/notify";
 
 // Figma "Order Complete page" (211:2056). Fixes the design's "Thank your for your order!" typo.
 export function OrderComplete() {
@@ -33,7 +34,7 @@ export function OrderComplete() {
   }
 
   const copy = async () => {
-    await navigator.clipboard.writeText(order.trackingNumber);
+    await copyWithToast(order.trackingNumber, "Tracking number");
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };

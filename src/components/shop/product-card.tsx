@@ -8,6 +8,7 @@ import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
 import { useBag } from "@/store/bag";
 import { QuickAddSheet } from "@/components/shop/quick-add-sheet";
 import { cn } from "@/lib/utils";
+import { notifyAddedToBag } from "@/lib/notify";
 
 // Product tile from the Shop and Home designs, with quick add:
 // desktop shows sizes on hover; phones open a small sheet from the + button.
@@ -29,6 +30,7 @@ export function ProductCard({
 
   const quickAdd = (size: Size) => {
     add({ slug: product.slug, colour: colour.name, size });
+    notifyAddedToBag(product.name, `${colour.name} · Size ${size}`);
     setJustAdded(size);
     setTimeout(() => setJustAdded(null), 1500);
   };

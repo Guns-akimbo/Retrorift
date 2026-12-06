@@ -2,14 +2,31 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { Check } from "lucide-react";
+import { Check, Copy, Home, MapPin, Package, PackageCheck, Truck } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
 import { STAGES, findOrder, formatOrderDate, orderProgress, useOrders } from "@/store/orders";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { copyWithToast } from "@/lib/notify";
 import { cn } from "@/lib/utils";
 
-// Figma "Order Tracking page" (233:2155). Fixes from the review: "Order Placed" shows a date,
-// not the order number; "Quantity" is spelled correctly; totals add up.
+// Based on the Figma "Order Tracking page" (233:2155), restyled in the brand colours.
+// Fixes from the review: "Order Placed" shows a date, "Quantity" is spelled right, totals add up.
+
+const STAGE_ICONS = [Package, PackageCheck, Truck, Home];
+
+function CopyButton({ text, label }: { text: string; label: string }) {
+  return (
+    <button
+      type="button"
+      onClick={() => copyWithToast(text, label)}
+      aria-label={`Copy ${label.toLowerCase()}`}
+      className="rounded-md p-1 text-[#9a9cab] transition-colors hover:bg-[#f2f0f6] hover:text-[#3f2b85]"
+    >
+      <Copy className="size-3.5" />
+    </button>
+  );
+}
+
 export function OrderTracking({ code }: { code: string }) {
   const hydrated = useHydrated();
   const orders = useOrders((state) => state.orders);
@@ -20,6 +37,9 @@ export function OrderTracking({ code }: { code: string }) {
   if (!order) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
+        <span className="bg-lilac text-brand grid size-14 place-items-center rounded-full">
+          <Package className="size-7" />
+        </span>
         <h1 className="text-2xl">No order found for &ldquo;{code}&rdquo;</h1>
         <p className="text-muted max-w-md">
           Check the tracking number in your confirmation email and try again. Orders placed on
@@ -34,132 +54,295 @@ export function OrderTracking({ code }: { code: string }) {
 
   const { current, stageDate } = orderProgress(order);
   const delivered = stageDate(STAGES[3].afterHours);
+  const itemCount = order.lines.reduce((n, line) => n + line.quantity, 0);
+  const isDelivered = current === STAGES.length - 1;
+  const details = [
+    {
+      label: "Order Number",
+      value: `#${order.orderNumber}`,
+      copy: order.orderNumber,
+      copyLabel: "Order number",
+    },
+    {
+      label: "Tracking Number",
+      value: order.trackingNumber,
+      copy: order.trackingNumber,
+      copyLabel: "Tracking number",
+    },
+    { label: "Order Placed", value: formatOrderDate(new Date(order.placedAt)) },
+    { label: "Estimated Delivery", value: formatOrderDate(delivered) },
+  ];
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-12 pb-20 md:px-[60px] md:pt-[100px] md:pb-[140px]">
-      <h1 className="text-center text-[32px] text-[#3a3a40]">Order Tracking</h1>
+    <div className="bg-[#f6f4fa]">
+      <div className="mx-auto max-w-[1200px] space-y-5 px-4 pt-8 pb-20 md:px-[60px] md:pt-12 md:pb-28">
+        {/* Header card */}
+        <section className="bg-brand relative overflow-hidden rounded-2xl p-6 text-white md:p-8">
+          <div
+            aria-hidden
+            className="absolute inset-0 bg-[url('/brand/pattern-band.png')] bg-[length:600px_auto] opacity-[0.07]"
+          />
+          <div className="relative flex flex-wrap items-start justify-between gap-4">
+            <div>
+              <p className="text-sm text-white/75">Order Tracking</p>
+              <h1 className="font-display mt-1 text-2xl font-bold md:text-3xl">
+                {isDelivered ? "Delivered" : `Arriving by ${formatOrderDate(delivered)}`}
+              </h1>
+              <p className="mt-2 text-sm text-white/80">
+                {itemCount} {itemCount === 1 ? "item" : "items"} · Placed{" "}
+                {formatOrderDate(new Date(order.placedAt))}
+              </p>
+            </div>
+            <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-[#3f2b85]">
+              {STAGES[current].label}
+            </span>
+          </div>
+        </section>
 
-      <section className="mt-10">
-        <h2 className="text-2xl text-[#3a3a40]">Order Details</h2>
-        <dl className="mt-5 grid grid-cols-2 gap-6 md:grid-cols-5">
-          {[
-            ["Order Number", `#${order.orderNumber}`],
-            ["Order Placed", formatOrderDate(new Date(order.placedAt))],
-            ["Tracking Number", order.trackingNumber],
-            ["Estimated Delivery Date", formatOrderDate(delivered)],
-            ["Status", STAGES[current].label],
-          ].map(([label, value]) => (
-            <div key={label}>
-              <dt className="text-xs">{label}</dt>
-              <dd
-                className={cn(
-                  "mt-0.5 text-base break-all",
-                  label === "Status" && "text-brand font-medium",
+        {/* Key details */}
+        <section aria-label="Order details" className="grid grid-cols-2 gap-3 md:grid-cols-4">
+          {details.map((detail) => (
+            <div key={detail.label} className="min-w-0 rounded-xl bg-white p-4">
+              <p className="text-xs text-[#9a9cab]">{detail.label}</p>
+              <div className="mt-1 flex items-center gap-1">
+                <p className="truncate text-[15px] font-medium">{detail.value}</p>
+                {detail.copy && detail.copyLabel && (
+                  <CopyButton text={detail.copy} label={detail.copyLabel} />
                 )}
-              >
-                {value}
-              </dd>
+              </div>
             </div>
           ))}
-        </dl>
-      </section>
+        </section>
 
-      <section className="mt-12">
-        <h2 className="text-2xl text-[#3a3a40]">Order Tracking</h2>
-        <ol className="mt-4 grid grid-cols-4 rounded-lg border border-[#c9cbd4] px-2 py-8 md:px-11">
-          {STAGES.map((stage, i) => {
-            const done = i <= current;
-            return (
-              <li key={stage.id} className="relative flex flex-col items-center text-center">
-                {i > 0 && (
-                  <span
-                    aria-hidden
-                    className={cn(
-                      "absolute top-[13px] right-1/2 h-0.5 w-full",
-                      i <= current ? "bg-brand" : "bg-[#d9dae0]",
-                    )}
-                  />
-                )}
-                <span
-                  className={cn(
-                    "relative z-10 grid size-7 place-items-center rounded-full text-sm",
-                    done ? "bg-brand text-white" : "border-brand text-brand border bg-white",
+        {/* Progress */}
+        <section className="rounded-2xl bg-white p-5 md:p-8">
+          <h2 className="font-display text-lg font-bold text-[#3f2b85]">Delivery progress</h2>
+
+          {/* Desktop: horizontal */}
+          <ol className="mt-8 hidden grid-cols-4 md:grid">
+            {STAGES.map((stage, i) => {
+              const Icon = STAGE_ICONS[i];
+              const done = i <= current;
+              return (
+                <li key={stage.id} className="relative flex flex-col items-center text-center">
+                  {i > 0 && (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute top-[18px] right-1/2 h-1 w-full rounded-full",
+                        i <= current ? "bg-brand" : "bg-[#ece8f6]",
+                      )}
+                    />
                   )}
-                >
-                  {done && i < current ? <Check className="size-4" strokeWidth={3} /> : i + 1}
-                </span>
-                <span className="mt-2 text-sm md:text-base">{stage.label}</span>
-                <span className="text-muted text-[11px] md:text-xs">
-                  {done ? "" : "Est. "}
-                  {formatOrderDate(stageDate(stage.afterHours))}
-                </span>
-              </li>
-            );
-          })}
-        </ol>
-      </section>
+                  <span
+                    className={cn(
+                      "relative z-10 grid size-10 place-items-center rounded-full",
+                      done ? "bg-brand text-white" : "bg-[#ece8f6] text-[#9a8fc4]",
+                      i === current && "ring-brand/20 ring-8",
+                    )}
+                  >
+                    <Icon className="size-5" />
+                  </span>
+                  <span className={cn("mt-3 text-sm font-medium", !done && "text-[#9a9cab]")}>
+                    {stage.label}
+                  </span>
+                  <span className="mt-0.5 text-xs text-[#9a9cab]">
+                    {done ? "" : "Est. "}
+                    {formatOrderDate(stageDate(stage.afterHours))}
+                  </span>
+                </li>
+              );
+            })}
+          </ol>
 
-      <section className="mt-12">
-        <h2 className="text-2xl text-[#3a3a40]">Items Ordered</h2>
-        <div className="mt-4 overflow-x-auto">
-          <table className="w-full min-w-[560px] text-left">
-            <thead className="bg-[#e9eaee] text-base">
-              <tr>
-                <th className="px-5 py-5 font-normal">Products</th>
-                <th className="px-5 py-5 font-normal">Size</th>
-                <th className="px-5 py-5 font-normal">Quantity</th>
-                <th className="px-5 py-5 font-normal">Price</th>
-              </tr>
-            </thead>
-            <tbody>
-              {order.lines.map((line) => (
-                <tr key={`${line.slug}-${line.colour}-${line.size}`}>
-                  <td className="px-5 py-2">
-                    <div className="flex gap-6">
-                      <div className="relative h-20 w-[94px] shrink-0 overflow-hidden bg-[#f2f0ee]">
-                        <Image
-                          src={line.image}
-                          alt={line.name}
-                          fill
-                          sizes="94px"
-                          className="object-cover"
-                        />
-                      </div>
-                      <div className="pt-2">
-                        <Link href={`/product/${line.slug}`} className="hover:underline">
-                          {line.name}
-                        </Link>
-                        <span
-                          title={line.colour}
-                          className="mt-2 block size-5 rounded-full ring-1 ring-black/10"
-                          style={{ backgroundColor: line.colourHex }}
-                        />
-                      </div>
-                    </div>
-                  </td>
-                  <td className="px-5">{line.size}</td>
-                  <td className="px-5">{line.quantity}</td>
-                  <td className="px-5">{formatNaira(line.price * line.quantity)}</td>
+          {/* Phones: vertical timeline */}
+          <ol className="mt-5 md:hidden">
+            {STAGES.map((stage, i) => {
+              const Icon = STAGE_ICONS[i];
+              const done = i <= current;
+              const last = i === STAGES.length - 1;
+              return (
+                <li key={stage.id} className="relative flex gap-4 pb-6 last:pb-0">
+                  {!last && (
+                    <span
+                      aria-hidden
+                      className={cn(
+                        "absolute top-10 left-[19px] h-[calc(100%-40px)] w-0.5",
+                        i < current ? "bg-brand" : "bg-[#ece8f6]",
+                      )}
+                    />
+                  )}
+                  <span
+                    className={cn(
+                      "relative grid size-10 shrink-0 place-items-center rounded-full",
+                      done ? "bg-brand text-white" : "bg-[#ece8f6] text-[#9a8fc4]",
+                    )}
+                  >
+                    {done && i < current ? (
+                      <Check className="size-5" />
+                    ) : (
+                      <Icon className="size-5" />
+                    )}
+                  </span>
+                  <div className="pt-1.5">
+                    <p className={cn("text-sm font-medium", !done && "text-[#9a9cab]")}>
+                      {stage.label}
+                    </p>
+                    <p className="text-xs text-[#9a9cab]">
+                      {done ? "" : "Estimated "}
+                      {formatOrderDate(stageDate(stage.afterHours))}
+                    </p>
+                  </div>
+                </li>
+              );
+            })}
+          </ol>
+        </section>
+
+        <div className="grid gap-5 lg:grid-cols-[1fr_340px]">
+          {/* Items */}
+          <section className="overflow-hidden rounded-2xl bg-white">
+            <h2 className="font-display px-5 pt-5 text-lg font-bold text-[#3f2b85] md:px-6 md:pt-6">
+              Items Ordered
+            </h2>
+
+            {/* Desktop table */}
+            <table className="mt-4 hidden w-full text-left text-sm md:table">
+              <thead className="bg-[#f2f0f6] text-xs tracking-wide text-[#3f2b85] uppercase">
+                <tr>
+                  <th className="px-6 py-3 font-medium">Product</th>
+                  <th className="px-4 py-3 font-medium">Size</th>
+                  <th className="px-4 py-3 font-medium">Quantity</th>
+                  <th className="px-6 py-3 text-right font-medium">Price</th>
                 </tr>
+              </thead>
+              <tbody className="divide-y divide-[#f0eef5]">
+                {order.lines.map((line) => (
+                  <tr key={`${line.slug}-${line.colour}-${line.size}`}>
+                    <td className="px-6 py-3">
+                      <div className="flex items-center gap-4">
+                        <div className="relative h-16 w-[52px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+                          <Image
+                            src={line.image}
+                            alt={line.name}
+                            fill
+                            sizes="52px"
+                            className="object-cover object-top"
+                          />
+                        </div>
+                        <div>
+                          <Link
+                            href={`/product/${line.slug}`}
+                            className="font-medium hover:underline"
+                          >
+                            {line.name}
+                          </Link>
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#56565f]">
+                            <span
+                              className="size-3 rounded-full ring-1 ring-black/10"
+                              style={{ backgroundColor: line.colourHex }}
+                            />
+                            {line.colour}
+                          </p>
+                        </div>
+                      </div>
+                    </td>
+                    <td className="px-4">{line.size}</td>
+                    <td className="px-4">{line.quantity}</td>
+                    <td className="px-6 text-right font-medium">
+                      {formatNaira(line.price * line.quantity)}
+                    </td>
+                  </tr>
+                ))}
+              </tbody>
+            </table>
+
+            {/* Phone cards */}
+            <ul className="mt-4 divide-y divide-[#f0eef5] md:hidden">
+              {order.lines.map((line) => (
+                <li
+                  key={`${line.slug}-${line.colour}-${line.size}`}
+                  className="flex items-center gap-3 px-5 py-3"
+                >
+                  <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+                    <Image
+                      src={line.image}
+                      alt={line.name}
+                      fill
+                      sizes="60px"
+                      className="object-cover object-top"
+                    />
+                  </div>
+                  <div className="min-w-0 flex-1">
+                    <Link
+                      href={`/product/${line.slug}`}
+                      className="block truncate text-sm font-medium"
+                    >
+                      {line.name}
+                    </Link>
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#56565f]">
+                      <span
+                        className="size-3 shrink-0 rounded-full ring-1 ring-black/10"
+                        style={{ backgroundColor: line.colourHex }}
+                      />
+                      {line.colour} · Size {line.size} · Qty {line.quantity}
+                    </p>
+                  </div>
+                  <p className="shrink-0 text-sm font-medium">
+                    {formatNaira(line.price * line.quantity)}
+                  </p>
+                </li>
               ))}
-            </tbody>
-          </table>
+            </ul>
+          </section>
+
+          {/* Summary + address */}
+          <div className="space-y-5">
+            <section className="rounded-2xl bg-white p-5 md:p-6">
+              <h2 className="font-display text-lg font-bold text-[#3f2b85]">Payment summary</h2>
+              <dl className="mt-4 space-y-2.5 text-sm">
+                <div className="flex justify-between">
+                  <dt className="text-[#56565f]">Subtotal</dt>
+                  <dd>{formatNaira(order.subtotal)}</dd>
+                </div>
+                <div className="flex justify-between">
+                  <dt className="text-[#56565f]">Shipping</dt>
+                  <dd>{formatNaira(order.shipping)}</dd>
+                </div>
+              </dl>
+              <div className="mt-4 flex items-baseline justify-between border-t border-[#f0eef5] pt-4">
+                <span className="font-medium">Total</span>
+                <span className="font-display text-2xl font-bold text-[#3f2b85]">
+                  {formatNaira(order.total)}
+                </span>
+              </div>
+            </section>
+
+            <section className="rounded-2xl bg-white p-5 md:p-6">
+              <h2 className="font-display flex items-center gap-2 text-lg font-bold text-[#3f2b85]">
+                <MapPin className="size-5" /> Delivering to
+              </h2>
+              <address className="mt-3 text-sm leading-relaxed not-italic">
+                <span className="font-medium">{order.customer.name}</span>
+                <br />
+                {order.customer.address}
+                <br />
+                {order.customer.city}, {order.customer.state}, {order.customer.country}
+                <br />
+                <span className="text-[#56565f]">{order.customer.phone}</span>
+              </address>
+            </section>
+
+            <p className="px-1 text-xs text-[#9a9cab]">
+              Questions about this order?{" "}
+              <Link href="/contact-us" className="text-brand underline underline-offset-4">
+                Contact us
+              </Link>{" "}
+              with your order number.
+            </p>
+          </div>
         </div>
-        <dl className="mt-8 ml-auto max-w-sm space-y-2 px-5 text-xl text-[#56565f]">
-          <div className="flex justify-between">
-            <dt>Subtotal</dt>
-            <dd>{formatNaira(order.subtotal)}</dd>
-          </div>
-          <div className="flex justify-between">
-            <dt>Shipping</dt>
-            <dd>{formatNaira(order.shipping)}</dd>
-          </div>
-          <div className="flex justify-between pt-2 text-2xl text-[#3a3a40]">
-            <dt>Total</dt>
-            <dd>{formatNaira(order.total)}</dd>
-          </div>
-        </dl>
-      </section>
+      </div>
     </div>
   );
 }
