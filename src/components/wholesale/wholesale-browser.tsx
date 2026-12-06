@@ -21,7 +21,12 @@ export function WholesaleBrowser() {
 
   const results = useMemo(() => {
     const list = WHOLESALE_PRODUCTS.filter(
-      (p) => (!category || p.category === category) && (!types.length || types.includes(p.type)),
+      (p) =>
+        // Unisex pieces count for Men and Women too
+        (!category ||
+          p.category === category ||
+          (p.category === "unisex" && category !== "unisex")) &&
+        (!types.length || types.includes(p.type)),
     );
     if (sort === "moq-asc") return [...list].sort((a, b) => a.moq - b.moq);
     if (sort === "price-asc") return [...list].sort((a, b) => a.pricePerPiece - b.pricePerPiece);
@@ -31,9 +36,26 @@ export function WholesaleBrowser() {
 
   const pill = (on: boolean) =>
     cn(
-      "h-10 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors sm:px-5",
+      "h-10 shrink-0 rounded-full px-3.5 text-sm whitespace-nowrap transition-colors sm:px-5",
       on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] hover:bg-[#e5dcfd]",
     );
+
+  const productFilter = (
+    <FilterPopover
+      label="Product"
+      options={PRODUCT_TYPES}
+      selected={types}
+      onToggle={(id) => setTypes((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]))}
+    />
+  );
+  const sortProps = {
+    label: "Sort",
+    options: SORTS,
+    selected: [sort],
+    valueLabel: SORTS.find((s) => s.id === sort)?.label,
+    onToggle: (id: string) => setSort(id as typeof sort),
+    multiple: false,
+  };
 
   return (
     <section id="products" aria-label="Wholesale products" className="scroll-mt-24">
@@ -44,8 +66,8 @@ export function WholesaleBrowser() {
         <p className="text-muted text-sm">{results.length} products</p>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 mt-3 flex flex-col gap-2 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur sm:flex-row sm:items-center sm:justify-between md:top-[77px] md:-mx-[60px] md:px-[60px]">
-        <div className="-my-1 flex min-w-0 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
+      <div className="sticky top-16 z-20 -mx-4 mt-3 flex items-center gap-2 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur md:top-[77px] md:-mx-[60px] md:px-[60px]">
+        <div className="-my-1 flex min-w-0 flex-1 [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1">
           <button
             type="button"
             onClick={() => setCategory(null)}
@@ -59,30 +81,20 @@ export function WholesaleBrowser() {
               type="button"
               aria-pressed={category === c.id}
               onClick={() => setCategory(category === c.id ? null : c.id)}
-              className={pill(category === c.id)}
+              // Phones: Unisex gives its place to Product (unisex pieces show under Men and Women)
+              className={cn(pill(category === c.id), c.id === "unisex" && "hidden sm:block")}
             >
               {c.label}
             </button>
           ))}
+          <div className="sm:hidden">{productFilter}</div>
         </div>
-        <div className="flex shrink-0 items-center justify-between gap-2">
-          <FilterPopover
-            label="Product"
-            options={PRODUCT_TYPES}
-            selected={types}
-            onToggle={(id) =>
-              setTypes((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]))
-            }
-          />
-          <FilterPopover
-            label="Sort"
-            options={SORTS}
-            selected={[sort]}
-            valueLabel={SORTS.find((s) => s.id === sort)?.label}
-            onToggle={(id) => setSort(id as typeof sort)}
-            multiple={false}
-            align="right"
-          />
+        <div className="hidden sm:block">{productFilter}</div>
+        <div className="sm:hidden">
+          <FilterPopover {...sortProps} compact />
+        </div>
+        <div className="hidden sm:block">
+          <FilterPopover {...sortProps} align="right" />
         </div>
       </div>
 

@@ -30,14 +30,14 @@ export default function WholesalePage() {
             <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.875rem)] leading-[1.1] font-bold">
               The collections you love, now <span className="text-brand">wholesale</span>
             </h1>
-            <p className="mt-4 max-w-[440px] text-base leading-snug md:text-lg">
+            <p className="mt-4 hidden max-w-[440px] text-lg leading-snug md:block">
               Explore our wholesale collection and access a wide range of fashion styles at
               competitive prices. Quality pieces, attractive pricing, and a simpler way to buy in
               bulk.
             </p>
             <a
               href="#products"
-              className="bg-brand mt-6 inline-flex h-11 items-center rounded-lg px-7 text-white transition-colors hover:bg-[#6a3ee6]"
+              className="bg-brand mt-5 inline-flex h-11 items-center rounded-lg px-7 text-white transition-colors hover:bg-[#6a3ee6] md:mt-6"
             >
               Browse wholesale
             </a>

@@ -2,7 +2,7 @@
 
 import { useEffect, useId, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { Check, ChevronDown } from "lucide-react";
+import { ArrowUpDown, Check, ChevronDown } from "lucide-react";
 import { cn } from "@/lib/utils";
 
 export type Option = { id: string; label: string };
@@ -16,6 +16,7 @@ export function FilterPopover({
   multiple = true,
   align = "left",
   valueLabel,
+  compact = false,
 }: {
   label: string;
   options: readonly Option[];
@@ -25,6 +26,8 @@ export function FilterPopover({
   align?: "left" | "right";
   /** Shown instead of the count, e.g. the chosen sort */
   valueLabel?: string;
+  /** Icon-only round button that opens to the left, for tight phone rows */
+  compact?: boolean;
 }) {
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -47,35 +50,53 @@ export function FilterPopover({
 
   return (
     <div ref={ref} className="relative shrink-0">
-      <button
-        type="button"
-        aria-expanded={open}
-        aria-controls={id}
-        onClick={() => setOpen((value) => !value)}
-        className={cn(
-          "flex h-10 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors",
-          active || open
-            ? "border-[#121214] bg-[#121214] text-white"
-            : "border-[#d9dae0] bg-white hover:border-[#121214]",
-        )}
-      >
-        {valueLabel ? (
-          <>
-            <span className={cn(open ? "text-white/70" : "text-[#9a9cab]")}>{label}:</span>
-            {valueLabel}
-          </>
-        ) : (
-          <>
-            {label}
-            {active && (
-              <span className="text-ink grid size-5 place-items-center rounded-full bg-white text-[11px] font-semibold">
-                {selected.length}
-              </span>
-            )}
-          </>
-        )}
-        <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
-      </button>
+      {compact ? (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          aria-label={valueLabel ? `${label}: ${valueLabel}` : label}
+          onClick={() => setOpen((value) => !value)}
+          className={cn(
+            "grid size-10 place-items-center rounded-full border transition-colors",
+            open
+              ? "border-[#121214] bg-[#121214] text-white"
+              : "border-[#d9dae0] bg-white hover:border-[#121214]",
+          )}
+        >
+          <ArrowUpDown className="size-4" />
+        </button>
+      ) : (
+        <button
+          type="button"
+          aria-expanded={open}
+          aria-controls={id}
+          onClick={() => setOpen((value) => !value)}
+          className={cn(
+            "flex h-10 items-center gap-2 rounded-full border px-4 text-sm whitespace-nowrap transition-colors",
+            active || open
+              ? "border-[#121214] bg-[#121214] text-white"
+              : "border-[#d9dae0] bg-white hover:border-[#121214]",
+          )}
+        >
+          {valueLabel ? (
+            <>
+              <span className={cn(open ? "text-white/70" : "text-[#9a9cab]")}>{label}:</span>
+              {valueLabel}
+            </>
+          ) : (
+            <>
+              {label}
+              {active && (
+                <span className="text-ink grid size-5 place-items-center rounded-full bg-white text-[11px] font-semibold">
+                  {selected.length}
+                </span>
+              )}
+            </>
+          )}
+          <ChevronDown className={cn("size-4 transition-transform", open && "rotate-180")} />
+        </button>
+      )}
 
       <AnimatePresence>
         {open && (
@@ -90,7 +111,7 @@ export function FilterPopover({
             className={cn(
               "absolute top-full z-30 mt-2 min-w-[220px] rounded-2xl border border-[#ececef] bg-white p-2 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]",
               // "right" only from tablet up: on phones the pill wraps to the left edge
-              align === "right" ? "left-0 sm:right-0 sm:left-auto" : "left-0",
+              compact ? "right-0" : align === "right" ? "left-0 sm:right-0 sm:left-auto" : "left-0",
             )}
           >
             {options.map((option) => {
