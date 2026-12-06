@@ -1,38 +1,26 @@
+import { PRODUCTS, type Product } from "@/data/catalog";
+
 // Home page content. Copy and prices are the Figma placeholders until the real collection arrives.
-
-export const NAV_LINKS = [
-  { label: "Shop", href: "/shop", hasMenu: true },
-  { label: "Lookbook", href: "/lookbook" },
-  { label: "Exclusive", href: "/exclusive" },
-  { label: "Wholesale", href: "/wholesale" },
-] as const;
-
-export const SHOP_MENU = [
-  { label: "Men", href: "/shop?category=men" },
-  { label: "Women", href: "/shop?category=women" },
-  { label: "Unisex", href: "/shop?category=unisex" },
-  { label: "New drops", href: "/shop?sort=new" },
-] as const;
 
 export const INTRO = {
   title: "Style that speaks before you do.",
   body: "Have a question, need assistance, or just want to say hello? We're always happy to hear from you. Reach out, and let's make your experience with us a great one.",
 };
 
-export type Product = { id: string; name: string; price: number; image: string };
+const pick = (...slugs: string[]) =>
+  slugs
+    .map((slug) => PRODUCTS.find((product) => product.slug === slug))
+    .filter((p): p is Product => !!p);
 
-export const NEW_DROPS: Product[] = [
-  { id: "nd-1", name: "Crop Top", price: 55000, image: "/images/home/product-purple.png" },
-  { id: "nd-2", name: "Crop Top", price: 55000, image: "/images/home/product-green.png" },
-  { id: "nd-3", name: "Crop Top", price: 55000, image: "/images/home/product-beige.png" },
-  { id: "nd-4", name: "Crop Top", price: 55000, image: "/images/home/product-pink.png" },
-];
-
-export const DECEMBER_COLLECTION: Product[] = [
-  { id: "dc-1", name: "Crop Top", price: 55000, image: "/images/home/product-beige.png" },
-  { id: "dc-2", name: "Crop Top", price: 55000, image: "/images/home/product-purple.png" },
-  { id: "dc-3", name: "Crop Top", price: 55000, image: "/images/home/product-pink.png" },
-  { id: "dc-4", name: "Crop Top", price: 55000, image: "/images/home/product-green.png" },
-];
-
-export const formatNaira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;
+export const NEW_DROPS = pick(
+  "rift-tracksuit-pink",
+  "everyday-tracksuit-set",
+  "checkerboard-crochet-set",
+  "wide-leg-sweatpants",
+);
+export const DECEMBER_COLLECTION = pick(
+  "maze-knit-turtleneck",
+  "heavyweight-hoodie",
+  "denim-jorts",
+  "oversized-sweatshirt",
+);

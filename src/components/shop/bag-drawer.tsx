@@ -1,0 +1,144 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useEffect } from "react";
+import { usePathname } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { ShoppingBag, X } from "lucide-react";
+import { formatNaira } from "@/data/catalog";
+import { bagCount, bagSubtotal, resolveLines, useBag } from "@/store/bag";
+import { QuantityStepper } from "@/components/shop/quantity-stepper";
+import { buttonStyles } from "@/components/ui/button-link";
+
+// "Shopping Bag" panel from the Figma Bag design, sliding in from the right.
+export function BagDrawer() {
+  const { lines, isOpen, close, setQuantity, remove } = useBag();
+  const pathname = usePathname();
+  const items = resolveLines(lines);
+  const count = bagCount(lines);
+
+  useEffect(() => close(), [pathname, close]);
+
+  useEffect(() => {
+    if (!isOpen) return;
+    const onKey = (event: KeyboardEvent) => event.key === "Escape" && close();
+    document.addEventListener("keydown", onKey);
+    document.body.style.overflow = "hidden";
+    return () => {
+      document.removeEventListener("keydown", onKey);
+      document.body.style.overflow = "";
+    };
+  }, [isOpen, close]);
+
+  return (
+    <AnimatePresence>
+      {isOpen && (
+        <motion.div
+          className="fixed inset-0 z-[70]"
+          initial={{ opacity: 0 }}
+          animate={{ opacity: 1 }}
+          exit={{ opacity: 0 }}
+        >
+          <div className="bg-ink/40 absolute inset-0" onClick={close} />
+          <motion.aside
+            role="dialog"
+            aria-modal="true"
+            aria-label={`Shopping bag, ${count} items`}
+            initial={{ x: "100%" }}
+            animate={{ x: 0 }}
+            exit={{ x: "100%" }}
+            transition={{ type: "spring", damping: 32, stiffness: 320 }}
+            className="absolute inset-y-0 right-0 flex w-full max-w-[644px] flex-col bg-white"
+          >
+            <header className="flex items-center justify-between border-b border-[#c9cbd4] px-5 py-6 md:px-10">
+              <h2 className="text-lg text-[#3a3a40]">Shopping Bag ({count})</h2>
+              <button
+                type="button"
+                onClick={close}
+                aria-label="Close bag"
+                className="p-1 text-[#9a9cab] hover:text-[#121214]"
+              >
+                <X className="size-6" strokeWidth={1.5} />
+              </button>
+            </header>
+
+            {items.length === 0 ? (
+              <div className="flex flex-1 flex-col items-center justify-center gap-4 px-6 text-center">
+                <ShoppingBag className="text-muted size-10" strokeWidth={1.25} />
+                <p className="text-lg">Your bag is empty</p>
+                <p className="text-muted text-sm">Find something that speaks before you do.</p>
+                <Link
+                  href="/shop"
+                  onClick={close}
+                  className={buttonStyles("brand", "mt-2 rounded-lg")}
+                >
+                  Shop all products
+                </Link>
+              </div>
+            ) : (
+              <>
+                <ul className="flex-1 divide-y divide-[#e4e5ea] overflow-y-auto px-5 md:px-10">
+                  {items.map((item) => (
+                    <li key={item.key} className="flex gap-5 py-4">
+                      <Link
+                        href={`/product/${item.slug}`}
+                        onClick={close}
+                        className="relative h-[129px] w-[129px] shrink-0 overflow-hidden bg-[#f2f0ee]"
+                      >
+                        <Image
+                          src={item.colourInfo.image}
+                          alt={item.product.name}
+                          fill
+                          sizes="129px"
+                          className="object-cover"
+                        />
+                      </Link>
+                      <div className="flex min-w-0 flex-1 flex-col text-sm">
+                        <p>{item.product.name}</p>
+                        <p className="mt-1.5">{formatNaira(item.product.price)}</p>
+                        <p className="mt-3">Size: {item.size}</p>
+                        <p>Colour: {item.colour}</p>
+                        <div className="mt-2.5 flex items-end justify-between gap-3">
+                          <QuantityStepper
+                            value={item.quantity}
+                            onChange={(quantity) => setQuantity(item.key, quantity)}
+                            className="h-8 w-[123px] text-sm"
+                            label={`Quantity of ${item.product.name}`}
+                          />
+                          <button
+                            type="button"
+                            onClick={() => remove(item.key)}
+                            className="text-muted text-xs hover:text-red-600"
+                          >
+                            Remove
+                          </button>
+                        </div>
+                      </div>
+                    </li>
+                  ))}
+                </ul>
+                <footer className="bg-[#e9eaee] px-5 py-6 md:px-10">
+                  <div className="flex items-center justify-between text-base">
+                    <span className="text-[#56565f]">Subtotal</span>
+                    <span className="font-medium text-[#56565f]">
+                      {formatNaira(bagSubtotal(lines))}
+                    </span>
+                  </div>
+                  <p className="text-muted mt-1 text-xs">Delivery is calculated at checkout.</p>
+                  <Link
+                    href="/checkout"
+                    onClick={close}
+                    className="mt-5 flex h-14 w-full items-center justify-center rounded-lg bg-[#6c48c8] text-sm font-medium tracking-wide text-white uppercase transition-colors hover:bg-[#5b39b5]"
+                  >
+                    Secure checkout
+                  </Link>
+                </footer>
+              </>
+            )}
+          </motion.aside>
+        </motion.div>
+      )}
+    </AnimatePresence>
+  );
+}

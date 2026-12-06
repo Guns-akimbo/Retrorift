@@ -28,6 +28,9 @@ export const POLICY = {
   lastUpdated: "6 December 2026",
 };
 
+// CONFIRM: delivery fees charged at checkout (Naira)
+export const SHIPPING_FEES = { lagos: 5000, nigeria: 10000, international: 25000 };
+
 // CONFIRM: replace with the real profile links
 export const SOCIAL_LINKS = [
   { label: "Instagram", href: "https://www.instagram.com/" },

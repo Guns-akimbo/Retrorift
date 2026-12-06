@@ -47,7 +47,7 @@ export default function Home() {
       </section>
 
       <div className={`${container} mt-20 md:mt-[109px]`}>
-        <ProductRow title="New drops" products={NEW_DROPS} />
+        <ProductRow title="New drops" products={NEW_DROPS} viewAllHref="/shop?sort=newest" />
       </div>
 
       <section className={`${container} mt-20 md:mt-[59px]`}>
@@ -74,7 +74,11 @@ export default function Home() {
       </section>
 
       <div className={`${container} mt-20 md:mt-[120px]`}>
-        <ProductRow title="December Collection" products={DECEMBER_COLLECTION} />
+        <ProductRow
+          title="December Collection"
+          products={DECEMBER_COLLECTION}
+          viewAllHref="/shop?collection=end-of-year"
+        />
       </div>
 
       <Reveal className={`${container} mt-16 grid gap-2 md:mt-[77px] md:grid-cols-2 md:gap-0`}>

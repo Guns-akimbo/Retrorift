@@ -1,0 +1,338 @@
+"use client";
+
+import Image from "next/image";
+import Link from "next/link";
+import { useState } from "react";
+import { useRouter } from "next/navigation";
+import { AnimatePresence, motion } from "motion/react";
+import { Check, Plus } from "lucide-react";
+import { CATEGORIES, SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
+import { POLICY } from "@/data/site";
+import { useBag } from "@/store/bag";
+import { QuantityStepper } from "@/components/shop/quantity-stepper";
+import { cn } from "@/lib/utils";
+
+// CONFIRM: body measurements are a generic guide until the real size chart arrives.
+const SIZE_GUIDE = [
+  { size: "S", chest: "86–91", waist: "71–76", hip: "89–94" },
+  { size: "M", chest: "96–101", waist: "81–86", hip: "99–104" },
+  { size: "L", chest: "106–111", waist: "91–96", hip: "109–114" },
+  { size: "XL", chest: "116–121", waist: "101–106", hip: "119–124" },
+  { size: "2XL", chest: "126–131", waist: "111–116", hip: "129–134" },
+];
+
+const TABS = ["Product Details", "Size Guide", "Shipping & Returns"] as const;
+
+export function ProductDetail({ product }: { product: Product }) {
+  const router = useRouter();
+  const add = useBag((state) => state.add);
+  const [colourName, setColourName] = useState(product.colours[0].name);
+  const [size, setSize] = useState<Size | null>(null);
+  const [quantity, setQuantity] = useState(1);
+  const [tab, setTab] = useState<(typeof TABS)[number]>("Product Details");
+  const [sizeError, setSizeError] = useState(false);
+
+  const colour = product.colours.find((c) => c.name === colourName) ?? product.colours[0];
+  const gallery = [
+    colour.image,
+    ...product.colours.filter((c) => c !== colour).map((c) => c.image),
+    ...(product.extraImages ?? []),
+  ];
+  const [activeImage, setActiveImage] = useState(0);
+  const mainImage = gallery[Math.min(activeImage, gallery.length - 1)];
+
+  const requireSize = () => {
+    if (!size) {
+      setSizeError(true);
+      document
+        .getElementById("size-picker")
+        ?.scrollIntoView({ behavior: "smooth", block: "center" });
+      return false;
+    }
+    return true;
+  };
+
+  const addToBag = () => {
+    if (!requireSize() || !size) return;
+    add({ slug: product.slug, colour: colour.name, size }, quantity);
+  };
+
+  const buyNow = () => {
+    if (!requireSize() || !size) return;
+    add({ slug: product.slug, colour: colour.name, size }, quantity);
+    useBag.getState().close();
+    router.push("/checkout");
+  };
+
+  return (
+    <div className="mx-auto grid max-w-[1440px] gap-8 px-4 pt-6 md:px-[60px] md:pt-7 lg:grid-cols-[744fr_514fr] lg:gap-[62px]">
+      {/* Gallery */}
+      <div>
+        <div className="relative aspect-[4/5] overflow-hidden bg-[#f2f0ee] sm:aspect-[744/633]">
+          <AnimatePresence mode="wait" initial={false}>
+            <motion.div
+              key={mainImage}
+              className="absolute inset-0"
+              initial={{ opacity: 0 }}
+              animate={{ opacity: 1 }}
+              exit={{ opacity: 0 }}
+              transition={{ duration: 0.25 }}
+            >
+              <Image
+                src={mainImage}
+                alt={`${product.name} in ${colour.name}`}
+                fill
+                priority
+                sizes="(min-width: 1024px) 52vw, 100vw"
+                className="object-cover object-[50%_35%]"
+              />
+            </motion.div>
+          </AnimatePresence>
+        </div>
+        {gallery.length > 1 && (
+          <div className="mt-4 grid grid-cols-5 gap-2 md:gap-4">
+            {gallery.slice(0, 5).map((image, i) => (
+              <button
+                key={image}
+                type="button"
+                aria-label={`View ${product.colours.find((c) => c.image === image)?.name ?? `image ${i + 1}`}`}
+                aria-current={image === mainImage}
+                onClick={() => {
+                  // Thumbnails of other colourways switch the selected colour too
+                  const match = product.colours.find((c) => c.image === image);
+                  if (match && match.name !== colour.name) {
+                    setColourName(match.name);
+                    setActiveImage(0);
+                  } else {
+                    setActiveImage(i);
+                  }
+                }}
+                className={cn(
+                  "relative aspect-[136/116] overflow-hidden bg-[#c9c9cc] ring-offset-2 transition",
+                  image === mainImage ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
+                )}
+              >
+                <Image src={image} alt="" fill sizes="136px" className="object-contain" />
+              </button>
+            ))}
+          </div>
+        )}
+      </div>
+
+      {/* Details */}
+      <div>
+        <p className="text-[#56565f]">{CATEGORIES.find((c) => c.id === product.category)?.label}</p>
+        <h1 className="font-display mt-3 text-[clamp(1.6rem,2.4vw,2rem)] leading-tight font-bold text-[#3a3a40] uppercase">
+          {product.name}
+        </h1>
+        <p className="mt-2 text-2xl text-[#3a3a40]">{formatNaira(product.price)}</p>
+
+        <fieldset className="mt-8">
+          <legend className="text-xl text-[#56565f]">
+            Colour <span className="text-base text-[#9a9cab]">— {colour.name}</span>
+          </legend>
+          <div className="mt-3 flex gap-3">
+            {product.colours.map((option) => (
+              <button
+                key={option.name}
+                type="button"
+                aria-label={option.name}
+                aria-pressed={option.name === colour.name}
+                onClick={() => {
+                  setColourName(option.name);
+                  setActiveImage(0);
+                }}
+                className={cn(
+                  "grid size-[44px] place-items-center rounded-full border transition",
+                  option.name === colour.name
+                    ? "border-[#121214]"
+                    : "border-transparent hover:border-[#c9cbd4]",
+                )}
+              >
+                <span
+                  className="size-[30px] rounded-full ring-1 ring-black/10"
+                  style={{ backgroundColor: option.hex }}
+                />
+              </button>
+            ))}
+          </div>
+        </fieldset>
+
+        <fieldset id="size-picker" className="mt-7">
+          <legend className="text-xl text-[#56565f]">Size</legend>
+          <div className="mt-3 grid grid-cols-5 gap-2 md:gap-7">
+            {SIZES.map((option) => {
+              const available = product.inStock.includes(option);
+              const selected = size === option;
+              return (
+                <button
+                  key={option}
+                  type="button"
+                  disabled={!available}
+                  aria-pressed={selected}
+                  aria-label={available ? `Size ${option}` : `Size ${option}, sold out`}
+                  onClick={() => {
+                    setSize(option);
+                    setSizeError(false);
+                  }}
+                  className={cn(
+                    "flex h-[46px] items-center justify-center gap-2 border text-base transition",
+                    available
+                      ? "border-[#c9cbd4] hover:border-[#121214]"
+                      : "cursor-not-allowed border-[#e4e5ea] text-[#c9cbd4] line-through",
+                    selected && "border-[#121214] bg-[#121214] text-white",
+                  )}
+                >
+                  <span
+                    aria-hidden
+                    className={cn(
+                      "hidden size-[18px] place-items-center rounded-full border sm:grid",
+                      selected
+                        ? "border-white"
+                        : available
+                          ? "border-[#121214]"
+                          : "border-[#e4e5ea]",
+                    )}
+                  >
+                    {selected && <span className="size-2 rounded-full bg-white" />}
+                  </span>
+                  {option}
+                </button>
+              );
+            })}
+          </div>
+          <AnimatePresence>
+            {sizeError && (
+              <motion.p
+                role="alert"
+                initial={{ opacity: 0, y: -4 }}
+                animate={{ opacity: 1, y: 0 }}
+                exit={{ opacity: 0 }}
+                className="mt-2 text-sm text-red-600"
+              >
+                Choose a size first.
+              </motion.p>
+            )}
+          </AnimatePresence>
+        </fieldset>
+
+        <div className="mt-6 flex gap-3">
+          <QuantityStepper
+            value={quantity}
+            onChange={setQuantity}
+            className="w-[75px] shrink-0 border-[#121214] px-0 text-sm"
+          />
+          <button
+            type="button"
+            onClick={addToBag}
+            className="flex h-[46px] flex-1 items-center justify-center gap-2 rounded-lg border border-[#121214] text-base transition-colors hover:bg-[#121214] hover:text-white"
+          >
+            Add to cart <Plus className="size-4" />
+          </button>
+        </div>
+        <button
+          type="button"
+          onClick={buyNow}
+          className="bg-brand mt-3 h-[46px] w-full rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6]"
+        >
+          Buy it now
+        </button>
+
+        <div className="mt-10">
+          <div
+            role="tablist"
+            aria-label="Product information"
+            className="flex gap-6 border-b border-[#e4e5ea] text-[15px] md:gap-[72px]"
+          >
+            {TABS.map((name) => (
+              <button
+                key={name}
+                role="tab"
+                type="button"
+                aria-selected={tab === name}
+                onClick={() => setTab(name)}
+                className={cn(
+                  "-mb-px border-b-2 pb-2 text-left text-[#56565f] transition-colors",
+                  tab === name
+                    ? "border-[#121214] text-[#121214]"
+                    : "border-transparent hover:text-[#121214]",
+                )}
+              >
+                {name}
+              </button>
+            ))}
+          </div>
+          <div role="tabpanel" className="pt-5 text-base leading-relaxed text-[#3a3a40]">
+            {tab === "Product Details" && (
+              <>
+                <p>{product.description}</p>
+                <ul className="mt-4 space-y-1.5">
+                  {product.details.map((detail) => (
+                    <li key={detail} className="flex gap-2">
+                      <Check className="text-brand mt-1 size-4 shrink-0" /> {detail}
+                    </li>
+                  ))}
+                </ul>
+              </>
+            )}
+            {tab === "Size Guide" && (
+              <>
+                <p className="text-sm">
+                  Body measurements in centimetres. Our fits run oversized; size down for a closer
+                  fit.
+                </p>
+                <table className="mt-4 w-full text-left text-sm">
+                  <thead className="bg-[#e9eaee]">
+                    <tr>
+                      {["Size", "Chest", "Waist", "Hip"].map((h) => (
+                        <th key={h} className="px-3 py-2 font-medium">
+                          {h}
+                        </th>
+                      ))}
+                    </tr>
+                  </thead>
+                  <tbody>
+                    {SIZE_GUIDE.map((row) => (
+                      <tr key={row.size} className="border-b border-[#e4e5ea]">
+                        <td className="px-3 py-2 font-medium">{row.size}</td>
+                        <td className="px-3 py-2">{row.chest}</td>
+                        <td className="px-3 py-2">{row.waist}</td>
+                        <td className="px-3 py-2">{row.hip}</td>
+                      </tr>
+                    ))}
+                  </tbody>
+                </table>
+              </>
+            )}
+            {tab === "Shipping & Returns" && (
+              <ul className="space-y-2">
+                <li>
+                  Same-day or next-day delivery within Lagos; 3–5 working days elsewhere in Nigeria.
+                </li>
+                <li>In-stock orders take 3–5 working days to process before dispatch.</li>
+                <li>
+                  Change of mind? Return or exchange unworn items within {POLICY.returnWindowDays}{" "}
+                  days of delivery.
+                </li>
+                <li className="flex gap-4 pt-1 text-sm">
+                  <Link
+                    href="/shipping-details"
+                    className="text-brand underline underline-offset-4"
+                  >
+                    Shipping details
+                  </Link>
+                  <Link
+                    href="/returns-exchanges"
+                    className="text-brand underline underline-offset-4"
+                  >
+                    Returns &amp; exchanges
+                  </Link>
+                </li>
+              </ul>
+            )}
+          </div>
+        </div>
+      </div>
+    </div>
+  );
+}
