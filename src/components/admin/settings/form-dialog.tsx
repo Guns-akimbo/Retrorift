@@ -1,6 +1,7 @@
 "use client";
 
-import { useEffect } from "react";
+import { useEffect, useRef } from "react";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { Button } from "@/components/admin/ui";
@@ -23,12 +24,18 @@ export function FormDialog({
   onClose: () => void;
   children: React.ReactNode;
 }) {
+  const formRef = useRef<HTMLFormElement>(null);
+  useFocusTrap(formRef, open);
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [open]);
 
   return (
     <AnimatePresence>
@@ -47,6 +54,7 @@ export function FormDialog({
             className="absolute inset-0 bg-[#121214]/40"
           />
           <motion.form
+            ref={formRef}
             role="dialog"
             aria-modal="true"
             aria-labelledby="form-dialog-title"

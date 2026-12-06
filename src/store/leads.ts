@@ -14,6 +14,7 @@ type LeadsState = {
   email: string | null;
   code: string | null;
   popupDismissedAt: string | null;
+  /** Saves the lead; returns the discount code when the sign-up earns one */
   subscribe: (email: string, source: LeadSource) => string;
   dismissPopup: () => void;
 };
@@ -27,15 +28,16 @@ export const useLeads = create<LeadsState>()(
       popupDismissedAt: null,
       subscribe: (email, source) => {
         const clean = email.trim().toLowerCase();
-        set(({ leads }) => ({
+        set(({ leads, code }) => ({
           email: clean,
-          code: WELCOME_OFFER.code,
+          // Only the welcome offer hands out the code; a newsletter sign-up doesn't
+          code: source === "welcome-popup" ? WELCOME_OFFER.code : code,
           leads: [
             ...leads.filter((l) => !(l.email === clean && l.source === source)),
             { email: clean, source, at: new Date().toISOString(), page: window.location.pathname },
           ],
         }));
-        return WELCOME_OFFER.code;
+        return source === "welcome-popup" ? WELCOME_OFFER.code : "";
       },
       dismissPopup: () => set({ popupDismissedAt: new Date().toISOString() }),
     }),

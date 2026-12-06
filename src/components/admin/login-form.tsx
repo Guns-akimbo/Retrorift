@@ -27,10 +27,15 @@ const DEMO: Record<Role, { email: string; name: string; partnerId?: string }> = 
 
 export function LoginForm() {
   const router = useRouter();
-  const next = useSearchParams().get("next");
+  const params = useSearchParams();
+  const next = params.get("next");
   const signIn = useAdmin((s) => s.signIn);
   const [role, setRole] = useState<Role>("admin");
-  const [blocked, setBlocked] = useState("");
+  const [blocked, setBlocked] = useState(
+    params.get("reason") === "revoked"
+      ? "You've been signed out because this partner account no longer has access."
+      : "",
+  );
   const {
     register,
     handleSubmit,

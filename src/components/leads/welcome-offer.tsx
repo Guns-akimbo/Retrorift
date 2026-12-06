@@ -10,6 +10,8 @@ import { z } from "zod";
 import { WELCOME_OFFER } from "@/data/promo";
 import { useLeads } from "@/store/leads";
 import { useBag } from "@/store/bag";
+import { useOrders } from "@/store/orders";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { copyWithToast } from "@/lib/notify";
 import { cn } from "@/lib/utils";
@@ -37,12 +39,16 @@ export function WelcomeOffer() {
   const [value, setValue] = useState("");
   const [error, setError] = useState("");
   const inputRef = useRef<HTMLInputElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  useFocusTrap(dialogRef, open);
 
   const snoozed =
     !!popupDismissedAt &&
     Date.now() - new Date(popupDismissedAt).getTime() < SNOOZE_DAYS * 86_400_000;
   const quiet = QUIET_PATHS.some((p) => pathname === p || pathname.startsWith(`${p}/`));
-  const eligible = hydrated && !signedUp && !snoozed && !quiet;
+  // The offer is for first orders, so people who already ordered here aren't asked
+  const hasOrdered = useOrders((s) => s.orders.some((o) => o.kind !== "wholesale"));
+  const eligible = hydrated && !signedUp && !snoozed && !quiet && !hasOrdered;
 
   const show = useCallback(() => {
     if (!useBag.getState().isOpen) setOpen(true);
@@ -77,7 +83,11 @@ export function WelcomeOffer() {
     if (!open) return;
     const onKey = (e: KeyboardEvent) => e.key === "Escape" && close();
     document.addEventListener("keydown", onKey);
-    const focus = setTimeout(() => inputRef.current?.focus({ preventScroll: true }), 300);
+    // Desktop only: focusing on phones would pop the keyboard over the offer
+    const focus = setTimeout(() => {
+      if (window.matchMedia("(min-width: 640px)").matches)
+        inputRef.current?.focus({ preventScroll: true });
+    }, 300);
     return () => {
       document.removeEventListener("keydown", onKey);
       clearTimeout(focus);
@@ -124,7 +134,8 @@ export function WelcomeOffer() {
             animate={{ y: 0, opacity: 1, scale: 1 }}
             exit={{ y: 40, opacity: 0, scale: 0.98 }}
             transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
-            className="relative grid w-full overflow-hidden rounded-t-3xl bg-white sm:max-w-[937px] sm:grid-cols-[356fr_581fr] sm:rounded-none"
+            ref={dialogRef}
+            className="relative grid max-h-[100dvh] w-full overflow-x-hidden overflow-y-auto rounded-t-3xl bg-white sm:max-w-[937px] sm:grid-cols-[356fr_581fr] sm:rounded-none"
           >
             <div className="relative h-36 sm:h-auto sm:min-h-[474px]">
               <Image
@@ -148,9 +159,12 @@ export function WelcomeOffer() {
             <div className="px-5 pt-6 pb-8 sm:px-[60px] sm:pt-[55px] sm:pb-[55px]">
               {code ? (
                 <div aria-live="polite">
-                  <p className="font-display text-brand text-[clamp(2rem,4vw,3rem)] leading-none font-bold">
+                  <h2
+                    id="welcome-title"
+                    className="font-display text-brand text-[clamp(2rem,4vw,3rem)] leading-none font-bold"
+                  >
                     You&apos;re in!
-                  </p>
+                  </h2>
                   <p className="mt-3 text-lg">
                     Here&apos;s {WELCOME_OFFER.label} your first order.
                   </p>

@@ -1,6 +1,8 @@
 "use client";
 
-import { useEffect, useState } from "react";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
+
+import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { toast } from "sonner";
@@ -34,14 +36,21 @@ export function InvitePartnerDialog({ open, onClose }: { open: boolean; onClose:
   const [values, setValues] = useState<Values>(EMPTY);
   const [errors, setErrors] = useState<Partial<Record<keyof Values, string>>>({});
 
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+  const dialogRef = useRef<HTMLFormElement>(null);
+  useFocusTrap(dialogRef, open);
+  // Reset only when the dialog opens, not on every parent re-render
   useEffect(() => {
     if (!open) return;
     setValues(EMPTY);
     setErrors({});
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current();
     document.addEventListener("keydown", onKey);
     return () => document.removeEventListener("keydown", onKey);
-  }, [open, onClose]);
+  }, [open]);
 
   const set = <K extends keyof Values>(key: K, value: Values[K]) => {
     setValues((v) => ({ ...v, [key]: value }));
@@ -107,6 +116,7 @@ export function InvitePartnerDialog({ open, onClose }: { open: boolean; onClose:
             className="absolute inset-0 bg-[#121214]/40"
           />
           <motion.form
+            ref={dialogRef}
             onSubmit={submit}
             noValidate
             role="dialog"

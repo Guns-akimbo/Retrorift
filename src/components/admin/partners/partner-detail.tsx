@@ -161,8 +161,18 @@ export function PartnerDetail({ id }: { id: string }) {
             <blockquote className="mt-3 rounded-xl bg-white px-4 py-3 text-sm italic">
               “{partner.closure.reason}”
             </blockquote>
+            {live.length > 0 && (
+              <p className="mt-3 text-sm text-[#8a6100]">
+                Reassign their {live.length} live {live.length === 1 ? "delivery" : "deliveries"}{" "}
+                before approving.
+              </p>
+            )}
             <div className="mt-4 flex flex-col gap-2 sm:flex-row">
-              <Button variant="danger" onClick={() => setPending("approve")}>
+              <Button
+                variant="danger"
+                disabled={live.length > 0}
+                onClick={() => setPending("approve")}
+              >
                 Approve closure
               </Button>
               <Button variant="secondary" onClick={() => setPending("decline")}>

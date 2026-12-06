@@ -238,12 +238,31 @@ export const useCatalog = create<CatalogState>()(
   persist(
     (set) => ({
       ...seed(),
+      // A product's collections and a collection's products are kept in step both ways
       saveRetail: (p) =>
-        set(({ retail }) => ({
+        set(({ retail, collections }) => ({
           retail: upsert(retail, { ...p, updatedAt: now() }, (x) => x.slug),
+          collections: collections.map((c) => {
+            const has = c.productSlugs.includes(p.slug);
+            const wants = p.collections.includes(c.id);
+            if (has === wants) return c;
+            return {
+              ...c,
+              productSlugs: wants
+                ? [...c.productSlugs, p.slug]
+                : c.productSlugs.filter((s) => s !== p.slug),
+            };
+          }),
         })),
       removeRetail: (slug) =>
-        set(({ retail }) => ({ retail: retail.filter((p) => p.slug !== slug) })),
+        set(({ retail, collections }) => ({
+          retail: retail.filter((p) => p.slug !== slug),
+          collections: collections.map((c) =>
+            c.productSlugs.includes(slug)
+              ? { ...c, productSlugs: c.productSlugs.filter((s) => s !== slug) }
+              : c,
+          ),
+        })),
       saveWholesale: (p) =>
         set(({ wholesale }) => ({
           wholesale: upsert(wholesale, { ...p, updatedAt: now() }, (x) => x.slug),
@@ -251,9 +270,33 @@ export const useCatalog = create<CatalogState>()(
       removeWholesale: (slug) =>
         set(({ wholesale }) => ({ wholesale: wholesale.filter((p) => p.slug !== slug) })),
       saveCollection: (c) =>
-        set(({ collections }) => ({ collections: upsert(collections, c, (x) => x.id) })),
+        set(({ collections, retail }) => {
+          const live = new Set(retail.map((p) => p.slug));
+          const clean = { ...c, productSlugs: c.productSlugs.filter((s) => live.has(s)) };
+          return {
+            collections: upsert(collections, clean, (x) => x.id),
+            retail: retail.map((p) => {
+              const has = p.collections.includes(c.id);
+              const wants = clean.productSlugs.includes(p.slug);
+              if (has === wants) return p;
+              return {
+                ...p,
+                collections: wants
+                  ? [...p.collections, c.id]
+                  : p.collections.filter((x) => x !== c.id),
+              };
+            }),
+          };
+        }),
       removeCollection: (id) =>
-        set(({ collections }) => ({ collections: collections.filter((c) => c.id !== id) })),
+        set(({ collections, retail }) => ({
+          collections: collections.filter((c) => c.id !== id),
+          retail: retail.map((p) =>
+            p.collections.includes(id)
+              ? { ...p, collections: p.collections.filter((x) => x !== id) }
+              : p,
+          ),
+        })),
       savePartner: (p) => set(({ partners }) => ({ partners: upsert(partners, p, (x) => x.id) })),
       saveSettings: (s) => set(({ settings }) => ({ settings: { ...settings, ...s } })),
       reset: () => set(seed()),
@@ -271,6 +314,8 @@ export const slugify = (text: string) =>
 
 /** A slug not already used in the list */
 export const uniqueSlug = (name: string, taken: string[]) => {
+  // "new" is the create page's address, so nothing may use it
+  taken = [...taken, "new"];
   const base = slugify(name) || "item";
   let slug = base;
   for (let n = 2; taken.includes(slug); n++) slug = `${base}-${n}`;

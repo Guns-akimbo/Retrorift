@@ -100,6 +100,8 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
         "Each tier needs more pieces than the minimum order and a discount between 1% and 99%";
     else if (new Set(tiers.map((t) => t.min)).size !== tiers.length)
       e.tiers = "Two tiers can't start at the same quantity";
+    else if (tiers.some((t, i) => i > 0 && t.discount <= tiers[i - 1].discount))
+      e.tiers = "Bigger orders need a bigger discount than the tier before";
     setErrors(e);
     const order: (keyof Errors)[] = [
       "name",

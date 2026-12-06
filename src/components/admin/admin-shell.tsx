@@ -2,7 +2,7 @@
 
 import Image from "next/image";
 import Link from "next/link";
-import { useEffect, useState } from "react";
+import { useEffect, useRef, useState } from "react";
 import { usePathname, useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import {
@@ -20,8 +20,9 @@ import {
   type LucideIcon,
 } from "lucide-react";
 import { useAdmin } from "@/store/admin";
+import { useCatalog } from "@/store/admin-catalog";
 import { useHydrated } from "@/hooks/use-hydrated";
-import { can, type Permission } from "@/lib/permissions";
+import { HOME_FOR, can, type Permission } from "@/lib/permissions";
 import { cn } from "@/lib/utils";
 
 type NavItem = { label: string; href: string; permission: Permission; icon: LucideIcon };
@@ -91,12 +92,35 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   const signOut = useAdmin((s) => s.signOut);
   const [menuOpen, setMenuOpen] = useState(false);
 
-  useEffect(() => {
-    if (hydrated && !session) router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
-  }, [hydrated, session, router, pathname]);
-  useEffect(() => setMenuOpen(false), [pathname]);
+  const partner = useCatalog((s) => s.partners.find((p) => p.id === session?.partnerId));
+  // A partner whose access was revoked or whose account was closed is signed out at once
+  const partnerBlocked =
+    session?.role === "partner" && (!partner || !partner.access || partner.status === "suspended");
+  // Partners have no overview; send them to their deliveries
+  const partnerAtHome = session?.role === "partner" && pathname === "/admin";
 
-  if (!hydrated || !session) return <div className="min-h-screen bg-white" />;
+  const kickedOut = useRef(false);
+  useEffect(() => {
+    if (!hydrated) return;
+    if (partnerBlocked) {
+      kickedOut.current = true;
+      signOut();
+      router.replace("/admin/login?reason=revoked");
+    } else if (!session) {
+      // Don't overwrite the "access revoked" redirect above
+      if (!kickedOut.current) router.replace(`/admin/login?next=${encodeURIComponent(pathname)}`);
+    } else if (partnerAtHome) router.replace(HOME_FOR.partner);
+  }, [hydrated, session, partnerBlocked, partnerAtHome, signOut, router, pathname]);
+  useEffect(() => setMenuOpen(false), [pathname]);
+  useEffect(() => {
+    if (!menuOpen) return;
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && setMenuOpen(false);
+    document.addEventListener("keydown", onKey);
+    return () => document.removeEventListener("keydown", onKey);
+  }, [menuOpen]);
+
+  if (!hydrated || !session || partnerBlocked || partnerAtHome)
+    return <div className="min-h-screen bg-white" />;
 
   const groups = NAV.map((g) => ({
     ...g,

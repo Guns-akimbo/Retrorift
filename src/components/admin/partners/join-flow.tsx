@@ -21,6 +21,8 @@ export function JoinFlow() {
   const hydrated = useHydrated();
   const invite = useSearchParams().get("invite");
   const partner = useCatalog((s) => s.partners.find((p) => p.id === invite));
+  // Set once this visit activates the account, so the flow can carry on to "Done"
+  const [activated, setActivated] = useState(false);
 
   if (!hydrated) return <div className="min-h-[50vh]" />;
 
@@ -46,7 +48,7 @@ export function JoinFlow() {
         body="It may have been mistyped or withdrawn. Ask the Retrorift team for a new one."
       />
     );
-  if (partner.status !== "invited")
+  if (partner.status !== "invited" && !activated)
     return (
       <Notice
         title="This invite has already been used"
@@ -54,7 +56,7 @@ export function JoinFlow() {
       />
     );
 
-  return <JoinSteps key={partner.id} partner={partner} />;
+  return <JoinSteps key={partner.id} partner={partner} onActivate={() => setActivated(true)} />;
 }
 
 function Notice({
@@ -83,7 +85,7 @@ function Notice({
   );
 }
 
-function JoinSteps({ partner }: { partner: AdminPartner }) {
+function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate: () => void }) {
   const router = useRouter();
   const savePartner = useCatalog((s) => s.savePartner);
   const signIn = useAdmin((s) => s.signIn);
@@ -123,6 +125,7 @@ function JoinSteps({ partner }: { partner: AdminPartner }) {
     if (Object.keys(errs).length) return;
     if (step === 2) {
       // CONFIRM: the backend stores the password and activates the account
+      onActivate();
       savePartner({
         ...partner,
         name: company.name.trim(),

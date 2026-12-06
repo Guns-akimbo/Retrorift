@@ -7,7 +7,8 @@ export function middleware(request: NextRequest) {
   const { pathname, search } = request.nextUrl;
   const adminHost = process.env.ADMIN_HOST;
 
-  if (host.startsWith("admin.")) {
+  const onAdminHost = adminHost ? host === adminHost : host.startsWith("admin.");
+  if (onAdminHost) {
     if (!pathname.startsWith("/admin")) {
       const url = request.nextUrl.clone();
       url.pathname = `/admin${pathname === "/" ? "" : pathname}`;

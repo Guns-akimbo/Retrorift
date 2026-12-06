@@ -69,14 +69,19 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
   const retail = useCatalog((s) => s.retail);
   const collections = useCatalog((s) => s.collections);
   const saveCollection = useCatalog((s) => s.saveCollection);
-  const [draft, setDraft] = useState<AdminCollection>(initial);
+  // Drop products that were deleted since, so counts, checks and reordering only see real ones
+  const [base] = useState<AdminCollection>(() => ({
+    ...initial,
+    productSlugs: initial.productSlugs.filter((slug) => retail.some((p) => p.slug === slug)),
+  }));
+  const [draft, setDraft] = useState<AdminCollection>(base);
   const [query, setQuery] = useState("");
   const [category, setCategory] = useState<string>("all");
   const [errors, setErrors] = useState<{ label?: string; products?: string }>({});
   const [saving, setSaving] = useState(false);
   const [discarding, setDiscarding] = useState(false);
 
-  const dirty = JSON.stringify(draft) !== JSON.stringify(initial);
+  const dirty = JSON.stringify(draft) !== JSON.stringify(base);
   const set = (patch: Partial<AdminCollection>) => setDraft((d) => ({ ...d, ...patch }));
   const selected = draft.productSlugs
     .map((slug) => retail.find((p) => p.slug === slug))

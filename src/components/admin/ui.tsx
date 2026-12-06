@@ -383,7 +383,7 @@ export function ImageUploader({
                 Main
               </span>
             )}
-            <div className="absolute inset-x-1.5 bottom-1.5 flex justify-end gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-hover:opacity-100">
+            <div className="absolute inset-x-1.5 bottom-1.5 flex justify-end gap-1 opacity-100 transition-opacity sm:opacity-0 sm:group-focus-within:opacity-100 sm:group-hover:opacity-100">
               {i > 0 && (
                 <button
                   type="button"
@@ -424,7 +424,10 @@ export function ImageUploader({
         accept="image/*"
         multiple
         className="sr-only"
-        onChange={(e) => add(e.target.files)}
+        onChange={(e) => {
+          add(e.target.files);
+          e.target.value = "";
+        }}
       />
       <p className="mt-2 text-xs text-[#9a9cab]">
         {images.length}/{max} · The first image is the main one. Drag files here or click to add.

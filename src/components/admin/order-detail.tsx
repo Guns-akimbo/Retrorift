@@ -99,7 +99,10 @@ export function OrderDetail({
   }
 
   const step = (mode === "admin" ? NEXT_ADMIN : NEXT_PARTNER)[order.status];
-  const needsPartner = mode === "admin" && order.status === "packed" && !order.partnerId;
+  const assigned = partners.find((p) => p.id === order.partnerId);
+  const assignedUsable = !!assigned && assigned.access && assigned.status === "active";
+  // A packed order needs a partner who can still deliver before it can be picked up
+  const needsPartner = mode === "admin" && order.status === "packed" && !assignedUsable;
   const partner = partners.find((p) => p.id === order.partnerId);
   const items = order.lines.reduce((n, l) => n + l.quantity, 0);
 
@@ -148,7 +151,11 @@ export function OrderDetail({
                 <Check className="size-4" /> {step.label}
               </button>
               {needsPartner && (
-                <p className="text-xs text-[#c58a00]">Assign a delivery partner first</p>
+                <p className="text-xs text-[#c58a00]">
+                  {assigned
+                    ? "The assigned partner is no longer active"
+                    : "Assign a delivery partner first"}
+                </p>
               )}
             </div>
           )}
@@ -365,19 +372,23 @@ function PartnerPicker({
   order: AdminOrder;
   onAssign: (id: string | null) => void;
 }) {
-  const options = useCatalog((s) => s.partners).filter((p) => p.status === "active" && p.access);
+  // Active partners, plus the one already assigned even if they've since lost access, so it can be removed
+  const options = useCatalog((s) => s.partners).filter(
+    (p) => (p.status === "active" && p.access) || p.id === order.partnerId,
+  );
   return (
     <fieldset>
       <legend className="text-xs text-[#9a9cab]">Delivery partner</legend>
       <div className="mt-2 space-y-2">
         {options.map((p) => {
           const on = order.partnerId === p.id;
-          const covers = p.coverage.includes(order.deliveryType);
+          const unavailable = !(p.status === "active" && p.access);
+          const covers = p.coverage.includes(order.deliveryType) && !unavailable;
           return (
             <button
               key={p.id}
               type="button"
-              disabled={!covers}
+              disabled={!covers && !on}
               aria-pressed={on}
               onClick={() => {
                 onAssign(on ? null : p.id);
@@ -392,9 +403,11 @@ function PartnerPicker({
               <span className="min-w-0">
                 <span className="block truncate font-medium">{p.name}</span>
                 <span className="text-xs text-[#9a9cab]">
-                  {covers
-                    ? p.coverage.join(" · ")
-                    : `Doesn't cover ${order.deliveryType.toLowerCase()}`}
+                  {unavailable
+                    ? "No longer active · remove and pick another"
+                    : covers
+                      ? p.coverage.join(" · ")
+                      : `Doesn't cover ${order.deliveryType.toLowerCase()}`}
                 </span>
               </span>
               <span

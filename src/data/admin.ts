@@ -108,12 +108,13 @@ function mockOrder(i: number): AdminOrder {
   const placedAt = BASE - i * 19 * HOUR;
   const stages = ORDER_STATUSES.map((s) => s.id);
   const reached = stages.slice(0, stages.indexOf(status) + 1);
+  // Catena only delivers within Lagos; SwiftDrop covers Lagos and the rest of Nigeria
   const partnerId =
-    status === "placed"
+    status === "placed" || (status === "packed" && i % 2)
       ? null
-      : status === "packed" && i % 2
-        ? null
-        : pick(["swiftdrop", "catena"], i);
+      : lagos
+        ? pick(["swiftdrop", "catena"], i)
+        : "swiftdrop";
   return {
     orderNumber: String(66376288367700 + i * 13),
     trackingNumber: `RR${(4820000 + i * 7919).toString(36).toUpperCase()}NG`,

@@ -603,6 +603,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                   <button
                     type="button"
                     onClick={removePromo}
+                    disabled={paying}
                     aria-label={`Remove code ${appliedCode}`}
                     className="grid size-7 place-items-center rounded-full text-[#56565f] hover:bg-white hover:text-[#121214]"
                   >
@@ -661,7 +662,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
             )}
             {promoAmount > 0 && (
               <div className="flex justify-between text-green-700">
-                <dt>Welcome offer</dt>
+                <dt>Discount ({appliedCode})</dt>
                 <dd>−{formatNaira(promoAmount)}</dd>
               </div>
             )}

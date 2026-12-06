@@ -3,6 +3,7 @@
 import { useEffect, useRef } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { cn } from "@/lib/utils";
+import { useFocusTrap } from "@/hooks/use-focus-trap";
 
 /** Small yes/no dialog for actions that change an order or delete something. */
 export function ConfirmDialog({
@@ -25,16 +26,25 @@ export function ConfirmDialog({
   children?: React.ReactNode;
 }) {
   const confirmRef = useRef<HTMLButtonElement>(null);
+  const cancelRef = useRef<HTMLButtonElement>(null);
+  const dialogRef = useRef<HTMLDivElement>(null);
+  // Callers pass inline functions; keep the latest without re-running the open effect
+  const onCloseRef = useRef(onClose);
+  useEffect(() => {
+    onCloseRef.current = onClose;
+  });
+  useFocusTrap(dialogRef, open);
   useEffect(() => {
     if (!open) return;
-    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onClose();
+    const onKey = (e: KeyboardEvent) => e.key === "Escape" && onCloseRef.current();
     document.addEventListener("keydown", onKey);
-    const t = setTimeout(() => confirmRef.current?.focus(), 50);
+    // Destructive actions start on Cancel so Enter can't delete by accident
+    const t = setTimeout(() => (tone === "danger" ? cancelRef : confirmRef).current?.focus(), 50);
     return () => {
       document.removeEventListener("keydown", onKey);
       clearTimeout(t);
     };
-  }, [open, onClose]);
+  }, [open, tone]);
 
   return (
     <AnimatePresence>
@@ -53,6 +63,7 @@ export function ConfirmDialog({
             className="absolute inset-0 bg-[#121214]/40"
           />
           <motion.div
+            ref={dialogRef}
             role="alertdialog"
             aria-modal="true"
             aria-labelledby="confirm-title"
@@ -69,6 +80,7 @@ export function ConfirmDialog({
             {children}
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
+                ref={cancelRef}
                 type="button"
                 onClick={onClose}
                 className="h-11 rounded-xl border border-[#d9dae0] px-5 text-sm font-medium hover:bg-[#f6f6f8]"
