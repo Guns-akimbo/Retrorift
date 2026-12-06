@@ -5,11 +5,12 @@ import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
-import { ChevronDown, Menu, Search, ShoppingBag, X } from "lucide-react";
+import { ChevronDown, Menu, Search, ShoppingBag } from "lucide-react";
 import { CATEGORIES, COLLECTIONS } from "@/data/catalog";
 import { bagCount, useBag } from "@/store/bag";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { BagDrawer } from "@/components/shop/bag-drawer";
+import { MobileMenu } from "@/components/layout/mobile-menu";
 import { cn } from "@/lib/utils";
 
 const SHOP_LINKS = [
@@ -120,7 +121,6 @@ function ShopMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
 export function Header() {
   const [menuOpen, setMenuOpen] = useState(false);
   const [shopOpen, setShopOpen] = useState(false);
-  const [mobileShopOpen, setMobileShopOpen] = useState(true);
   const [scrolled, setScrolled] = useState(false);
   const pathname = usePathname();
   const closeTimer = useRef<ReturnType<typeof setTimeout>>(undefined);
@@ -137,10 +137,6 @@ export function Header() {
     setShopOpen(false);
     setMenuOpen(false);
   }, [pathname]);
-
-  useEffect(() => {
-    document.body.style.overflow = menuOpen ? "hidden" : "";
-  }, [menuOpen]);
 
   useEffect(() => {
     if (!shopOpen) return;
@@ -251,93 +247,7 @@ export function Header() {
       </AnimatePresence>
 
       {/* Outside <header> so the fixed panel covers the whole screen */}
-      <AnimatePresence>
-        {menuOpen && (
-          <motion.div
-            className="fixed inset-0 z-[60] lg:hidden"
-            initial={{ opacity: 0 }}
-            animate={{ opacity: 1 }}
-            exit={{ opacity: 0 }}
-          >
-            <div className="bg-ink/40 absolute inset-0" onClick={() => setMenuOpen(false)} />
-            <motion.nav
-              aria-label="Mobile"
-              initial={{ x: "100%" }}
-              animate={{ x: 0 }}
-              exit={{ x: "100%" }}
-              transition={{ type: "spring", damping: 30, stiffness: 300 }}
-              className="absolute inset-y-0 right-0 flex w-[88%] max-w-sm flex-col overflow-y-auto bg-white px-6 py-5"
-            >
-              <button
-                type="button"
-                aria-label="Close menu"
-                onClick={() => setMenuOpen(false)}
-                className="-mr-2 self-end p-2"
-              >
-                <X className="size-6" strokeWidth={1.5} />
-              </button>
-
-              <button
-                type="button"
-                aria-expanded={mobileShopOpen}
-                onClick={() => setMobileShopOpen((value) => !value)}
-                className="font-display mt-4 flex items-center justify-between text-3xl font-bold uppercase"
-              >
-                Shop
-                <ChevronDown
-                  className={cn("size-6 transition-transform", mobileShopOpen && "rotate-180")}
-                />
-              </button>
-              <AnimatePresence initial={false}>
-                {mobileShopOpen && (
-                  <motion.div
-                    initial={{ height: 0, opacity: 0 }}
-                    animate={{ height: "auto", opacity: 1 }}
-                    exit={{ height: 0, opacity: 0 }}
-                    className="overflow-hidden"
-                  >
-                    <div className="grid grid-cols-2 gap-4 border-b border-[#ececef] pt-4 pb-6">
-                      {MENU_COLUMNS.map((column) => (
-                        <div key={column.title}>
-                          <p className="font-display text-sm font-bold text-[#543899]">
-                            {column.title}
-                          </p>
-                          <ul className="mt-3 space-y-2.5">
-                            {column.links.map((link) => (
-                              <li key={link.href}>
-                                <Link href={link.href} className="text-base">
-                                  {link.label}
-                                </Link>
-                              </li>
-                            ))}
-                          </ul>
-                        </div>
-                      ))}
-                    </div>
-                  </motion.div>
-                )}
-              </AnimatePresence>
-
-              <ul className="font-display mt-6 space-y-5 text-3xl font-bold uppercase">
-                <li>
-                  <Link href="/collections">Collections</Link>
-                </li>
-                {OTHER_LINKS.map((link) => (
-                  <li key={link.href}>
-                    <Link href={link.href}>{link.label}</Link>
-                  </li>
-                ))}
-              </ul>
-              <Link
-                href="/track-order"
-                className="text-muted mt-auto pt-10 text-sm tracking-wide uppercase"
-              >
-                Track order
-              </Link>
-            </motion.nav>
-          </motion.div>
-        )}
-      </AnimatePresence>
+      <MobileMenu open={menuOpen} onClose={() => setMenuOpen(false)} />
 
       <BagDrawer />
     </>

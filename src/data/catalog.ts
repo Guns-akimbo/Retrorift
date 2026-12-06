@@ -6,9 +6,9 @@ export const SIZES = ["S", "M", "L", "XL", "2XL"] as const;
 export type Size = (typeof SIZES)[number];
 
 export const CATEGORIES = [
-  { id: "men", label: "Men" },
-  { id: "women", label: "Women" },
-  { id: "unisex", label: "Unisex" },
+  { id: "men", label: "Men", image: "/images/home/tracksuit-lobby.png" },
+  { id: "women", label: "Women", image: "/images/home/tile-crochet.png" },
+  { id: "unisex", label: "Unisex", image: "/images/home/product-purple.png" },
 ] as const;
 export type Category = (typeof CATEGORIES)[number]["id"];
 
@@ -28,11 +28,13 @@ export const COLLECTIONS = [
     id: "end-of-year",
     label: "End of the year Collection",
     blurb: "Statement knits and sets to close the year loud.",
+    image: "/images/home/tile-turtleneck.png",
   },
   {
     id: "cozy",
     label: "Cozy Collection",
     blurb: "Heavyweight fleece, relaxed cuts, all-day comfort.",
+    image: "/images/home/ws-hoodies.png",
   },
 ] as const;
 export type CollectionId = (typeof COLLECTIONS)[number]["id"];
