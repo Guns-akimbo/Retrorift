@@ -138,43 +138,6 @@ export const WARRANTY: Page = {
   ],
 };
 
-export const SUSTAINABILITY: Page = {
-  title: "Sustainability",
-  intro: "Fewer, better pieces, made to be worn for years.",
-  sections: [
-    {
-      heading: "Our approach",
-      body: [
-        "The most sustainable garment is the one you keep wearing. We design pieces to outlast trends: heavyweight fabrics, reinforced seams and cuts that work season after season.",
-      ],
-    },
-    {
-      heading: "Making less, better",
-      body: [
-        "We release small, considered drops instead of constant new stock, which keeps waste down and every piece worth owning.",
-      ],
-    },
-    {
-      heading: "Packaging",
-      body: [
-        "We're moving our packaging to recyclable and reusable materials and cutting single-use plastic wherever we can.",
-      ],
-    },
-    {
-      heading: "Your part",
-      body: [
-        "Washing cooler, drying on a line and storing clothes well all help them last longer. Our Product Care guide shows how.",
-      ],
-    },
-    {
-      heading: "We're still learning",
-      body: [
-        "We'll share specific goals and progress here as we set them. If you have ideas or questions, we'd love to hear from you.",
-      ],
-    },
-  ],
-};
-
 export const TERMS: Page = {
   title: "Terms & Conditions",
   intro: "The rules for using this website and buying from Retrorift.",
