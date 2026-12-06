@@ -29,8 +29,9 @@ const MENU_COLUMNS = [
   { title: "Collection", links: COLLECTION_LINKS },
 ];
 const OTHER_LINKS = [
+  { label: "Our Story", href: "/our-story" },
   { label: "Lookbook", href: "/lookbook" },
-  { label: "Exclusive", href: "/exclusive" },
+  { label: "Limited Edition", href: "/limited-edition" },
   { label: "Wholesale", href: "/wholesale" },
 ];
 

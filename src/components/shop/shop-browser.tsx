@@ -13,6 +13,7 @@ import {
   SORTS,
   getCollection,
   sortProducts,
+  type Product,
   type SortId,
 } from "@/data/catalog";
 import { ProductCard } from "@/components/shop/product-card";
@@ -23,7 +24,17 @@ const PAGE_SIZE = 12;
 const list = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
 const SIZE_OPTIONS = SIZES.map((size) => ({ id: size, label: size }));
 
-export function ShopBrowser() {
+export function ShopBrowser({
+  products = PRODUCTS,
+  title: defaultTitle = "All Products",
+  heading: Heading = "h1",
+}: {
+  /** Limit the browser to part of the catalogue, e.g. the Limited Edition drop */
+  products?: Product[];
+  title?: string;
+  /** h2 when the page already has its own h1 (e.g. a hero) */
+  heading?: "h1" | "h2";
+} = {}) {
   const params = useSearchParams();
   const router = useRouter();
   const pathname = usePathname();
@@ -57,7 +68,7 @@ export function ShopBrowser() {
   const clearAll = () => router.replace(pathname, { scroll: false });
 
   const results = useMemo(() => {
-    const filtered = PRODUCTS.filter(
+    const filtered = products.filter(
       (product) =>
         (!categories.length || categories.includes(product.category)) &&
         (!types.length || types.includes(product.type)) &&
@@ -65,7 +76,7 @@ export function ShopBrowser() {
         (!collection || product.collection === collection),
     );
     return sortProducts(filtered, sort);
-  }, [categories, types, sizes, collection, sort]);
+  }, [products, categories, types, sizes, collection, sort]);
 
   const pageCount = Math.max(1, Math.ceil(results.length / PAGE_SIZE));
   const currentPage = Math.min(page, pageCount);
@@ -74,7 +85,7 @@ export function ShopBrowser() {
   const title =
     getCollection(collection ?? "")?.label ??
     (categories.length === 1 ? CATEGORIES.find((c) => c.id === categories[0])?.label : null) ??
-    "All Products";
+    defaultTitle;
 
   // Removable chips for everything except category (already visible as pills)
   const chips = [
@@ -159,9 +170,9 @@ export function ShopBrowser() {
   return (
     <div className="mx-auto max-w-[1440px] px-4 pt-4 pb-20 md:px-[60px] md:pt-8 md:pb-24">
       <div className="flex items-baseline gap-3">
-        <h1 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
+        <Heading className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
           {title}
-        </h1>
+        </Heading>
         <p className="text-muted text-sm" aria-live="polite">
           {results.length} {results.length === 1 ? "product" : "products"}
         </p>

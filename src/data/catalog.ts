@@ -54,6 +54,8 @@ export type Product = {
   extraImages?: string[];
   description: string;
   details: string[];
+  /** Part of the Limited Edition drop (CONFIRM: which pieces are limited) */
+  limited?: boolean;
   bestSelling: number; // lower sells better
   addedAt: string; // ISO date, for "newest" sorting
 };
@@ -88,6 +90,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "heavyweight-hoodie",
+    limited: true,
     name: "Heavyweight Hoodie",
     price: 45000,
     category: "unisex",
@@ -129,6 +132,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "rift-tracksuit-pink",
+    limited: true,
     name: "Rift Logo Tracksuit",
     price: 85000,
     category: "unisex",
@@ -185,6 +189,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "checkerboard-crochet-set",
+    limited: true,
     name: "Checkerboard Crochet Set",
     price: 78000,
     category: "women",
@@ -199,6 +204,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "maze-knit-turtleneck",
+    limited: true,
     name: "Maze Knit Turtleneck",
     price: 68000,
     category: "women",
@@ -213,6 +219,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "cream-crew-sweater",
+    limited: true,
     name: "Cream Crew Sweater",
     price: 42000,
     category: "men",
@@ -227,6 +234,7 @@ export const PRODUCTS: Product[] = [
   },
   {
     slug: "denim-jorts",
+    limited: true,
     name: "Denim Jorts",
     price: 30000,
     category: "women",

@@ -9,10 +9,10 @@ import { CATEGORIES, COLLECTIONS } from "@/data/catalog";
 
 // Direct links (no sub-menus), so no chevrons
 const MORE_LINKS = [
-  { label: "Lookbook", href: "/lookbook" },
-  { label: "Exclusive", href: "/exclusive" },
-  { label: "Wholesale", href: "/wholesale" },
   { label: "Our Story", href: "/our-story" },
+  { label: "Lookbook", href: "/lookbook" },
+  { label: "Limited Edition", href: "/limited-edition" },
+  { label: "Wholesale", href: "/wholesale" },
 ];
 const HELP_LINKS = [
   { label: "Track order", href: "/track-order" },
