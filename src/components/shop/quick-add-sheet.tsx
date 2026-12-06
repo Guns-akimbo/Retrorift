@@ -7,6 +7,7 @@ import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
 import { useBag } from "@/store/bag";
+import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { cn } from "@/lib/utils";
 
 /** Phone quick add: pick colour and size in a bottom sheet without leaving the grid. */
@@ -24,6 +25,7 @@ export function QuickAddSheet({
   const add = useBag((state) => state.add);
   const [colourIndex, setColourIndex] = useState(initialColour);
   const [size, setSize] = useState<Size | null>(null);
+  const [quantity, setQuantity] = useState(1);
   const colour = product.colours[colourIndex] ?? product.colours[0];
 
   // Start fresh each time the sheet opens, on the colour the shopper was looking at
@@ -31,6 +33,7 @@ export function QuickAddSheet({
     if (!open) return;
     setColourIndex(initialColour);
     setSize(null);
+    setQuantity(1);
   }, [open, initialColour]);
 
   return (
@@ -141,18 +144,27 @@ export function QuickAddSheet({
               </div>
             </fieldset>
 
-            <button
-              type="button"
-              disabled={!size}
-              onClick={() => {
-                if (!size) return;
-                add({ slug: product.slug, colour: colour.name, size });
-                onClose();
-              }}
-              className="bg-brand mt-5 h-12 w-full rounded-lg text-sm font-medium text-white transition-opacity disabled:opacity-40"
-            >
-              {size ? `Add to bag · ${formatNaira(product.price)}` : "Choose a size"}
-            </button>
+            {/* Quantity sits beside the button so the sheet doesn't grow */}
+            <div className="mt-5 flex gap-2">
+              <QuantityStepper
+                value={quantity}
+                onChange={setQuantity}
+                label={`Quantity of ${product.name}`}
+                className="h-12 w-[104px] shrink-0 rounded-lg border-[#c9cbd4] text-sm"
+              />
+              <button
+                type="button"
+                disabled={!size}
+                onClick={() => {
+                  if (!size) return;
+                  add({ slug: product.slug, colour: colour.name, size }, quantity);
+                  onClose();
+                }}
+                className="bg-brand h-12 min-w-0 flex-1 rounded-lg text-sm font-medium text-white transition-opacity disabled:opacity-40"
+              >
+                {size ? `Add to bag · ${formatNaira(product.price * quantity)}` : "Choose a size"}
+              </button>
+            </div>
           </motion.div>
         </motion.div>
       )}
