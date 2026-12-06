@@ -25,7 +25,7 @@ export default function LimitedEditionPage() {
               <br />
               Wears
             </h1>
-            <p className="mt-3 max-w-[458px] text-base leading-snug md:mt-4 md:text-[22px]">
+            <p className="mt-4 hidden max-w-[458px] text-[22px] leading-snug md:block">
               No basic fits. No playing safe. Just streetwear made for those who know how to show up
               and stand out.
             </p>
