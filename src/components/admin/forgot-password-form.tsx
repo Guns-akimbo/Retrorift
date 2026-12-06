@@ -39,6 +39,12 @@ export function ForgotPasswordForm() {
             If <span className="font-medium text-[#121214]">{email}</span> has an account,
             we&apos;ve sent a link to set a new password. It expires in 30 minutes.
           </p>
+          <Link
+            href="/admin/reset-password?token=demo"
+            className="mt-6 flex h-11 items-center justify-center rounded-xl border border-dashed border-[#c3b0fa] bg-[#faf8ff] text-sm text-[#3f2b85]"
+          >
+            Prototype: open the reset link
+          </Link>
           <button
             type="button"
             onClick={() => setState("idle")}

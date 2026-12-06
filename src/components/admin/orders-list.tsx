@@ -5,7 +5,8 @@ import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { ChevronRight, Search } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
-import { ORDER_STATUSES, PARTNERS, type OrderStatus } from "@/data/admin";
+import { ORDER_STATUSES, type OrderStatus } from "@/data/admin";
+import { useCatalog } from "@/store/admin-catalog";
 import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { AdminBody, AdminHeader } from "@/components/admin/admin-header";
 import { StatusPill } from "@/components/admin/status-pill";
@@ -50,7 +51,8 @@ export function OrdersList() {
     );
   }, [orders, status, kind, query]);
 
-  const partner = (id: string | null) => PARTNERS.find((p) => p.id === id)?.name;
+  const partners = useCatalog((s) => s.partners);
+  const partner = (id: string | null) => partners.find((p) => p.id === id)?.name;
   const date = (iso: string) =>
     new Date(iso).toLocaleDateString("en-GB", { day: "numeric", month: "short", year: "numeric" });
 

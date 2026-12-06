@@ -3,7 +3,8 @@
 import Link from "next/link";
 import { useState } from "react";
 import { CalendarClock, ChevronRight, MapPin, PackageCheck, Phone, Truck } from "lucide-react";
-import { PARTNERS, type AdminOrder, type OrderStatus } from "@/data/admin";
+import { type AdminOrder, type OrderStatus } from "@/data/admin";
+import { useCatalog } from "@/store/admin-catalog";
 import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { useAdmin } from "@/store/admin";
 import { AdminBody, AdminHeader } from "@/components/admin/admin-header";
@@ -26,7 +27,7 @@ export function Deliveries() {
   const session = useAdmin((s) => s.session);
   const orders = useAdminOrders().filter((o) => o.partnerId && o.partnerId === session?.partnerId);
   const [tab, setTab] = useState<OrderStatus>("packed");
-  const partner = PARTNERS.find((p) => p.id === session?.partnerId);
+  const partner = useCatalog((s) => s.partners).find((p) => p.id === session?.partnerId);
   const list = orders.filter((o) => o.status === tab);
   const count = (id: OrderStatus) => orders.filter((o) => o.status === id).length;
 

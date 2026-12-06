@@ -7,15 +7,23 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
       <div className="bg-brand relative hidden overflow-hidden lg:block">
         <div
           aria-hidden
-          className="absolute inset-0 bg-[url('/brand/pattern-band.png')] bg-[length:900px_auto] opacity-[0.12] mix-blend-screen"
+          className="absolute inset-0 bg-[radial-gradient(circle_at_85%_15%,rgba(255,255,255,0.18),transparent_45%),radial-gradient(circle_at_10%_90%,rgba(18,18,20,0.25),transparent_50%)]"
+        />
+        <Image
+          src="/brand/mark-white.png"
+          alt=""
+          aria-hidden
+          width={613}
+          height={420}
+          className="pointer-events-none absolute -right-24 -bottom-16 w-[520px] opacity-[0.08]"
         />
         <div className="relative flex h-full flex-col justify-between p-12 text-white">
           <Image
             src="/brand/mark-white.png"
             alt=""
-            width={56}
-            height={56}
-            className="h-12 w-auto"
+            width={613}
+            height={420}
+            className="h-12 w-auto self-start"
           />
           <div>
             <p className="font-display text-[44px] leading-[1.05] font-bold">

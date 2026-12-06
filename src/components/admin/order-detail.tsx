@@ -6,13 +6,8 @@ import { useState } from "react";
 import { ArrowLeft, Check, Copy, Mail, MapPin, Phone, Truck, UserRound } from "lucide-react";
 import { toast } from "sonner";
 import { formatNaira } from "@/data/catalog";
-import {
-  ORDER_STATUSES,
-  PARTNERS,
-  statusLabel,
-  type AdminOrder,
-  type OrderStatus,
-} from "@/data/admin";
+import { ORDER_STATUSES, statusLabel, type AdminOrder, type OrderStatus } from "@/data/admin";
+import { useCatalog } from "@/store/admin-catalog";
 import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { useAdmin } from "@/store/admin";
 import { copyWithToast } from "@/lib/notify";
@@ -79,6 +74,7 @@ export function OrderDetail({
   const session = useAdmin((s) => s.session);
   const setStatus = useAdmin((s) => s.setStatus);
   const assignPartner = useAdmin((s) => s.assignPartner);
+  const partners = useCatalog((s) => s.partners);
   const [confirming, setConfirming] = useState<Step | null>(null);
   const order = orders.find((o) => o.orderNumber === orderNumber);
   const back =
@@ -103,7 +99,7 @@ export function OrderDetail({
 
   const step = (mode === "admin" ? NEXT_ADMIN : NEXT_PARTNER)[order.status];
   const needsPartner = mode === "admin" && order.status === "packed" && !order.partnerId;
-  const partner = PARTNERS.find((p) => p.id === order.partnerId);
+  const partner = partners.find((p) => p.id === order.partnerId);
   const items = order.lines.reduce((n, l) => n + l.quantity, 0);
 
   const run = (s: Step) => {
@@ -367,7 +363,7 @@ function PartnerPicker({
   order: AdminOrder;
   onAssign: (id: string | null) => void;
 }) {
-  const options = PARTNERS.filter((p) => p.status === "active");
+  const options = useCatalog((s) => s.partners).filter((p) => p.status === "active" && p.access);
   return (
     <fieldset>
       <legend className="text-xs text-[#9a9cab]">Delivery partner</legend>

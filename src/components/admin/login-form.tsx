@@ -9,6 +9,7 @@ import { z } from "zod";
 import { Loader2 } from "lucide-react";
 import { PARTNERS } from "@/data/admin";
 import { useAdmin } from "@/store/admin";
+import { useCatalog } from "@/store/admin-catalog";
 import { HOME_FOR, type Role } from "@/lib/permissions";
 import { PasswordInput, adminField } from "@/components/admin/password-input";
 import { cn } from "@/lib/utils";
@@ -29,6 +30,7 @@ export function LoginForm() {
   const next = useSearchParams().get("next");
   const signIn = useAdmin((s) => s.signIn);
   const [role, setRole] = useState<Role>("admin");
+  const [blocked, setBlocked] = useState("");
   const {
     register,
     handleSubmit,
@@ -43,6 +45,23 @@ export function LoginForm() {
     // Prototype: any password of 8+ characters works. The backend replaces this.
     await new Promise((r) => setTimeout(r, 600));
     const demo = DEMO[role];
+    if (role === "partner") {
+      // Partners sign in with the email on their partner account
+      const partner = useCatalog
+        .getState()
+        .partners.find((p) => p.email.toLowerCase() === email.toLowerCase());
+      if (!partner) return setBlocked("No delivery partner account uses that email.");
+      if (!partner.access || partner.status === "suspended")
+        return setBlocked(
+          "This partner account no longer has access. Contact Retrorift if this is a mistake.",
+        );
+      if (partner.status === "invited")
+        return setBlocked("Finish setting up your account from your invite link first.");
+      setBlocked("");
+      signIn({ email, role, name: partner.name, partnerId: partner.id });
+      router.replace(HOME_FOR.partner);
+      return;
+    }
     signIn({ email, role, name: demo.name, partnerId: demo.partnerId });
     router.replace(next && next.startsWith("/admin") && role === "admin" ? next : HOME_FOR[role]);
   };
@@ -67,6 +86,7 @@ export function LoginForm() {
               aria-checked={role === r}
               onClick={() => {
                 setRole(r);
+                setBlocked("");
                 setValue("email", DEMO[r].email);
               }}
               className={cn(
@@ -124,6 +144,11 @@ export function LoginForm() {
             </p>
           )}
         </div>
+        {blocked && (
+          <p role="alert" className="rounded-xl bg-[#fdecec] px-3.5 py-2.5 text-sm text-[#b42318]">
+            {blocked}
+          </p>
+        )}
         <button
           type="submit"
           disabled={isSubmitting}

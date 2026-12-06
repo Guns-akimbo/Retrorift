@@ -15,7 +15,8 @@ import {
   ShoppingBag,
 } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
-import { PARTNERS, customerShort, type AdminOrder } from "@/data/admin";
+import { customerShort, type AdminOrder } from "@/data/admin";
+import { useCatalog } from "@/store/admin-catalog";
 import { useAdminOrders } from "@/hooks/use-admin-orders";
 import { useAdmin } from "@/store/admin";
 import { AdminBody, AdminHeader, Panel } from "@/components/admin/admin-header";
@@ -52,7 +53,9 @@ export function Overview() {
   const toPack = orders.filter((o) => o.status === "placed");
   const unassigned = orders.filter((o) => o.status === "packed" && !o.partnerId);
   const inTransit = orders.filter((o) => o.status === "transit");
-  const activePartners = PARTNERS.filter((p) => p.status === "active").length;
+  const activePartners = useCatalog((s) => s.partners).filter(
+    (p) => p.status === "active" && p.access,
+  ).length;
 
   const tiles = [
     {
@@ -309,7 +312,8 @@ function TopItems({ orders }: { orders: AdminOrder[] }) {
 }
 
 export function OrdersMiniTable({ orders }: { orders: AdminOrder[] }) {
-  const partner = (id: string | null) => PARTNERS.find((p) => p.id === id)?.name;
+  const partners = useCatalog((s) => s.partners);
+  const partner = (id: string | null) => partners.find((p) => p.id === id)?.name;
   return (
     <div className="mt-3 overflow-x-auto">
       <table className="w-full min-w-[720px] text-left text-sm">
