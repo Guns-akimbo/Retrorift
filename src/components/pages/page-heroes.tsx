@@ -78,7 +78,7 @@ export function PatternHero({
         className="absolute inset-0 -z-10 bg-[url('/brand/pattern-band.png')] bg-[length:740px_auto] opacity-[0.08] mix-blend-screen"
       />
       <Reveal>
-        <h1 className="font-display text-[clamp(2rem,5vw,3.5rem)] leading-tight font-bold">
+        <h1 className="font-display mx-auto max-w-[900px] text-[clamp(2rem,5vw,3.5rem)] leading-tight font-bold [text-wrap:balance]">
           {title}
         </h1>
         {intro && <p className="mx-auto mt-3 max-w-[620px] text-base md:text-lg">{intro}</p>}

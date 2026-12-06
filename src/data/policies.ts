@@ -6,50 +6,6 @@ import { POLICY, STORE } from "@/data/site";
 
 type Page = { title: string; intro: string; draft?: boolean; sections: PolicySection[] };
 
-export const SHIPPING: Page = {
-  title: "Shipping Details",
-  intro: "Where we deliver, how long it takes and how to follow your order.",
-  sections: [
-    {
-      heading: "Where we deliver",
-      body: [
-        "We deliver to every state in Nigeria. You can also collect your order from our Lagos store.",
-      ],
-    },
-    {
-      heading: "Delivery times",
-      body: [
-        {
-          list: [
-            `Lagos: ${POLICY.lagosDelivery}`,
-            `Rest of Nigeria: ${POLICY.nationwideDelivery}`,
-            "Store pickup: we email you when your order is ready to collect",
-          ],
-        },
-        "Times start once your order is confirmed and exclude public holidays.",
-      ],
-    },
-    {
-      heading: "Delivery costs",
-      body: [
-        "Delivery is calculated at checkout from your address and the size of your order, so you always see the full price before you pay.",
-      ],
-    },
-    {
-      heading: "Tracking your order",
-      body: [
-        "When your order ships we email you a tracking link. You can also use Track order at the top of any page with your order number and email address.",
-      ],
-    },
-    {
-      heading: "If something goes wrong",
-      body: [
-        `If your parcel is late, damaged or missing an item, contact us within ${POLICY.reportIssueHours} hours of the expected delivery date and we'll put it right.`,
-      ],
-    },
-  ],
-};
-
 export const WARRANTY: Page = {
   title: "Warranty",
   intro: "We stand behind how our pieces are made.",

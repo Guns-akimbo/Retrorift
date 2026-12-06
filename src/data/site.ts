@@ -21,8 +21,8 @@ export const STORE = {
 export const POLICY = {
   // CONFIRM every value here with the team
   returnWindowDays: 7, // the org policy's suggested return/exchange period
-  lagosDelivery: "1–3 working days",
-  nationwideDelivery: "3–7 working days",
+  lagosDelivery: "same-day or next-day", // from the Shipping Details design
+  nationwideDelivery: "3–5 working days", // from the Shipping Details design
   warrantyDays: 90,
   reportIssueHours: 48,
   lastUpdated: "6 December 2026",

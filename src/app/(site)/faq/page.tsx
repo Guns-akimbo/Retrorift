@@ -33,8 +33,8 @@ const QUESTIONS: AccordionItem[] = [
     question: "How long does delivery take?",
     answer: (
       <>
-        Orders within Lagos usually arrive in {POLICY.lagosDelivery}; the rest of Nigeria takes{" "}
-        {POLICY.nationwideDelivery}. See{" "}
+        We offer {POLICY.lagosDelivery} delivery within Lagos; the rest of Nigeria usually takes{" "}
+        {POLICY.nationwideDelivery} after your order is processed. See{" "}
         <Link href="/shipping-details" className={linkClass}>
           shipping details
         </Link>{" "}
