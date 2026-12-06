@@ -35,15 +35,4 @@ export const DECEMBER_COLLECTION: Product[] = [
   { id: "dc-4", name: "Crop Top", price: 55000, image: "/images/home/product-green.png" },
 ];
 
-export const FOOTER_COLUMNS = [
-  {
-    title: "Help",
-    links: ["Contact Us", "Shipping Details", "Returns & Exchanges", "FAQ", "Warranty"],
-  },
-  { title: "Services", links: ["Store Locator", "Product Care"] },
-  { title: "About", links: ["Our Story", "Blog", "Sustainability"] },
-  { title: "Legal", links: ["Terms & Conditions", "Cookie Policy", "Privacy Policy"] },
-  { title: "Social", links: ["Instagram", "Facebook", "TikTok", "X (Twitter)"] },
-];
-
 export const formatNaira = (amount: number) => `₦${amount.toLocaleString("en-NG")}`;

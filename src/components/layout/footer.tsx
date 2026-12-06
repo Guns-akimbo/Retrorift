@@ -1,12 +1,5 @@
 import Link from "next/link";
-import { FOOTER_COLUMNS } from "@/data/home";
-
-const slug = (text: string) =>
-  "/" +
-  text
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, "-")
-    .replace(/(^-|-$)/g, "");
+import { FOOTER_COLUMNS } from "@/data/site";
 
 export function Footer() {
   return (
@@ -24,12 +17,16 @@ export function Footer() {
             </h2>
             <ul className="space-y-3">
               {column.links.map((link) => (
-                <li key={link}>
+                <li key={link.label}>
                   <Link
-                    href={slug(link)}
+                    href={link.href}
+                    {...("external" in column && {
+                      target: "_blank",
+                      rel: "noopener noreferrer",
+                    })}
                     className="text-sm text-white/90 transition-colors hover:text-[#b9a1f8]"
                   >
-                    {link}
+                    {link.label}
                   </Link>
                 </li>
               ))}

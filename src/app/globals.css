@@ -8,6 +8,8 @@
   --color-night: #1f1f2e; /* dark background on the logo sheets */
   --color-muted: #989aab;
   --color-paper: #ffffff;
+  --color-mist: #f2f0f6; /* light lilac page background on Our Story, Blog, Product Care */
+  --color-lilac: #e5dcfd; /* hero panel and info cards */
 }
 
 /* "inline" so the classes point straight at the next/font variables set on <body> */

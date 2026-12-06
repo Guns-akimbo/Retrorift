@@ -1,0 +1,69 @@
+import type { Metadata } from "next";
+import Image from "next/image";
+import { PageTitle } from "@/components/pages/page-heroes";
+import { PostCard } from "@/components/pages/post-card";
+import { ButtonLink } from "@/components/ui/button-link";
+import { Reveal } from "@/components/ui/reveal";
+import { POSTS } from "@/data/blog";
+
+export const metadata: Metadata = { title: "The Blog | Retrorift" };
+
+export default function BlogPage() {
+  // The design features the wardrobe article; the rest go in the grid below it.
+  const [lead, ...rest] = POSTS;
+
+  return (
+    <div className="bg-mist pb-20 md:pb-[120px]">
+      <PageTitle
+        lead="The"
+        accent="Blog"
+        intro="Style notes, care tips and stories from the Retrorift crew."
+        uppercase={false}
+      />
+
+      <figure>
+        <div className="relative aspect-[4/3] md:aspect-[1440/720]">
+          <Image
+            src="/images/pages/blog-hero.jpg"
+            alt="A model standing still while two people walk past in motion blur"
+            fill
+            priority
+            sizes="100vw"
+            className="object-cover"
+          />
+        </div>
+      </figure>
+
+      <div className="mx-auto max-w-[1440px] px-4 md:px-[60px]">
+        <Reveal className="relative mt-16 grid items-center md:mt-[120px] md:grid-cols-[800px_1fr]">
+          <div className="relative aspect-[4/5] md:aspect-[800/700]">
+            <Image
+              src="/images/pages/blog-featured.jpg"
+              alt="A model in a brown tank top and sunglasses outside a shop"
+              fill
+              sizes="(min-width: 768px) 800px, 100vw"
+              className="object-cover"
+            />
+          </div>
+          <div className="relative -mt-16 mr-4 ml-4 border border-[#c7b5f8] p-3 md:mt-0 md:mr-0 md:-ml-[60px]">
+            <div className="bg-white p-6 md:p-12">
+              <h2 className="font-display text-2xl leading-snug font-bold">{lead.title}</h2>
+              <p className="mt-4 text-sm leading-relaxed">{lead.excerpt}</p>
+              <ButtonLink href={`/blog/${lead.slug}`} className="mt-8 w-full rounded-lg">
+                Read More
+              </ButtonLink>
+            </div>
+          </div>
+        </Reveal>
+
+        <div className="mt-16 grid gap-x-4 gap-y-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-3">
+          {rest.map((post, i) => (
+            <Reveal key={post.slug} delay={(i % 3) * 0.08}>
+              <PostCard post={post} />
+            </Reveal>
+          ))}
+        </div>
+      </div>
+    </div>
+  );
+}
