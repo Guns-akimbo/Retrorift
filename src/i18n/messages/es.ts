@@ -50,6 +50,7 @@ export const es: Record<MessageKey, string> = {
   "checkout.countryOther": "Otro",
   "combobox.search": "Escribe para buscar…",
   "home.srTitle": "Retrorift: streetwear de Lagos. Viste con intención.",
+  "footer.ratesBy": "Tipos de cambio de",
   "prefs.language": "Idioma",
   "prefs.currency": "Moneda",
   "prefs.currencyNote":

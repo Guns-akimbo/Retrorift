@@ -50,6 +50,7 @@ export const en = {
   "checkout.countryOther": "Other",
   "combobox.search": "Type to search…",
   "home.srTitle": "Retrorift: Lagos streetwear. Dress like you mean it.",
+  "footer.ratesBy": "Exchange rates by",
   "prefs.language": "Language",
   "prefs.currency": "Currency",
   "prefs.currencyNote":

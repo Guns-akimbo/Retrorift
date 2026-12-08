@@ -2,7 +2,8 @@
 
 import { useEffect, useRef, useState } from "react";
 import { Check, ChevronDown, Globe } from "lucide-react";
-import { CURRENCIES, CURRENCY_CODES, RATES_AS_OF } from "@/data/currency";
+import { CURRENCIES, CURRENCY_CODES } from "@/data/currency";
+import { useRates } from "@/store/rates";
 import { LOCALES, LOCALE_LABELS } from "@/i18n/locales";
 import { usePreferences } from "@/store/preferences";
 import { useMoney } from "@/hooks/use-money";
@@ -23,6 +24,15 @@ export function RegionSwitcher({
   const setLocale = usePreferences((s) => s.setLocale);
   const setCurrency = usePreferences((s) => s.setCurrency);
   const [open, setOpen] = useState(false);
+  const asOf = useRates((r) => r.asOf);
+  const ratesDate = new Date(`${asOf}T12:00:00Z`).toLocaleDateString(
+    LOCALE_LABELS[locale].htmlLang,
+    {
+      day: "numeric",
+      month: "short",
+      year: "numeric",
+    },
+  );
   const ref = useRef<HTMLDivElement>(null);
 
   useEffect(() => {
@@ -131,7 +141,7 @@ export function RegionSwitcher({
             ))}
           </ul>
           <p className="mt-2 border-t border-[#ede9f3] px-1 pt-2 text-[11px] leading-snug text-[#9b95ab]">
-            {t("prefs.currencyNote", { date: RATES_AS_OF })}
+            {t("prefs.currencyNote", { date: ratesDate })}
           </p>
         </div>
       )}

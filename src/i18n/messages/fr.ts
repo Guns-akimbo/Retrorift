@@ -50,6 +50,7 @@ export const fr: Record<MessageKey, string> = {
   "checkout.countryOther": "Autre",
   "combobox.search": "Tapez pour rechercher…",
   "home.srTitle": "Retrorift : streetwear de Lagos. Affirmez votre style, sans détour.",
+  "footer.ratesBy": "Taux de change fournis par",
   "prefs.language": "Langue",
   "prefs.currency": "Devise",
   "prefs.currencyNote":

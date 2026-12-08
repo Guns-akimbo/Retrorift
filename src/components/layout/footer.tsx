@@ -43,6 +43,17 @@ export function Footer() {
           </div>
         ))}
       </div>
+      <div className="relative mx-auto max-w-[2400px] px-4 pb-8 text-xs text-white/55 md:px-[60px]">
+        {t("footer.ratesBy")}{" "}
+        <a
+          href="https://www.exchangerate-api.com"
+          target="_blank"
+          rel="noopener noreferrer"
+          className="underline underline-offset-2 hover:text-white"
+        >
+          ExchangeRate-API
+        </a>
+      </div>
     </footer>
   );
 }
