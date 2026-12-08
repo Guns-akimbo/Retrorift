@@ -24,6 +24,7 @@ import { bagCount, bagSubtotal, resolveLines, useBag } from "@/store/bag";
 import { useOrders, type Customer, type OrderLine } from "@/store/orders";
 import { resolveWholesale, useWholesale } from "@/store/wholesale";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { guessCountry } from "@/lib/location";
 import { Field, fieldStyles } from "@/components/pages/field";
 import { Combobox } from "@/components/pages/combobox";
 import { cn } from "@/lib/utils";
@@ -77,6 +78,14 @@ const COUNTRIES = [
   "Kenya",
   "Other",
 ];
+/** Checkout's starting country: the visitor's own when listed, "Other" abroad, else Nigeria. */
+function defaultCountry() {
+  const code = guessCountry();
+  if (!code) return "Nigeria";
+  const listed = Object.entries(COUNTRY_CODES).find(([, c]) => c === code);
+  return listed ? listed[0] : "Other";
+}
+
 // Region codes so country names can be shown in the shopper's language (the saved value stays English)
 const COUNTRY_CODES: Record<string, string> = {
   Nigeria: "NG",
@@ -168,7 +177,8 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
     formState: { errors },
   } = useForm<Values>({
     resolver: zodResolver(schema),
-    defaultValues: { country: "Nigeria", state: "" },
+    // Start on the visitor's own country when we list it (this form only renders in the browser)
+    defaultValues: { country: defaultCountry(), state: "" },
   });
 
   const country = watch("country");

@@ -1,3 +1,5 @@
+import { detectedCountry } from "@/lib/location";
+
 // Display currencies. Prices are set and charged in naira; other currencies are shown for
 // reference. CONFIRM: these rates are fixed placeholders (naira per unit, Dec 2026). Before
 // launch, load live rates daily from a provider (e.g. the payment processor or an FX API).
@@ -27,8 +29,53 @@ export function formatMoney(naira: number, code: CurrencyCode = "NGN") {
 const EURO_ZONE =
   /^Europe\/(Paris|Berlin|Madrid|Rome|Amsterdam|Brussels|Vienna|Dublin|Lisbon|Helsinki|Athens|Luxembourg|Bratislava|Ljubljana|Tallinn|Riga|Vilnius|Valletta|Nicosia|Zagreb|Monaco|Andorra)$/;
 
-/** A sensible first guess from the visitor's time zone; they can change it any time. */
+// Euro countries by two-letter code
+const EURO_COUNTRIES = new Set([
+  "AT",
+  "BE",
+  "HR",
+  "CY",
+  "EE",
+  "FI",
+  "FR",
+  "DE",
+  "GR",
+  "IE",
+  "IT",
+  "LV",
+  "LT",
+  "LU",
+  "MT",
+  "NL",
+  "PT",
+  "SK",
+  "SI",
+  "ES",
+  "MC",
+  "AD",
+  "SM",
+  "VA",
+  "ME",
+  "XK",
+]);
+
+/** Display currency for a country code, or null when we don't show that country's currency. */
+export function currencyForCountry(code: string | null): CurrencyCode | null {
+  if (!code) return null;
+  if (code === "NG") return "NGN";
+  if (["GB", "IM", "JE", "GG"].includes(code)) return "GBP";
+  if (EURO_COUNTRIES.has(code)) return "EUR";
+  if (["US", "PR", "GU", "VI", "EC", "SV", "PA"].includes(code)) return "USD";
+  return null;
+}
+
+/**
+ * First-visit currency: from the country the host detects (see lib/location.ts), else the time
+ * zone, else naira. The shopper can change it any time.
+ */
 export function guessCurrency(): CurrencyCode {
+  const fromCountry = currencyForCountry(detectedCountry());
+  if (fromCountry) return fromCountry;
   try {
     const zone = Intl.DateTimeFormat().resolvedOptions().timeZone ?? "";
     if (zone === "Africa/Lagos") return "NGN";
