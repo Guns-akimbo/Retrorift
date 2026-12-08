@@ -1,6 +1,5 @@
 "use client";
 
-import { RegionChoices } from "@/components/layout/region-switcher";
 import { useT } from "@/i18n/use-t";
 import type { MessageKey } from "@/i18n/messages/en";
 
@@ -90,11 +89,6 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               >
                 <X className="size-6" strokeWidth={1.5} />
               </button>
-            </div>
-
-            {/* Language and currency up top, one tap each */}
-            <div className="space-y-3 border-b border-[#ede9f3] bg-[#faf8ff] px-5 py-4">
-              <RegionChoices />
             </div>
 
             <div className="flex-1 overflow-y-auto px-5 pt-5 pb-8">
