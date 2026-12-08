@@ -240,6 +240,7 @@ export function Header() {
 
           <div className="flex shrink-0 items-center gap-1 md:gap-2">
             <RegionSwitcher className="mr-1 hidden md:block" />
+            <RegionSwitcher compact className="md:hidden" />
             <button
               type="button"
               aria-label={t("nav.search")}

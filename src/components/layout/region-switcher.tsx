@@ -10,7 +10,14 @@ import { useT } from "@/i18n/use-t";
 import { cn } from "@/lib/utils";
 
 /** One pill in the desktop header for both language and display currency. */
-export function RegionSwitcher({ className }: { className?: string }) {
+export function RegionSwitcher({
+  className,
+  compact = false,
+}: {
+  className?: string;
+  /** Phone header: shorter pill */
+  compact?: boolean;
+}) {
   const { t, locale } = useT();
   const { code } = useMoney();
   const setLocale = usePreferences((s) => s.setLocale);
@@ -40,7 +47,8 @@ export function RegionSwitcher({ className }: { className?: string }) {
         aria-label={`${t("prefs.region")}: ${LOCALE_LABELS[locale].name}, ${code}`}
         onClick={() => setOpen((v) => !v)}
         className={cn(
-          "flex h-9 items-center gap-2 rounded-full border px-3 text-[13px] font-medium whitespace-nowrap transition-colors",
+          "flex h-9 items-center rounded-full border text-[13px] font-medium whitespace-nowrap transition-colors",
+          compact ? "gap-1 px-2" : "gap-2 px-3",
           open
             ? "border-[#7f53f3] bg-[#f4f0fb] text-[#3f2b85]"
             : "border-[#e5dcfd] bg-white text-[#16121f] hover:border-[#c9b8f7] hover:bg-[#faf8ff]",
@@ -50,18 +58,20 @@ export function RegionSwitcher({ className }: { className?: string }) {
         <span>{LOCALE_LABELS[locale].short}</span>
         <span aria-hidden className="h-3.5 w-px bg-[#ded6ee]" />
         <span suppressHydrationWarning>
-          {CURRENCIES[code].symbol} {code}
+          {compact ? CURRENCIES[code].symbol : `${CURRENCIES[code].symbol} ${code}`}
         </span>
-        <ChevronDown
-          className={cn("size-3.5 text-[#9b95ab] transition-transform", open && "rotate-180")}
-        />
+        {!compact && (
+          <ChevronDown
+            className={cn("size-3.5 text-[#9b95ab] transition-transform", open && "rotate-180")}
+          />
+        )}
       </button>
 
       {open && (
         <div
           role="dialog"
           aria-label={t("prefs.region")}
-          className="absolute top-full right-0 z-50 mt-2 w-72 rounded-2xl border border-[#ede9f3] bg-white p-3 text-[#16121f] shadow-[0_16px_40px_-12px_rgba(22,18,31,0.3)]"
+          className="absolute top-full right-0 z-50 mt-2 w-[min(18rem,calc(100vw-2rem))] rounded-2xl border border-[#ede9f3] bg-white p-3 text-[#16121f] shadow-[0_16px_40px_-12px_rgba(22,18,31,0.3)]"
         >
           <p className="px-1 text-[11px] font-medium tracking-wide text-[#9b95ab] uppercase">
             {t("prefs.language")}
@@ -126,5 +136,73 @@ export function RegionSwitcher({ className }: { className?: string }) {
         </div>
       )}
     </div>
+  );
+}
+
+/** Language and currency as tappable chips, for the phone menu. */
+export function RegionChoices() {
+  const { t, locale } = useT();
+  const { code } = useMoney();
+  const setLocale = usePreferences((s) => s.setLocale);
+  const setCurrency = usePreferences((s) => s.setCurrency);
+  const chip = (on: boolean) =>
+    cn(
+      "rounded-full py-2 text-sm font-medium transition",
+      on
+        ? "text-brand bg-white shadow-[0_1px_3px_rgba(22,18,31,0.14)]"
+        : "text-[#5c5668] hover:text-[#16121f]",
+    );
+  return (
+    <>
+      <div>
+        <p className="mb-1.5 text-[11px] font-medium tracking-wide text-[#9b95ab] uppercase">
+          {t("prefs.language")}
+        </p>
+        <div
+          role="radiogroup"
+          aria-label={t("prefs.language")}
+          className="grid grid-cols-3 gap-1 rounded-full bg-[#efe9fb] p-1"
+        >
+          {LOCALES.map((l) => (
+            <button
+              key={l}
+              type="button"
+              role="radio"
+              aria-checked={l === locale}
+              lang={LOCALE_LABELS[l].htmlLang}
+              onClick={() => setLocale(l)}
+              className={chip(l === locale)}
+            >
+              {LOCALE_LABELS[l].name}
+            </button>
+          ))}
+        </div>
+      </div>
+      <div>
+        <p className="mb-1.5 text-[11px] font-medium tracking-wide text-[#9b95ab] uppercase">
+          {t("prefs.currency")}
+        </p>
+        <div
+          role="radiogroup"
+          aria-label={t("prefs.currency")}
+          className="grid grid-cols-4 gap-1 rounded-full bg-[#efe9fb] p-1"
+        >
+          {CURRENCY_CODES.map((c) => (
+            <button
+              key={c}
+              type="button"
+              role="radio"
+              aria-checked={c === code}
+              aria-label={t(`currency.${c}`)}
+              onClick={() => setCurrency(c)}
+              className={chip(c === code)}
+              suppressHydrationWarning
+            >
+              {CURRENCIES[c].symbol} {c}
+            </button>
+          ))}
+        </div>
+      </div>
+    </>
   );
 }
