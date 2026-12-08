@@ -213,7 +213,7 @@ function AccountTabs({ partner }: { partner: AdminPartner }) {
           {tab === "rates" && (
             <Panel title="Delivery prices">
               <div className="px-5 pt-1 pb-5">
-                <p className="mb-4 text-sm text-[#56565f]">
+                <p className="mb-4 text-sm text-[#5c5668]">
                   Retrorift adds your price to the customer&apos;s total at checkout. Changes apply
                   to new orders.
                 </p>
@@ -277,7 +277,7 @@ function AccountTabs({ partner }: { partner: AdminPartner }) {
                 <p className="flex items-center gap-2 font-medium">
                   <Clock className="size-4 text-[#c58a00]" /> Closure request pending
                 </p>
-                <p className="mt-1 text-sm text-[#56565f]">
+                <p className="mt-1 text-sm text-[#5c5668]">
                   Sent {fmtDate(partner.closure.requestedAt)}. The Retrorift team will review it.
                   You can keep delivering until then.
                 </p>
@@ -296,7 +296,7 @@ function AccountTabs({ partner }: { partner: AdminPartner }) {
             ) : (
               <Panel title="Close your account">
                 <div className="px-5 pt-2 pb-5">
-                  <p className="text-sm text-[#56565f]">
+                  <p className="text-sm text-[#5c5668]">
                     Ask Retrorift to close your partner account. You&apos;ll keep access until the
                     team approves it, and any deliveries in progress must be completed or
                     reassigned.

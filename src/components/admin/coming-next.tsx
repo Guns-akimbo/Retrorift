@@ -6,9 +6,9 @@ export function ComingNext({ title, items }: { title: string; items: string[] })
     <>
       <AdminHeader title={title} />
       <AdminBody>
-        <div className="rounded-2xl border border-dashed border-[#d9dae0] bg-white p-8 md:p-10">
+        <div className="rounded-2xl border border-dashed border-[#ddd7e6] bg-white p-8 md:p-10">
           <p className="text-lg font-medium">This screen is in the next build pass.</p>
-          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#56565f]">
+          <ul className="mt-3 list-disc space-y-1 pl-5 text-sm text-[#5c5668]">
             {items.map((i) => (
               <li key={i}>{i}</li>
             ))}

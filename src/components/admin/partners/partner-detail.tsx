@@ -39,7 +39,7 @@ export function PartnerDetail({ id }: { id: string }) {
   const back = (
     <Link
       href="/admin/partners"
-      className="inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+      className="inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
     >
       <ArrowLeft className="size-4" /> Delivery partners
     </Link>
@@ -129,12 +129,12 @@ export function PartnerDetail({ id }: { id: string }) {
             <Avatar name={partner.name} className="size-14 text-base" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-[24px] leading-tight font-bold md:text-[28px]">
+                <h1 className="font-display text-[22px] leading-tight font-bold md:text-[22px]">
                   {partner.name}
                 </h1>
                 <PartnerBadge partner={partner} />
               </div>
-              <p className="mt-1 text-sm text-[#56565f]">
+              <p className="mt-1 text-sm text-[#5c5668]">
                 Partner since {fmtDate(partner.joinedAt)}
               </p>
             </div>
@@ -155,7 +155,7 @@ export function PartnerDetail({ id }: { id: string }) {
         {partner.closure && (
           <div className="mb-4 rounded-2xl border border-[#f5d48a] bg-[#fffaf0] p-5">
             <p className="font-medium">Account closure requested</p>
-            <p className="mt-1 text-sm text-[#56565f]">
+            <p className="mt-1 text-sm text-[#5c5668]">
               Requested {fmtDate(partner.closure.requestedAt)}
             </p>
             <blockquote className="mt-3 rounded-xl bg-white px-4 py-3 text-sm italic">
@@ -195,8 +195,8 @@ export function PartnerDetail({ id }: { id: string }) {
                     : "—",
                 },
               ].map((s) => (
-                <div key={s.label} className="rounded-2xl border border-[#ececef] bg-white p-4">
-                  <p className="text-xs text-[#56565f] sm:text-sm">{s.label}</p>
+                <div key={s.label} className="rounded-2xl border border-[#ede9f3] bg-white p-4">
+                  <p className="text-xs text-[#5c5668] sm:text-sm">{s.label}</p>
                   <p className="mt-2 text-xl font-semibold tabular-nums sm:text-2xl">{s.value}</p>
                 </div>
               ))}
@@ -204,26 +204,26 @@ export function PartnerDetail({ id }: { id: string }) {
 
             <Panel title={`Deliveries (${orders.length})`}>
               {orders.length === 0 ? (
-                <p className="px-5 pt-3 pb-6 text-sm text-[#56565f]">
+                <p className="px-5 pt-3 pb-6 text-sm text-[#5c5668]">
                   No orders assigned to {partner.name} yet.
                 </p>
               ) : (
-                <ul className="mt-2 divide-y divide-[#f1f1f4]">
+                <ul className="mt-2 divide-y divide-[#f3f0f7]">
                   {orders.map((o) => (
                     <li key={o.orderNumber}>
                       <Link
                         href={`/admin/orders/${o.orderNumber}`}
-                        className="flex items-center gap-3 px-5 py-3 hover:bg-[#fafafb]"
+                        className="flex items-center gap-3 px-5 py-3 hover:bg-[#fbfafd]"
                       >
                         <div className="min-w-0 flex-1">
                           <OrderId value={o.orderNumber} />
-                          <p className="truncate text-xs text-[#56565f]">
+                          <p className="truncate text-xs text-[#5c5668]">
                             {o.customer.name} · {o.customer.city}, {o.customer.state} ·{" "}
                             {fmtDate(o.placedAt)}
                           </p>
                         </div>
                         <StatusPill status={o.status} className="hidden sm:inline-flex" />
-                        <ChevronRight className="size-4 shrink-0 text-[#c9cbd4]" />
+                        <ChevronRight className="size-4 shrink-0 text-[#cdc7d9]" />
                       </Link>
                     </li>
                   ))}
@@ -236,23 +236,23 @@ export function PartnerDetail({ id }: { id: string }) {
             <Panel title="Contact">
               <div className="space-y-2.5 px-5 pt-3 pb-5 text-sm">
                 <p className="flex items-center gap-2.5">
-                  <UserRound className="size-4 text-[#9a9cab]" /> {partner.contactName}
+                  <UserRound className="size-4 text-[#9b95ab]" /> {partner.contactName}
                 </p>
                 <a
                   href={`mailto:${partner.email}`}
                   className="hover:text-brand flex items-center gap-2.5 break-all"
                 >
-                  <Mail className="size-4 shrink-0 text-[#9a9cab]" /> {partner.email}
+                  <Mail className="size-4 shrink-0 text-[#9b95ab]" /> {partner.email}
                 </a>
                 <a
                   href={`tel:${partner.phone.replace(/\s/g, "")}`}
                   className="hover:text-brand flex items-center gap-2.5"
                 >
-                  <Phone className="size-4 text-[#9a9cab]" /> {partner.phone}
+                  <Phone className="size-4 text-[#9b95ab]" /> {partner.phone}
                 </a>
                 <p className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-[#9a9cab]" />{" "}
-                  {partner.address || <span className="text-[#9a9cab]">Not added yet</span>}
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-[#9b95ab]" />{" "}
+                  {partner.address || <span className="text-[#9b95ab]">Not added yet</span>}
                 </p>
               </div>
             </Panel>
@@ -268,17 +268,17 @@ export function PartnerDetail({ id }: { id: string }) {
                 </div>
                 {partner.coverage.includes("Local") && (
                   <div className="mt-4">
-                    <p className="text-xs text-[#9a9cab]">Local prices</p>
+                    <p className="text-xs text-[#9b95ab]">Local prices</p>
                     {partner.rates.local.length === 0 ? (
-                      <p className="mt-1 text-[#56565f]">Not set yet</p>
+                      <p className="mt-1 text-[#5c5668]">Not set yet</p>
                     ) : (
                       <table className="mt-1.5 w-full">
                         <tbody>
                           {partner.rates.local.map((r) => (
-                            <tr key={r.id} className="border-b border-[#f1f1f4] last:border-0">
+                            <tr key={r.id} className="border-b border-[#f3f0f7] last:border-0">
                               <td className="py-2">
                                 {r.state}
-                                {r.area && <span className="text-[#9a9cab]"> · {r.area}</span>}
+                                {r.area && <span className="text-[#9b95ab]"> · {r.area}</span>}
                               </td>
                               <td className="py-2 text-right font-medium tabular-nums">
                                 {formatNaira(r.price)}
@@ -290,24 +290,24 @@ export function PartnerDetail({ id }: { id: string }) {
                     )}
                   </div>
                 )}
-                <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#f1f1f4] pt-4">
+                <dl className="mt-4 grid grid-cols-2 gap-3 border-t border-[#f3f0f7] pt-4">
                   <div>
-                    <dt className="text-xs text-[#9a9cab]">Nationwide</dt>
+                    <dt className="text-xs text-[#9b95ab]">Nationwide</dt>
                     <dd className="mt-0.5 font-medium">
                       {partner.rates.nationwide ? (
                         formatNaira(partner.rates.nationwide)
                       ) : (
-                        <span className="font-normal text-[#9a9cab]">Not offered</span>
+                        <span className="font-normal text-[#9b95ab]">Not offered</span>
                       )}
                     </dd>
                   </div>
                   <div>
-                    <dt className="text-xs text-[#9a9cab]">International</dt>
+                    <dt className="text-xs text-[#9b95ab]">International</dt>
                     <dd className="mt-0.5 font-medium">
                       {partner.rates.international ? (
                         formatNaira(partner.rates.international)
                       ) : (
-                        <span className="font-normal text-[#9a9cab]">Not offered</span>
+                        <span className="font-normal text-[#9b95ab]">Not offered</span>
                       )}
                     </dd>
                   </div>

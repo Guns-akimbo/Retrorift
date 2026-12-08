@@ -39,7 +39,7 @@ const BLANK: AdminWholesaleProduct = {
   ],
   sizes: ["S", "M", "L", "XL", "2XL"],
   stock: 0,
-  designs: [{ name: "", hex: "#121214", image: "" }],
+  designs: [{ name: "", hex: "#16121f", image: "" }],
   images: [],
   description: "",
   details: "",
@@ -262,9 +262,9 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
                 {p.tierDiscounts.map((t, i) => (
                   <div
                     key={i}
-                    className="flex flex-wrap items-center gap-2 rounded-xl bg-[#fafafb] p-2 sm:flex-nowrap"
+                    className="flex flex-wrap items-center gap-2 rounded-xl bg-[#fbfafd] p-2 sm:flex-nowrap"
                   >
-                    <span className="w-full px-1 text-sm text-[#56565f] sm:w-auto">From</span>
+                    <span className="w-full px-1 text-sm text-[#5c5668] sm:w-auto">From</span>
                     <input
                       aria-label={`Tier ${i + 1} minimum pieces`}
                       inputMode="numeric"
@@ -272,7 +272,7 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
                       onChange={(e) => setTier(i, { min: Number(numberOnly(e.target.value)) })}
                       className={cn(inputClass, "w-24")}
                     />
-                    <span className="text-sm text-[#56565f]">pieces,</span>
+                    <span className="text-sm text-[#5c5668]">pieces,</span>
                     <div className="relative w-24">
                       <input
                         aria-label={`Tier ${i + 1} discount percent`}
@@ -283,11 +283,11 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
                         }
                         className={cn(inputClass, "pr-8")}
                       />
-                      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm text-[#9a9cab]">
+                      <span className="pointer-events-none absolute top-1/2 right-3 -translate-y-1/2 text-sm text-[#9b95ab]">
                         %
                       </span>
                     </div>
-                    <span className="text-sm text-[#56565f]">off</span>
+                    <span className="text-sm text-[#5c5668]">off</span>
                     <span className="ml-auto text-sm font-medium tabular-nums">
                       {p.pricePerPiece
                         ? `${formatNaira(Math.round(p.pricePerPiece * (1 - t.discount)))}/pc`
@@ -302,7 +302,7 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
                         )
                       }
                       aria-label={`Remove tier ${i + 1}`}
-                      className="grid size-9 place-items-center rounded-lg text-[#9a9cab] hover:bg-[#fdecec] hover:text-red-600"
+                      className="grid size-9 place-items-center rounded-lg text-[#9b95ab] hover:bg-[#fdecec] hover:text-red-600"
                     >
                       <X className="size-4" />
                     </button>
@@ -425,7 +425,7 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
                   { id: "draft", label: "Draft" },
                 ]}
               />
-              <p className="mt-2 text-xs text-[#9a9cab]">
+              <p className="mt-2 text-xs text-[#9b95ab]">
                 {p.status === "published"
                   ? "Wholesale buyers can order it."
                   : "Hidden until you make it live."}
@@ -433,9 +433,9 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
             </Section>
             <Section title="Pricing preview">
               <ul className="space-y-2 text-sm">
-                <li className="flex justify-between gap-3 rounded-xl bg-[#fafafb] px-3 py-2.5">
+                <li className="flex justify-between gap-3 rounded-xl bg-[#fbfafd] px-3 py-2.5">
                   <span>
-                    {p.moq || "—"}+ pieces <span className="text-[#9a9cab]">(minimum)</span>
+                    {p.moq || "—"}+ pieces <span className="text-[#9b95ab]">(minimum)</span>
                   </span>
                   <span className="font-medium tabular-nums">
                     {p.pricePerPiece ? formatNaira(p.pricePerPiece) : "—"}
@@ -459,9 +459,9 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
                 ))}
               </ul>
               {p.pricePerPiece > 0 && p.moq > 0 && (
-                <p className="mt-3 text-xs text-[#56565f]">
+                <p className="mt-3 text-xs text-[#5c5668]">
                   Smallest order:{" "}
-                  <span className="font-medium text-[#121214] tabular-nums">
+                  <span className="font-medium text-[#16121f] tabular-nums">
                     {formatNaira(p.pricePerPiece * p.moq)}
                   </span>
                 </p>

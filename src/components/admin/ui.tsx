@@ -17,7 +17,7 @@ import { cn } from "@/lib/utils";
 // Shared form controls and building blocks for the back office.
 
 export const inputClass =
-  "h-11 w-full rounded-xl border border-[#d9dae0] bg-white px-3.5 text-[15px] placeholder:text-[#b3b5c2] transition-shadow focus:border-brand focus:ring-4 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-red-500 disabled:bg-[#f6f6f8] disabled:text-[#9a9cab]";
+  "h-11 w-full rounded-xl border border-[#ddd7e6] bg-white px-3.5 text-[14px] placeholder:text-[#b6b0c4] transition-shadow focus:border-brand focus:ring-4 focus:ring-brand/15 focus:outline-none aria-[invalid=true]:border-red-500 disabled:bg-[#f7f5fa] disabled:text-[#9b95ab]";
 
 export function Field({
   label,
@@ -38,9 +38,9 @@ export function Field({
 }) {
   return (
     <div className={className}>
-      <label htmlFor={htmlFor} className="text-sm font-medium text-[#3a3a40]">
+      <label htmlFor={htmlFor} className="text-sm font-medium text-[#3b3546]">
         {label}
-        {optional && <span className="ml-1 font-normal text-[#9a9cab]">(optional)</span>}
+        {optional && <span className="ml-1 font-normal text-[#9b95ab]">(optional)</span>}
       </label>
       <div className="mt-1.5">{children}</div>
       {error ? (
@@ -48,7 +48,7 @@ export function Field({
           {error}
         </p>
       ) : (
-        hint && <p className="mt-1.5 text-xs text-[#9a9cab]">{hint}</p>
+        hint && <p className="mt-1.5 text-xs text-[#9b95ab]">{hint}</p>
       )}
     </div>
   );
@@ -61,7 +61,7 @@ export const TextInput = forwardRef<
   if (!prefix) return <input ref={ref} className={cn(inputClass, className)} {...props} />;
   return (
     <div className="relative">
-      <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[15px] text-[#9a9cab]">
+      <span className="pointer-events-none absolute top-1/2 left-3.5 -translate-y-1/2 text-[14px] text-[#9b95ab]">
         {prefix}
       </span>
       <input ref={ref} className={cn(inputClass, "pl-8", className)} {...props} />
@@ -89,7 +89,7 @@ export const Select = forwardRef<HTMLSelectElement, React.SelectHTMLAttributes<H
         <select ref={ref} className={cn(inputClass, "appearance-none pr-10", className)} {...props}>
           {children}
         </select>
-        <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-[#56565f]" />
+        <ChevronDown className="pointer-events-none absolute top-1/2 right-3.5 size-4 -translate-y-1/2 text-[#5c5668]" />
       </div>
     );
   },
@@ -109,13 +109,13 @@ export function SearchInput({
   return (
     <label className={cn("relative block", className)}>
       <span className="sr-only">{placeholder}</span>
-      <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#9a9cab]" />
+      <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#9b95ab]" />
       <input
         type="search"
         value={value}
         onChange={(e) => onChange(e.target.value)}
         placeholder={placeholder}
-        className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-xl border border-[#e4e5ea] bg-white pr-3 pl-10 text-sm focus:ring-4 focus:outline-none"
+        className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-xl border border-[#e7e2ef] bg-white pr-3 pl-10 text-sm focus:ring-4 focus:outline-none"
       />
     </label>
   );
@@ -142,7 +142,7 @@ export function Toggle({
       onClick={() => onChange(!checked)}
       className={cn(
         "relative inline-flex h-6 w-11 shrink-0 items-center rounded-full transition-colors disabled:cursor-not-allowed disabled:opacity-50",
-        checked ? "bg-brand" : "bg-[#d9dae0]",
+        checked ? "bg-brand" : "bg-[#ddd7e6]",
       )}
     >
       <span
@@ -172,7 +172,7 @@ export function Segmented<T extends string>({
     <div
       role="radiogroup"
       aria-label={label}
-      className={cn("flex rounded-xl border border-[#e4e5ea] bg-white p-1", className)}
+      className={cn("flex rounded-xl border border-[#e7e2ef] bg-white p-1", className)}
     >
       {options.map((o) => (
         <button
@@ -185,7 +185,7 @@ export function Segmented<T extends string>({
             "h-9 flex-1 rounded-lg px-3 text-sm whitespace-nowrap transition-colors",
             value === o.id
               ? "bg-[#f1ebff] font-medium text-[#3f2b85]"
-              : "text-[#56565f] hover:text-[#121214]",
+              : "text-[#5c5668] hover:text-[#16121f]",
           )}
         >
           {o.label}
@@ -220,8 +220,8 @@ export function ChipGroup<T extends string>({
             className={cn(
               "h-9 rounded-full border px-4 text-sm transition-colors",
               on
-                ? "border-[#121214] bg-[#121214] text-white"
-                : "border-[#d9dae0] bg-white hover:border-[#121214]",
+                ? "border-[#16121f] bg-[#16121f] text-white"
+                : "border-[#ddd7e6] bg-white hover:border-[#16121f]",
             )}
           >
             {o.label}
@@ -250,8 +250,8 @@ export const Button = forwardRef<HTMLButtonElement, ButtonProps>(function Button
         size === "sm" ? "h-9 px-3 text-sm" : "h-11 px-5 text-sm",
         variant === "primary" && "bg-brand text-white hover:bg-[#6a3ee6]",
         variant === "secondary" &&
-          "border border-[#d9dae0] bg-white text-[#121214] hover:border-[#121214]",
-        variant === "ghost" && "text-[#56565f] hover:bg-[#f1f1f4] hover:text-[#121214]",
+          "border border-[#ddd7e6] bg-white text-[#16121f] hover:border-[#16121f]",
+        variant === "ghost" && "text-[#5c5668] hover:bg-[#f3f0f7] hover:text-[#16121f]",
         variant === "danger" && "bg-red-600 text-white hover:bg-red-700",
         className,
       )}
@@ -274,7 +274,7 @@ export function Badge({
     <span
       className={cn(
         "inline-flex h-6 items-center gap-1.5 rounded-full px-2.5 text-xs font-medium whitespace-nowrap",
-        tone === "neutral" && "bg-[#f1f1f4] text-[#56565f]",
+        tone === "neutral" && "bg-[#f3f0f7] text-[#5c5668]",
         tone === "brand" && "bg-[#f1ebff] text-[#3f2b85]",
         tone === "success" && "bg-[#e8f8ee] text-[#1f7a3a]",
         tone === "warning" && "bg-[#fff6dc] text-[#8a6100]",
@@ -298,7 +298,7 @@ export function PageTabs<T extends string>({
 }) {
   return (
     <div className="-mx-4 [scrollbar-width:none] overflow-x-auto px-4 md:mx-0 md:px-0">
-      <div role="tablist" className="flex w-max gap-1 border-b border-[#e4e5ea]">
+      <div role="tablist" className="flex w-max gap-1 border-b border-[#e7e2ef]">
         {tabs.map((t) => (
           <button
             key={t.id}
@@ -309,8 +309,8 @@ export function PageTabs<T extends string>({
             className={cn(
               "-mb-px flex h-10 items-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap transition-colors",
               value === t.id
-                ? "border-[#121214] font-medium text-[#121214]"
-                : "border-transparent text-[#56565f] hover:text-[#121214]",
+                ? "border-[#16121f] font-medium text-[#16121f]"
+                : "border-transparent text-[#5c5668] hover:text-[#16121f]",
             )}
           >
             {t.label}
@@ -318,7 +318,7 @@ export function PageTabs<T extends string>({
               <span
                 className={cn(
                   "rounded-full px-1.5 py-0.5 text-[11px] tabular-nums",
-                  value === t.id ? "bg-[#121214] text-white" : "bg-[#ececef]",
+                  value === t.id ? "bg-[#16121f] text-white" : "bg-[#ede9f3]",
                 )}
               >
                 {t.count}
@@ -368,7 +368,7 @@ export function ImageUploader({
         {images.map((src, i) => (
           <div
             key={src + i}
-            className="group relative aspect-square overflow-hidden rounded-xl border border-[#ececef] bg-[#f6f6f8]"
+            className="group relative aspect-square overflow-hidden rounded-xl border border-[#ede9f3] bg-[#f7f5fa]"
           >
             <Image
               src={src}
@@ -379,7 +379,7 @@ export function ImageUploader({
               unoptimized={src.startsWith("blob:")}
             />
             {i === 0 && (
-              <span className="absolute top-1.5 left-1.5 rounded-md bg-[#121214] px-1.5 py-0.5 text-[10px] text-white">
+              <span className="absolute top-1.5 left-1.5 rounded-md bg-[#16121f] px-1.5 py-0.5 text-[10px] text-white">
                 Main
               </span>
             )}
@@ -410,7 +410,7 @@ export function ImageUploader({
         {images.length < max && (
           <label
             htmlFor={id}
-            className="hover:border-brand hover:text-brand flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#d9dae0] text-[#9a9cab] transition-colors"
+            className="hover:border-brand hover:text-brand flex aspect-square cursor-pointer flex-col items-center justify-center gap-1 rounded-xl border-2 border-dashed border-[#ddd7e6] text-[#9b95ab] transition-colors"
           >
             <ImagePlus className="size-5" />
             <span className="text-xs">Add image</span>
@@ -429,7 +429,7 @@ export function ImageUploader({
           e.target.value = "";
         }}
       />
-      <p className="mt-2 text-xs text-[#9a9cab]">
+      <p className="mt-2 text-xs text-[#9b95ab]">
         {images.length}/{max} · The first image is the main one. Drag files here or click to add.
       </p>
     </div>
@@ -453,7 +453,7 @@ export function SwatchEditor({
       {swatches.map((s, i) => (
         <div key={i} className="flex items-center gap-2">
           <label
-            className="relative size-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-[#d9dae0]"
+            className="relative size-11 shrink-0 cursor-pointer overflow-hidden rounded-xl border border-[#ddd7e6]"
             style={{ backgroundColor: s.hex }}
             title="Pick colour"
           >
@@ -473,7 +473,7 @@ export function SwatchEditor({
             className={cn(inputClass, "flex-1")}
           />
           <label
-            className="hover:border-brand relative grid size-11 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl border border-dashed border-[#d9dae0] text-[#9a9cab]"
+            className="hover:border-brand relative grid size-11 shrink-0 cursor-pointer place-items-center overflow-hidden rounded-xl border border-dashed border-[#ddd7e6] text-[#9b95ab]"
             title="Photo for this swatch"
           >
             {s.image ? (
@@ -503,7 +503,7 @@ export function SwatchEditor({
             type="button"
             onClick={() => onChange(swatches.filter((_, k) => k !== i))}
             aria-label={`Remove ${noun} ${i + 1}`}
-            className="grid size-11 shrink-0 place-items-center rounded-xl text-[#9a9cab] hover:bg-[#fdecec] hover:text-red-600"
+            className="grid size-11 shrink-0 place-items-center rounded-xl text-[#9b95ab] hover:bg-[#fdecec] hover:text-red-600"
           >
             <X className="size-4" />
           </button>
@@ -531,9 +531,9 @@ export function EmptyState({
   action?: React.ReactNode;
 }) {
   return (
-    <div className="rounded-2xl border border-dashed border-[#d9dae0] bg-white px-6 py-14 text-center">
+    <div className="rounded-2xl border border-dashed border-[#ddd7e6] bg-white px-6 py-14 text-center">
       <p className="text-base font-medium">{title}</p>
-      {body && <p className="mx-auto mt-1 max-w-[420px] text-sm text-[#56565f]">{body}</p>}
+      {body && <p className="mx-auto mt-1 max-w-[420px] text-sm text-[#5c5668]">{body}</p>}
       {action && <div className="mt-5 flex justify-center">{action}</div>}
     </div>
   );
@@ -554,9 +554,9 @@ export function SaveBar({
   extra?: React.ReactNode;
 }) {
   return (
-    <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
+    <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-[#ede9f3] bg-white/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
       <div className="flex items-center justify-between gap-3">
-        <p className="hidden text-sm text-[#56565f] sm:block">
+        <p className="hidden text-sm text-[#5c5668] sm:block">
           {dirty ? "You have unsaved changes" : "All changes saved"}
         </p>
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none">
@@ -630,7 +630,7 @@ export function Pagination({
       aria-label="Pages"
       className="mt-4 flex flex-col items-center justify-between gap-3 sm:flex-row"
     >
-      <p className="text-sm text-[#56565f] tabular-nums">
+      <p className="text-sm text-[#5c5668] tabular-nums">
         Showing {from}–{to} of {total} {noun}
       </p>
       {pageCount > 1 && (
@@ -640,13 +640,13 @@ export function Pagination({
             onClick={() => go(page - 1)}
             disabled={page === 1}
             aria-label="Previous page"
-            className="grid size-9 place-items-center rounded-lg border border-[#e4e5ea] bg-white disabled:opacity-40"
+            className="grid size-9 place-items-center rounded-lg border border-[#e7e2ef] bg-white disabled:opacity-40"
           >
             <ChevronLeft className="size-4" />
           </button>
           {pageList(page, pageCount).map((n, i) =>
             n === "gap" ? (
-              <span key={`gap-${i}`} className="px-1 text-[#9a9cab]">
+              <span key={`gap-${i}`} className="px-1 text-[#9b95ab]">
                 …
               </span>
             ) : (
@@ -658,8 +658,8 @@ export function Pagination({
                 className={cn(
                   "h-9 min-w-9 rounded-lg px-2 text-sm tabular-nums transition-colors",
                   n === page
-                    ? "bg-[#121214] font-medium text-white"
-                    : "border border-[#e4e5ea] bg-white hover:border-[#121214]",
+                    ? "bg-[#16121f] font-medium text-white"
+                    : "border border-[#e7e2ef] bg-white hover:border-[#16121f]",
                 )}
               >
                 {n}
@@ -671,7 +671,7 @@ export function Pagination({
             onClick={() => go(page + 1)}
             disabled={page === pageCount}
             aria-label="Next page"
-            className="grid size-9 place-items-center rounded-lg border border-[#e4e5ea] bg-white disabled:opacity-40"
+            className="grid size-9 place-items-center rounded-lg border border-[#e7e2ef] bg-white disabled:opacity-40"
           >
             <ChevronRight className="size-4" />
           </button>

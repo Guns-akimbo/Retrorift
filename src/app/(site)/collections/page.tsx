@@ -23,7 +23,7 @@ export default function CollectionsPage() {
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-tight font-bold">
               Explore Our
               <br />
-              <span className="text-brand">Collections</span>
+              <span className="text-gradient">Collections</span>
             </h1>
             <p className="mt-3 max-w-[540px] text-lg leading-snug md:text-xl">
               From statement knits to everyday fleece, each collection is built around one idea and
@@ -62,7 +62,7 @@ export default function CollectionsPage() {
                   <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
                     {collection.label}
                   </h2>
-                  <p className="mt-1 text-[#56565f]">{collection.blurb}</p>
+                  <p className="mt-1 text-[#5c5668]">{collection.blurb}</p>
                 </div>
               </Reveal>
               <div className="mt-6 grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3">
@@ -77,7 +77,7 @@ export default function CollectionsPage() {
               <div className="mt-10 flex justify-center">
                 <Link
                   href={`/shop?collection=${collection.id}`}
-                  className="rounded-full border border-[#121214] px-6 py-2 text-sm transition-colors hover:bg-[#121214] hover:text-white"
+                  className="rounded-full border border-[#16121f] px-6 py-2 text-sm transition-colors hover:bg-[#16121f] hover:text-white"
                 >
                   View More ({items.length})
                 </Link>

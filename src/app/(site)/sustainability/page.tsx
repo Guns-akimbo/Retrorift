@@ -140,7 +140,7 @@ export default function SustainabilityPage() {
             with changing trends while staying true to our brand identity.
           </blockquote>
           <div className="mt-8 md:mt-10">
-            <p className="text-2xl md:text-[28px]">Blessing Friday</p>
+            <p className="text-2xl md:text-[22px]">Blessing Friday</p>
             <p className="text-lg md:text-xl">Chief Executive Officer</p>
             <p className="text-base">Retrorift</p>
           </div>

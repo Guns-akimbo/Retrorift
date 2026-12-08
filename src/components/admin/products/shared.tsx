@@ -23,7 +23,7 @@ export function StockBadge({ stock }: { stock: number }) {
 export function Thumb({ src, size = 44 }: { src?: string; size?: number }) {
   return (
     <span
-      className="relative block shrink-0 overflow-hidden rounded-lg bg-[#f1f1f4]"
+      className="relative block shrink-0 overflow-hidden rounded-lg bg-[#f3f0f7]"
       style={{ width: size, height: size }}
     >
       {src && (
@@ -92,8 +92,8 @@ export function CopyToRetailDialog({
       body={
         product && (
           <>
-            Creates a <span className="font-medium text-[#121214]">draft</span> retail product from{" "}
-            <span className="font-medium text-[#121214]">{product.name}</span> with its designs,
+            Creates a <span className="font-medium text-[#16121f]">draft</span> retail product from{" "}
+            <span className="font-medium text-[#16121f]">{product.name}</span> with its designs,
             sizes and photos. Stock starts at 0.
           </>
         )
@@ -140,8 +140,8 @@ export function SummaryChips({
           aria-pressed={i.active}
           className={`flex h-9 items-center gap-2 rounded-full border px-3.5 text-sm transition-colors ${
             i.active
-              ? "border-[#121214] bg-[#121214] text-white"
-              : "border-[#e4e5ea] bg-white hover:border-[#c9cbd4]"
+              ? "border-[#16121f] bg-[#16121f] text-white"
+              : "border-[#e7e2ef] bg-white hover:border-[#cdc7d9]"
           }`}
         >
           <span className={i.active ? "" : i.tone}>{i.label}</span>

@@ -1,5 +1,7 @@
 "use client";
 
+import { CurrencySwitcher } from "@/components/layout/currency-switcher";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useEffect } from "react";
@@ -67,7 +69,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             transition={{ duration: 0.45, ease: EASE }}
             className="absolute inset-y-0 right-0 flex w-[92%] max-w-[420px] flex-col bg-white"
           >
-            <div className="flex items-center justify-between border-b border-[#ececef] px-5 py-4">
+            <div className="flex items-center justify-between border-b border-[#ede9f3] px-5 py-4">
               <Link href="/" onClick={onClose} aria-label="Retrorift home">
                 <Image
                   src="/brand/logo.png"
@@ -99,7 +101,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               <motion.p
                 custom={1}
                 variants={item}
-                className="mt-7 text-xs font-medium tracking-wider text-[#9a9cab] uppercase"
+                className="mt-7 text-xs font-medium tracking-wider text-[#9b95ab] uppercase"
               >
                 Shop by category
               </motion.p>
@@ -109,7 +111,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     key={category.id}
                     href={`/shop?category=${category.id}`}
                     onClick={onClose}
-                    className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-[#f2f0ee]"
+                    className="group relative aspect-[3/4] overflow-hidden rounded-xl bg-[#f4efe9]"
                   >
                     <Image
                       src={category.image}
@@ -130,7 +132,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 variants={item}
                 className="mt-7 flex items-baseline justify-between"
               >
-                <p className="text-xs font-medium tracking-wider text-[#9a9cab] uppercase">
+                <p className="text-xs font-medium tracking-wider text-[#9b95ab] uppercase">
                   Collections
                 </p>
                 <Link
@@ -151,9 +153,9 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     key={collection.id}
                     href={`/shop?collection=${collection.id}`}
                     onClick={onClose}
-                    className="w-[78%] shrink-0 snap-start overflow-hidden rounded-xl border border-[#ececef]"
+                    className="w-[78%] shrink-0 snap-start overflow-hidden rounded-xl border border-[#ede9f3]"
                   >
-                    <div className="relative aspect-[16/10] bg-[#f2f0ee]">
+                    <div className="relative aspect-[16/10] bg-[#f4efe9]">
                       <Image
                         src={collection.image}
                         alt=""
@@ -164,7 +166,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                     </div>
                     <div className="p-3">
                       <p className="font-display text-sm font-bold">{collection.label}</p>
-                      <p className="mt-0.5 text-xs text-[#56565f]">{collection.blurb}</p>
+                      <p className="mt-0.5 text-xs text-[#5c5668]">{collection.blurb}</p>
                     </div>
                   </Link>
                 ))}
@@ -173,7 +175,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               <motion.ul
                 custom={5}
                 variants={item}
-                className="mt-7 divide-y divide-[#ececef] border-y border-[#ececef]"
+                className="mt-7 divide-y divide-[#ede9f3] border-y border-[#ede9f3]"
               >
                 {MORE_LINKS.map((link) => (
                   <li key={link.href}>
@@ -189,7 +191,11 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
               </motion.ul>
             </div>
 
-            <div className="flex gap-5 border-t border-[#ececef] px-5 py-4 text-sm text-[#56565f]">
+            <div className="flex items-center justify-between border-t border-[#ede9f3] px-3 py-2">
+              <span className="px-2 text-sm text-[#5c5668]">Currency</span>
+              <CurrencySwitcher />
+            </div>
+            <div className="flex gap-5 border-t border-[#ede9f3] px-5 py-4 text-sm text-[#5c5668]">
               {HELP_LINKS.map((link) => (
                 <Link
                   key={link.href}

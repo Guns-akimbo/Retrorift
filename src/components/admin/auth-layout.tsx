@@ -26,7 +26,7 @@ export function AuthLayout({ children }: { children: React.ReactNode }) {
             className="h-12 w-auto self-start"
           />
           <div>
-            <p className="font-display text-[44px] leading-[1.05] font-bold">
+            <p className="font-display text-[40px] leading-[1.05] font-bold">
               Run the store.
               <br />
               Ship every order.

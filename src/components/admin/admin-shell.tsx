@@ -147,7 +147,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       <div className="space-y-6 overflow-y-auto">
         {groups.map((group) => (
           <div key={group.group}>
-            <p className="px-3 text-[11px] font-medium tracking-[0.08em] text-[#9a9cab] uppercase">
+            <p className="px-3 text-[11px] font-medium tracking-[0.08em] text-[#9b95ab] uppercase">
               {group.group}
             </p>
             <ul className="mt-2 space-y-0.5">
@@ -162,11 +162,11 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
                         "flex h-10 items-center gap-3 rounded-xl px-3 text-[14px] transition-colors",
                         active
                           ? "bg-[#f1ebff] font-medium text-[#3f2b85]"
-                          : "text-[#56565f] hover:bg-[#f6f6f8] hover:text-[#121214]",
+                          : "text-[#5c5668] hover:bg-[#f7f5fa] hover:text-[#16121f]",
                       )}
                     >
                       <item.icon
-                        className={cn("size-[18px]", active ? "text-brand" : "text-[#9a9cab]")}
+                        className={cn("size-[18px]", active ? "text-brand" : "text-[#9b95ab]")}
                       />
                       {item.label}
                     </Link>
@@ -177,14 +177,14 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
           </div>
         ))}
       </div>
-      <div className="mt-auto border-t border-[#ececef] pt-4">
+      <div className="mt-auto border-t border-[#ede9f3] pt-4">
         <div className="flex items-center gap-3 px-1">
           <span className="bg-brand grid size-9 shrink-0 place-items-center rounded-full text-sm font-medium text-white">
             {initials}
           </span>
           <div className="min-w-0 flex-1 text-xs">
-            <p className="truncate text-sm font-medium text-[#121214]">{session.name}</p>
-            <p className="truncate text-[#9a9cab]">
+            <p className="truncate text-sm font-medium text-[#16121f]">{session.name}</p>
+            <p className="truncate text-[#9b95ab]">
               {session.role === "admin" ? "Admin" : "Delivery partner"}
             </p>
           </div>
@@ -196,7 +196,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
             }}
             aria-label="Log out"
             title="Log out"
-            className="grid size-9 place-items-center rounded-lg text-[#56565f] hover:bg-[#f6f6f8] hover:text-[#121214]"
+            className="grid size-9 place-items-center rounded-lg text-[#5c5668] hover:bg-[#f7f5fa] hover:text-[#16121f]"
           >
             <LogOut className="size-4" />
           </button>
@@ -208,7 +208,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
   return (
     <div className="min-h-screen bg-[#f7f7f9] md:grid md:grid-cols-[248px_minmax(0,1fr)]">
       {/* Desktop sidebar */}
-      <aside className="sticky top-0 hidden h-screen flex-col border-r border-[#ececef] bg-white px-3 pt-6 pb-4 md:flex">
+      <aside className="sticky top-0 hidden h-screen flex-col border-r border-[#ede9f3] bg-white px-3 pt-6 pb-4 md:flex">
         <Link href={home} className="mb-8 flex items-center gap-2 px-3">
           <Image
             src="/brand/logo.png"
@@ -225,7 +225,7 @@ export function AdminShell({ children }: { children: React.ReactNode }) {
       </aside>
 
       {/* Phone top bar */}
-      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#e4e5ea] bg-white px-4 md:hidden">
+      <div className="sticky top-0 z-30 flex h-14 items-center justify-between border-b border-[#e7e2ef] bg-white px-4 md:hidden">
         <Image
           src="/brand/logo.png"
           alt="Retrorift"
@@ -305,7 +305,7 @@ export function RequirePermission({
       <div className="grid min-h-[60vh] place-items-center px-4 text-center">
         <div>
           <p className="text-xl">You don&apos;t have access to this page.</p>
-          <p className="mt-2 text-sm text-[#56565f]">
+          <p className="mt-2 text-sm text-[#5c5668]">
             Ask a Retrorift admin if you think you should.
           </p>
         </div>

@@ -114,7 +114,7 @@ export function ShopBrowser({
   const pill = (on: boolean) =>
     cn(
       "h-9 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors sm:h-10 sm:px-5",
-      on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] text-[#121214] hover:bg-[#e5dcfd]",
+      on ? "bg-[#16121f] text-white" : "bg-[#f4f0fb] text-[#16121f] hover:bg-[#e5dcfd]",
     );
   // Product, size, collection and a non-default sort, counted on the phone "Filters" button
   const sheetCount = chips.length + (sort !== "best-selling" ? 1 : 0);
@@ -179,18 +179,18 @@ export function ShopBrowser({
       </div>
 
       {/* Filter bar: sticks under the header while browsing */}
-      <div className="sticky top-16 z-20 -mx-4 mt-3 border-b border-[#ececef] bg-white/95 px-4 py-2.5 backdrop-blur sm:mt-4 sm:py-3 md:top-[77px] md:-mx-[60px] md:px-[60px]">
+      <div className="sticky top-16 z-20 -mx-4 mt-3 border-b border-[#ede9f3] bg-white/95 px-4 py-2.5 backdrop-blur sm:mt-4 sm:py-3 md:top-[77px] md:-mx-[60px] md:px-[60px]">
         {/* Phones: one scrolling row; everything else lives in the Filters sheet */}
         <div className="-my-1 flex [scrollbar-width:none] items-center gap-2 overflow-x-auto py-1 sm:hidden">
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#121214] px-3.5 text-sm"
+            className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#16121f] px-3.5 text-sm"
           >
             <SlidersHorizontal className="size-4" />
             Filters
             {sheetCount > 0 && (
-              <span className="grid size-5 place-items-center rounded-full bg-[#121214] text-[11px] text-white">
+              <span className="grid size-5 place-items-center rounded-full bg-[#16121f] text-[11px] text-white">
                 {sheetCount}
               </span>
             )}
@@ -200,7 +200,7 @@ export function ShopBrowser({
 
         <div className="hidden flex-wrap items-center gap-2 sm:flex">
           <div className="flex items-center gap-2">{categoryPills}</div>
-          <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-[#d9dae0] sm:block" />
+          <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-[#ddd7e6] sm:block" />
           <div className="flex flex-1 items-center gap-2">
             <FilterPopover
               label="Product"
@@ -303,7 +303,7 @@ export function ShopBrowser({
             aria-label="Previous page"
             disabled={currentPage === 1}
             onClick={() => update({ page: String(currentPage - 1) })}
-            className="grid size-10 place-items-center rounded-full border border-[#d9dae0] disabled:opacity-40"
+            className="grid size-10 place-items-center rounded-full border border-[#ddd7e6] disabled:opacity-40"
           >
             <ChevronLeft className="size-4" />
           </button>
@@ -315,7 +315,7 @@ export function ShopBrowser({
               onClick={() => update({ page: n === 1 ? null : String(n) })}
               className={cn(
                 "grid size-10 place-items-center rounded-full text-sm",
-                n === currentPage ? "bg-[#121214] text-white" : "hover:bg-[#f2f0f6]",
+                n === currentPage ? "bg-[#16121f] text-white" : "hover:bg-[#f4f0fb]",
               )}
             >
               {n}
@@ -326,7 +326,7 @@ export function ShopBrowser({
             aria-label="Next page"
             disabled={currentPage === pageCount}
             onClick={() => update({ page: String(currentPage + 1) })}
-            className="grid size-10 place-items-center rounded-full border border-[#d9dae0] disabled:opacity-40"
+            className="grid size-10 place-items-center rounded-full border border-[#ddd7e6] disabled:opacity-40"
           >
             <ChevronRight className="size-4" />
           </button>
@@ -356,7 +356,7 @@ export function ShopBrowser({
               transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
               className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-2xl bg-white"
             >
-              <div className="flex items-center justify-between border-b border-[#ececef] px-5 py-4">
+              <div className="flex items-center justify-between border-b border-[#ede9f3] px-5 py-4">
                 <h2 className="font-display text-lg font-bold">Filter &amp; sort</h2>
                 <button
                   type="button"
@@ -393,11 +393,11 @@ export function ShopBrowser({
                   (id) => update({ collection: collection === id ? null : id }),
                 )}
               </div>
-              <div className="flex gap-3 border-t border-[#ececef] px-5 py-4">
+              <div className="flex gap-3 border-t border-[#ede9f3] px-5 py-4">
                 <button
                   type="button"
                   onClick={clearAll}
-                  className="h-12 flex-1 rounded-lg border border-[#121214] text-sm font-medium"
+                  className="h-12 flex-1 rounded-lg border border-[#16121f] text-sm font-medium"
                 >
                   Clear all
                 </button>

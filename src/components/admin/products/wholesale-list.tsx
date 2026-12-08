@@ -61,7 +61,7 @@ export function WholesaleList() {
   };
   const edit = (p: AdminWholesaleProduct) => router.push(`/admin/products/wholesale/${p.slug}`);
   const iconBtn =
-    "grid size-9 place-items-center rounded-lg text-[#56565f] hover:bg-[#f1f1f4] hover:text-[#121214]";
+    "grid size-9 place-items-center rounded-lg text-[#5c5668] hover:bg-[#f3f0f7] hover:text-[#16121f]";
 
   return (
     <>
@@ -127,9 +127,9 @@ export function WholesaleList() {
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#ececef] bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#ede9f3] bg-white">
               <table className="hidden w-full text-left text-sm lg:table">
-                <thead className="bg-[#fafafb] text-xs text-[#9a9cab]">
+                <thead className="bg-[#fbfafd] text-xs text-[#9b95ab]">
                   <tr>
                     <th className="px-5 py-3 font-medium">Product</th>
                     <th className="px-3 py-3 font-medium">Price / piece</th>
@@ -145,14 +145,14 @@ export function WholesaleList() {
                     <tr
                       key={p.slug}
                       onClick={() => edit(p)}
-                      className="group cursor-pointer border-t border-[#f1f1f4] hover:bg-[#fafafb]"
+                      className="group cursor-pointer border-t border-[#f3f0f7] hover:bg-[#fbfafd]"
                     >
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <Thumb src={p.images[0] ?? p.designs[0]?.image} />
                           <div className="min-w-0">
                             <p className="group-hover:text-brand truncate font-medium">{p.name}</p>
-                            <p className="text-xs text-[#9a9cab]">
+                            <p className="text-xs text-[#9b95ab]">
                               {categoryLabel(p.category)} · {typeLabel(p.type)} · {p.designs.length}{" "}
                               {p.designs.length === 1 ? "design" : "designs"}
                             </p>
@@ -163,7 +163,7 @@ export function WholesaleList() {
                         {formatNaira(p.pricePerPiece)}
                       </td>
                       <td className="px-3 py-3 tabular-nums">{p.moq} pcs</td>
-                      <td className="px-3 py-3 text-xs text-[#56565f]">{tierSummary(p)}</td>
+                      <td className="px-3 py-3 text-xs text-[#5c5668]">{tierSummary(p)}</td>
                       <td className="px-3 py-3">
                         <StockBadge stock={p.stock} />
                       </td>
@@ -197,7 +197,7 @@ export function WholesaleList() {
                             type="button"
                             onClick={() => setDeleting(p)}
                             aria-label={`Delete ${p.name}`}
-                            className="grid size-9 place-items-center rounded-lg text-[#56565f] hover:bg-[#fdecec] hover:text-red-600"
+                            className="grid size-9 place-items-center rounded-lg text-[#5c5668] hover:bg-[#fdecec] hover:text-red-600"
                           >
                             <Trash2 className="size-4" />
                           </button>
@@ -208,7 +208,7 @@ export function WholesaleList() {
                 </tbody>
               </table>
 
-              <ul className="divide-y divide-[#f1f1f4] lg:hidden">
+              <ul className="divide-y divide-[#f3f0f7] lg:hidden">
                 {pager.pageItems.map((p) => (
                   <li key={p.slug} className="px-4 py-3">
                     <div className="flex items-center gap-3">
@@ -219,7 +219,7 @@ export function WholesaleList() {
                         <Thumb src={p.images[0] ?? p.designs[0]?.image} size={56} />
                         <div className="min-w-0">
                           <p className="truncate text-sm font-medium">{p.name}</p>
-                          <p className="text-xs text-[#56565f] tabular-nums">
+                          <p className="text-xs text-[#5c5668] tabular-nums">
                             {formatNaira(p.pricePerPiece)}/pc · MOQ {p.moq}
                           </p>
                           <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
@@ -238,14 +238,14 @@ export function WholesaleList() {
                       <button
                         type="button"
                         onClick={() => setCopying(p)}
-                        className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e4e5ea] px-2.5 text-xs"
+                        className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e7e2ef] px-2.5 text-xs"
                       >
                         <Copy className="size-3.5" /> Copy to retail
                       </button>
                       <button
                         type="button"
                         onClick={() => setDeleting(p)}
-                        className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e4e5ea] px-2.5 text-xs text-red-600"
+                        className="flex h-8 items-center gap-1.5 rounded-lg border border-[#e7e2ef] px-2.5 text-xs text-red-600"
                       >
                         <Trash2 className="size-3.5" /> Delete
                       </button>

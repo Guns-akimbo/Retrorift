@@ -8,6 +8,8 @@ import { AnimatePresence, motion } from "motion/react";
 import { Check, Sparkles } from "lucide-react";
 import { toast } from "sonner";
 import { CATEGORIES, SIZES, formatNaira, type Size } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
+import { useMoney } from "@/hooks/use-money";
 import { POLICY } from "@/data/site";
 import { TIERS, nextTier, tierFor, unitPrice, type WholesaleProduct } from "@/data/wholesale";
 import { piecesIn, useWholesale, type Breakdown } from "@/store/wholesale";
@@ -23,6 +25,7 @@ const TABS = ["Product Details", "Size Guide", "Shipping & Returns"] as const;
  */
 export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
   const router = useRouter();
+  const { format: money } = useMoney();
   const hydrated = useHydrated();
   const saved = useWholesale((state) => state.items[product.slug]);
   const setItem = useWholesale((state) => state.setItem);
@@ -120,7 +123,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
     <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-4 pb-10 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-12">
       {/* Gallery */}
       <div className="flex min-w-0 flex-col gap-3 lg:flex-row-reverse lg:self-start">
-        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f2f0ee] lg:max-h-[calc(100vh-140px)]">
+        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={mainImage}
@@ -150,7 +153,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
               onClick={() => setActiveImage(i)}
               className={cn(
                 "relative aspect-[4/5] overflow-hidden bg-[#ececee] ring-offset-2",
-                src === mainImage ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
+                src === mainImage ? "ring-2 ring-[#16121f]" : "opacity-80 hover:opacity-100",
               )}
             >
               <Image src={src} alt="" fill sizes="80px" className="object-cover object-top" />
@@ -162,20 +165,20 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
       {/* Order builder */}
       {/* min-w-0 lets the size grid scroll inside its box instead of widening the page */}
       <div className="min-w-0 lg:sticky lg:top-[100px] lg:self-start">
-        <p className="text-sm text-[#56565f]">
+        <p className="text-sm text-[#5c5668]">
           {CATEGORIES.find((c) => c.id === product.category)?.label} · Wholesale
         </p>
-        <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3a3a40] uppercase">
+        <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3b3546] uppercase">
           {product.name}
         </h1>
         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
-          <p className="text-xl text-[#3a3a40]">
-            {formatNaira(unit)}
-            <span className="text-sm text-[#9a9cab]">/piece</span>
+          <p className="text-xl text-[#3b3546]">
+            <Price ngn={unit} />
+            <span className="text-sm text-[#9b95ab]">/piece</span>
           </p>
           {unit < product.pricePerPiece && (
-            <p className="text-sm text-[#9a9cab] line-through">
-              {formatNaira(product.pricePerPiece)}
+            <p className="text-sm text-[#9b95ab] line-through">
+              <Price ngn={product.pricePerPiece} />
             </p>
           )}
           <span className="bg-lilac rounded-full px-2.5 py-0.5 text-xs text-[#3f2b85]">
@@ -192,14 +195,14 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                 key={tier.min}
                 className={cn(
                   "rounded-lg border px-2.5 py-2 text-center transition-colors",
-                  on ? "border-brand bg-[#f6f2ff]" : "border-[#e4e5ea]",
+                  on ? "border-brand bg-[#f6f2ff]" : "border-[#e7e2ef]",
                 )}
               >
-                <p className="text-[11px] text-[#56565f]">
+                <p className="text-[11px] text-[#5c5668]">
                   {tier.min === 0 ? `${product.moq}+ pieces` : tier.label}
                 </p>
                 <p className="text-sm font-medium">
-                  {formatNaira(Math.round(product.pricePerPiece * (1 - tier.discount)))}
+                  <Price ngn={Math.round(product.pricePerPiece * (1 - tier.discount))} />
                 </p>
               </div>
             );
@@ -208,12 +211,12 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
 
         {/* Designs */}
         <fieldset className="mt-6">
-          <legend className="text-sm text-[#56565f]">Colour</legend>
+          <legend className="text-sm text-[#5c5668]">Colour</legend>
           {product.designs.length > 1 && (
             <div
               role="radiogroup"
               aria-label="Order type"
-              className="mt-2 grid grid-cols-2 rounded-lg bg-[#f2f0f6] p-1 text-sm"
+              className="mt-2 grid grid-cols-2 rounded-lg bg-[#f4f0fb] p-1 text-sm"
             >
               {(["single", "mixed"] as const).map((option) => (
                 <button
@@ -224,7 +227,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                   onClick={() => switchMode(option)}
                   className={cn(
                     "h-9 rounded-md transition-colors",
-                    mode === option ? "bg-white font-medium shadow-sm" : "text-[#56565f]",
+                    mode === option ? "bg-white font-medium shadow-sm" : "text-[#5c5668]",
                   )}
                 >
                   {option === "single" ? "Single design" : "Mixed designs"}
@@ -232,7 +235,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
               ))}
             </div>
           )}
-          <p className="mt-3 text-xs text-[#9a9cab]">
+          <p className="mt-3 text-xs text-[#9b95ab]">
             {mode === "single"
               ? "Select a colour or design"
               : "Select every colour or design you want in this order"}
@@ -250,7 +253,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                   onClick={() => toggleDesign(design.name)}
                   className={cn(
                     "relative size-12 overflow-hidden rounded-lg ring-offset-2 transition",
-                    on ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
+                    on ? "ring-2 ring-[#16121f]" : "opacity-80 hover:opacity-100",
                   )}
                 >
                   <Image
@@ -274,7 +277,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
         {/* Size × design grid */}
         <fieldset className="mt-6 min-w-0">
           <div className="flex items-baseline justify-between">
-            <legend className="text-sm text-[#56565f]">Pieces per size</legend>
+            <legend className="text-sm text-[#5c5668]">Pieces per size</legend>
             <button
               type="button"
               onClick={splitEvenly}
@@ -283,9 +286,9 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
               <Sparkles className="size-3.5" /> Split {product.moq} evenly
             </button>
           </div>
-          <div className="mt-2 overflow-x-auto rounded-xl border border-[#e4e5ea]">
+          <div className="mt-2 overflow-x-auto rounded-xl border border-[#e7e2ef]">
             <table className="w-full text-sm">
-              <thead className="bg-[#f2f0f6] text-xs text-[#3f2b85]">
+              <thead className="bg-[#f4f0fb] text-xs text-[#3f2b85]">
                 <tr>
                   <th className="px-2 py-2 text-left font-medium sm:px-3">Design</th>
                   {SIZES.map((size) => (
@@ -293,7 +296,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                       key={size}
                       className={cn(
                         "px-1 py-2 font-medium",
-                        !product.sizes.includes(size) && "text-[#c9cbd4] line-through",
+                        !product.sizes.includes(size) && "text-[#cdc7d9] line-through",
                       )}
                     >
                       {size}
@@ -306,7 +309,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                   <tr key={name}>
                     <td className="px-2 py-2 sm:px-3" title={name}>
                       <div className="flex items-center gap-2">
-                        <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#f2f0ee]">
+                        <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#f4efe9]">
                           <Image
                             src={designInfo(name).image}
                             alt=""
@@ -338,7 +341,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                             onChange={(event) =>
                               setCell(name, size, parseInt(event.target.value, 10))
                             }
-                            className="focus:border-brand focus:ring-brand/15 h-9 w-12 [appearance:textfield] rounded-md border border-[#d9dae0] text-center text-sm focus:ring-4 focus:outline-none disabled:bg-[#f6f6f8] [&::-webkit-inner-spin-button]:appearance-none"
+                            className="focus:border-brand focus:ring-brand/15 h-9 w-12 [appearance:textfield] rounded-md border border-[#ddd7e6] text-center text-sm focus:ring-4 focus:outline-none disabled:bg-[#f7f5fa] [&::-webkit-inner-spin-button]:appearance-none"
                           />
                         </td>
                       );
@@ -354,7 +357,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
         <div className="mt-5 rounded-xl bg-[#f6f4fa] p-4">
           <div className="flex items-baseline justify-between text-sm">
             <span className="font-medium">{pieces} pieces</span>
-            <span className={cn("text-xs", meetsMoq ? "text-green-700" : "text-[#56565f]")}>
+            <span className={cn("text-xs", meetsMoq ? "text-green-700" : "text-[#5c5668]")}>
               {meetsMoq ? (
                 <span className="flex items-center gap-1">
                   <Check className="size-3.5" /> Minimum reached
@@ -378,13 +381,15 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             </p>
           )}
           <div className="mt-3 flex items-baseline justify-between border-t border-[#e4e0ee] pt-3">
-            <span className="text-sm text-[#56565f]">Total</span>
+            <span className="text-sm text-[#5c5668]">Total</span>
             <span className="text-right">
               <span className="font-display text-xl font-bold text-[#3f2b85]">
-                {formatNaira(total)}
+                <Price ngn={total} />
               </span>
               {saving > 0 && (
-                <span className="block text-xs text-green-700">You save {formatNaira(saving)}</span>
+                <span className="block text-xs text-green-700">
+                  You save <Price ngn={saving} />
+                </span>
               )}
             </span>
           </div>
@@ -409,7 +414,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                   ? "Wholesale order updated"
                   : `${product.name} added to your wholesale order`,
                 {
-                  description: `${pieces} pieces · ${formatNaira(total)}`,
+                  description: `${pieces} pieces · ${money(total)}`,
                   action: {
                     label: "Review order",
                     onClick: () => router.push("/wholesale/checkout"),
@@ -417,7 +422,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                 },
               );
             }}
-            className="h-11 flex-1 rounded-lg border border-[#121214] text-sm font-medium transition-colors hover:bg-[#121214] hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit"
+            className="h-11 flex-1 rounded-lg border border-[#16121f] text-sm font-medium transition-colors hover:bg-[#16121f] hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit"
           >
             {inOrder ? "Update wholesale order" : "Add & keep browsing"}
           </button>
@@ -429,14 +434,14 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                 setGrid({});
                 toast(`${product.name} removed from your wholesale order`);
               }}
-              className="h-11 rounded-lg px-4 text-sm text-[#56565f] hover:text-red-600"
+              className="h-11 rounded-lg px-4 text-sm text-[#5c5668] hover:text-red-600"
             >
               Remove
             </button>
           )}
         </div>
         {!meetsMoq && pieces === 0 && (
-          <p className="mt-2 text-center text-xs text-[#9a9cab]">
+          <p className="mt-2 text-center text-xs text-[#9b95ab]">
             Enter pieces per size to place your order.
           </p>
         )}
@@ -446,7 +451,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
           <div
             role="tablist"
             aria-label="Product information"
-            className="flex gap-6 border-b border-[#e4e5ea] text-sm"
+            className="flex gap-6 border-b border-[#e7e2ef] text-sm"
           >
             {TABS.map((name) => (
               <button
@@ -456,17 +461,17 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                 aria-selected={tab === name}
                 onClick={() => setTab(name)}
                 className={cn(
-                  "-mb-px border-b-2 pb-2 text-[#56565f] transition-colors",
+                  "-mb-px border-b-2 pb-2 text-[#5c5668] transition-colors",
                   tab === name
-                    ? "border-[#121214] text-[#121214]"
-                    : "border-transparent hover:text-[#121214]",
+                    ? "border-[#16121f] text-[#16121f]"
+                    : "border-transparent hover:text-[#16121f]",
                 )}
               >
                 {name}
               </button>
             ))}
           </div>
-          <div role="tabpanel" className="pt-4 text-sm leading-relaxed text-[#3a3a40]">
+          <div role="tabpanel" className="pt-4 text-sm leading-relaxed text-[#3b3546]">
             {tab === "Product Details" && (
               <>
                 <p>{product.description}</p>

@@ -71,7 +71,7 @@ export function ReturnStarter({
             type="button"
             aria-label="Close"
             onClick={() => dialog.current?.close()}
-            className="absolute top-5 right-5 p-2 text-[#9a9cab] hover:text-[#121214]"
+            className="absolute top-5 right-5 p-2 text-[#9b95ab] hover:text-[#16121f]"
           >
             <X className="size-6" strokeWidth={1.5} />
           </button>

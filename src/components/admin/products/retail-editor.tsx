@@ -34,7 +34,7 @@ const BLANK: AdminRetailProduct = {
   price: 0,
   sizes: ["S", "M", "L", "XL"],
   stock: 0,
-  colours: [{ name: "", hex: "#121214", image: "" }],
+  colours: [{ name: "", hex: "#16121f", image: "" }],
   images: [],
   details: "",
   sizeGuide: "Our fits run oversized; size down for a closer fit.",
@@ -314,7 +314,7 @@ function Form({ initial, isNew }: { initial: AdminRetailProduct; isNew: boolean 
                   { id: "draft", label: "Draft" },
                 ]}
               />
-              <p className="mt-2 text-xs text-[#9a9cab]">
+              <p className="mt-2 text-xs text-[#9b95ab]">
                 {p.status === "published"
                   ? "Shoppers can find and buy it."
                   : "Hidden until you make it live."}
@@ -330,13 +330,13 @@ function Form({ initial, isNew }: { initial: AdminRetailProduct; isNew: boolean 
                   onToggle={(id: string) => set("collections", toggle(p.collections, id))}
                 />
               ) : (
-                <p className="text-sm text-[#9a9cab]">No collections yet.</p>
+                <p className="text-sm text-[#9b95ab]">No collections yet.</p>
               )}
             </Section>
 
             <Section title="Shop preview">
               <div className="mx-auto max-w-[240px]">
-                <div className="relative aspect-[280/348] overflow-hidden rounded-xl bg-[#f2f0ee]">
+                <div className="relative aspect-[280/348] overflow-hidden rounded-xl bg-[#f4efe9]">
                   {preview ? (
                     <Image
                       src={preview}
@@ -347,7 +347,7 @@ function Form({ initial, isNew }: { initial: AdminRetailProduct; isNew: boolean 
                       unoptimized={preview.startsWith("blob:")}
                     />
                   ) : (
-                    <span className="absolute inset-0 grid place-items-center text-xs text-[#9a9cab]">
+                    <span className="absolute inset-0 grid place-items-center text-xs text-[#9b95ab]">
                       No photo yet
                     </span>
                   )}
@@ -357,14 +357,14 @@ function Form({ initial, isNew }: { initial: AdminRetailProduct; isNew: boolean 
                     </span>
                   )}
                   {p.stock <= 0 && (
-                    <span className="absolute top-2 right-2 rounded-full bg-[#121214] px-2 py-0.5 text-[11px] text-white">
+                    <span className="absolute top-2 right-2 rounded-full bg-[#16121f] px-2 py-0.5 text-[11px] text-white">
                       Sold out
                     </span>
                   )}
                 </div>
                 <div className="mt-3 flex items-start justify-between gap-2">
                   <div className="min-w-0">
-                    <p className="truncate text-[15px] text-[#56565f]">
+                    <p className="truncate text-[14px] text-[#5c5668]">
                       {p.name || "Product name"}
                     </p>
                     <p className="mt-0.5 text-lg tabular-nums">{formatNaira(p.price || 0)}</p>

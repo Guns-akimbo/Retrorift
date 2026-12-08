@@ -20,7 +20,7 @@ const SUPPORT_EMAIL = "support@retrorift.com"; // as written in the design
 function Group({ title, children }: { title: string; children: React.ReactNode }) {
   return (
     <Reveal className="space-y-4">
-      <h3 className="text-2xl md:text-[28px]">{title}</h3>
+      <h3 className="text-2xl md:text-[22px]">{title}</h3>
       <div className="space-y-3 text-base leading-relaxed md:text-xl md:leading-snug">
         {children}
       </div>
@@ -37,7 +37,7 @@ export default function ShippingPage() {
 
       <div className="mx-auto max-w-[1440px] space-y-14 px-4 py-14 md:px-[60px] md:py-[62px]">
         <section className="space-y-10 md:space-y-[53px]">
-          <h2 className={`${sectionTitle} text-2xl md:text-[32px]`}>
+          <h2 className={`${sectionTitle} text-2xl md:text-[30px]`}>
             Processing Times &amp; Order Policy
           </h2>
           <Group title="Available Items">
@@ -137,7 +137,7 @@ export default function ShippingPage() {
 
         <Reveal className="space-y-2">
           <h2 className={`${sectionTitle} text-xl md:text-2xl`}>Customer Support</h2>
-          <h3 className="text-2xl md:text-[28px]">Dispatch &amp; Delivery Notifications</h3>
+          <h3 className="text-2xl md:text-[22px]">Dispatch &amp; Delivery Notifications</h3>
           <div className="space-y-1 text-base leading-relaxed md:text-xl md:leading-snug">
             <p>
               You should receive a dispatch or delivery notification within the applicable

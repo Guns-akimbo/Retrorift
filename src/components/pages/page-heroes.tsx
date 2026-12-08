@@ -21,7 +21,7 @@ export function PageTitle({
         <h1
           className={`font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-none font-extrabold ${uppercase ? "uppercase" : ""}`}
         >
-          {lead} <span className="text-brand">{accent}</span>
+          {lead} <span className="text-gradient">{accent}</span>
         </h1>
         {intro && <p className="mt-3 max-w-[600px] text-base md:text-xl">{intro}</p>}
       </Reveal>
@@ -49,7 +49,7 @@ export function PhotoHero({
         <h1 className="font-display text-[clamp(2rem,4.5vw,2.75rem)] leading-tight font-bold">
           {title}
         </h1>
-        <p className="mt-3 text-lg leading-snug md:text-[22px]">{intro}</p>
+        <p className="mt-3 text-lg leading-snug md:text-[20px]">{intro}</p>
       </Reveal>
     </section>
   );

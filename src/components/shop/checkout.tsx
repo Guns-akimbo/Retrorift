@@ -10,6 +10,8 @@ import { z } from "zod";
 import { AnimatePresence, motion } from "motion/react";
 import { CreditCard, Landmark, Loader2, Lock, ShoppingBag, Tag, X } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
+import { useMoney } from "@/hooks/use-money";
 import { SHIPPING_FEES, WHOLESALE_SHIPPING_FEES } from "@/data/site";
 import { getWholesaleProduct } from "@/data/wholesale";
 import { checkPromo } from "@/data/promo";
@@ -110,6 +112,7 @@ const SIZE_ORDER = ["S", "M", "L", "XL", "2XL"];
 /** Retail checkout (the bag) and wholesale checkout share this form, summary and payment step. */
 export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesale" }) {
   const isWholesale = variant === "wholesale";
+  const { format: money, isNaira } = useMoney();
   const router = useRouter();
   const hydrated = useHydrated();
   const lines = useBag((state) => state.lines);
@@ -164,7 +167,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
           hexes: designs.map((d) => info(d)?.hex ?? "#ccc"),
           meta: `${designs.length > 1 ? `${designs.length} designs` : designs[0]} · ${bySize
             .map(([size, n]) => `${size}×${n}`)
-            .join(" ")} · ${formatNaira(line.unit)}/pc`,
+            .join(" ")} · ${money(line.unit)}/pc`,
           price: line.total,
         };
       })
@@ -306,13 +309,13 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                 <span
                   className={cn(
                     "grid size-6 place-items-center rounded-full text-xs",
-                    i <= index ? "bg-brand text-white" : "border border-[#c9cbd4] text-[#9a9cab]",
+                    i <= index ? "bg-brand text-white" : "border border-[#cdc7d9] text-[#9b95ab]",
                   )}
                 >
                   {i + 1}
                 </span>
-                <span className={i <= index ? "text-[#121214]" : "text-[#9a9cab]"}>{label}</span>
-                {i < 2 && <span className="h-px w-6 bg-[#c9cbd4]" />}
+                <span className={i <= index ? "text-[#16121f]" : "text-[#9b95ab]"}>{label}</span>
+                {i < 2 && <span className="h-px w-6 bg-[#cdc7d9]" />}
               </li>
             );
           })}
@@ -335,7 +338,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               className="space-y-5"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-[32px] text-[#3a3a40]">Shipping Address</h1>
+                <h1 className="text-[30px] text-[#3b3546]">Shipping Address</h1>
                 {isWholesale && (
                   <span className="bg-lilac rounded-full px-3 py-1 text-xs font-medium text-[#3f2b85]">
                     Wholesale order
@@ -472,9 +475,9 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               exit={{ opacity: 0, x: 12 }}
               className="space-y-6"
             >
-              <h1 className="text-[32px] text-[#3a3a40]">Payment</h1>
+              <h1 className="text-[30px] text-[#3b3546]">Payment</h1>
               {customer && (
-                <div className="flex items-start justify-between gap-4 rounded-lg border border-[#c9cbd4] p-5 text-sm leading-relaxed">
+                <div className="flex items-start justify-between gap-4 rounded-lg border border-[#cdc7d9] p-5 text-sm leading-relaxed">
                   <div>
                     <p className="font-medium">{customer.name}</p>
                     <p>
@@ -504,7 +507,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                     key={option.id}
                     className={cn(
                       "flex cursor-pointer items-center gap-4 rounded-lg border p-4 transition-colors",
-                      method === option.id ? "border-brand bg-[#f6f2ff]" : "border-[#c9cbd4]",
+                      method === option.id ? "border-brand bg-[#f6f2ff]" : "border-[#cdc7d9]",
                     )}
                   >
                     <input
@@ -551,7 +554,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         <div className="rounded-2xl bg-[#f6f4fa] p-5 md:p-7">
           <div className="flex items-baseline justify-between">
             <h2 className="font-display text-xl font-bold text-[#3f2b85]">Order Summary</h2>
-            <span className="text-sm text-[#56565f]">
+            <span className="text-sm text-[#5c5668]">
               {count} {isWholesale ? "pieces" : count === 1 ? "item" : "items"}
             </span>
           </div>
@@ -559,7 +562,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
           <ul className="mt-5 max-h-[420px] space-y-3 overflow-y-auto pr-1">
             {rows.map((row) => (
               <li key={row.key} className="flex items-center gap-3 rounded-xl bg-white p-2.5">
-                <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+                <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f4efe9]">
                   <Image
                     src={row.image}
                     alt={row.name}
@@ -573,7 +576,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                 </div>
                 <div className="min-w-0 flex-1">
                   <p className="truncate text-sm font-medium">{row.name}</p>
-                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#56565f]">
+                  <p className="mt-1 flex items-center gap-1.5 text-xs text-[#5c5668]">
                     <span className="flex shrink-0 -space-x-1">
                       {row.hexes.map((hex, i) => (
                         <span
@@ -586,7 +589,9 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                     <span className="truncate">{row.meta}</span>
                   </p>
                 </div>
-                <p className="shrink-0 text-sm font-medium">{formatNaira(row.price)}</p>
+                <p className="shrink-0 text-sm font-medium">
+                  <Price ngn={row.price} />
+                </p>
               </li>
             ))}
           </ul>
@@ -598,21 +603,21 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                   <span className="flex items-center gap-2">
                     <Tag className="text-brand size-4" />
                     <span className="font-medium tracking-wide">{appliedCode}</span>
-                    <span className="text-[#56565f]">applied</span>
+                    <span className="text-[#5c5668]">applied</span>
                   </span>
                   <button
                     type="button"
                     onClick={removePromo}
                     disabled={paying}
                     aria-label={`Remove code ${appliedCode}`}
-                    className="grid size-7 place-items-center rounded-full text-[#56565f] hover:bg-white hover:text-[#121214]"
+                    className="grid size-7 place-items-center rounded-full text-[#5c5668] hover:bg-white hover:text-[#16121f]"
                   >
                     <X className="size-4" />
                   </button>
                 </div>
               ) : (
                 <form onSubmit={applyPromo} noValidate>
-                  <label htmlFor="promo-code" className="text-sm text-[#56565f]">
+                  <label htmlFor="promo-code" className="text-sm text-[#5c5668]">
                     Discount code
                   </label>
                   <div className="mt-1.5 flex gap-2">
@@ -628,13 +633,13 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                       aria-invalid={!!promoError}
                       aria-describedby={promoError ? "promo-error" : undefined}
                       className={cn(
-                        "focus:border-brand focus:ring-brand/15 h-11 min-w-0 flex-1 rounded-lg border border-[#c9cbd4] bg-white px-3 text-sm uppercase placeholder:normal-case focus:ring-4 focus:outline-none",
+                        "focus:border-brand focus:ring-brand/15 h-11 min-w-0 flex-1 rounded-lg border border-[#cdc7d9] bg-white px-3 text-sm uppercase placeholder:normal-case focus:ring-4 focus:outline-none",
                         promoError && "border-red-500",
                       )}
                     />
                     <button
                       type="submit"
-                      className="h-11 shrink-0 rounded-lg border border-[#121214] px-4 text-sm transition-colors hover:bg-[#121214] hover:text-white"
+                      className="h-11 shrink-0 rounded-lg border border-[#16121f] px-4 text-sm transition-colors hover:bg-[#16121f] hover:text-white"
                     >
                       Apply
                     </button>
@@ -651,36 +656,42 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
 
           <dl className="mt-5 space-y-2.5 border-t border-[#e4e0ee] pt-5 text-sm">
             <div className="flex justify-between">
-              <dt className="text-[#56565f]">Subtotal</dt>
-              <dd>{formatNaira(subtotal)}</dd>
+              <dt className="text-[#5c5668]">Subtotal</dt>
+              <dd>
+                <Price ngn={subtotal} />
+              </dd>
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-green-700">
                 <dt>Volume discount</dt>
-                <dd>−{formatNaira(discount)}</dd>
+                <dd>
+                  −<Price ngn={discount} />
+                </dd>
               </div>
             )}
             {promoAmount > 0 && (
               <div className="flex justify-between text-green-700">
                 <dt>Discount ({appliedCode})</dt>
-                <dd>−{formatNaira(promoAmount)}</dd>
+                <dd>
+                  −<Price ngn={promoAmount} />
+                </dd>
               </div>
             )}
             <div className="flex justify-between">
-              <dt className="text-[#56565f]">Shipping</dt>
+              <dt className="text-[#5c5668]">Shipping</dt>
               <dd>
                 {fee === null ? (
-                  <span className="text-[#9a9cab]">Select your state</span>
+                  <span className="text-[#9b95ab]">Select your state</span>
                 ) : (
                   <>
-                    <span className="mr-1.5 text-xs text-[#9a9cab]">
+                    <span className="mr-1.5 text-xs text-[#9b95ab]">
                       {country !== "Nigeria"
                         ? "International"
                         : state === "Lagos"
                           ? "Lagos"
                           : "Nigeria"}
                     </span>
-                    {formatNaira(fee)}
+                    <Price ngn={fee} />
                   </>
                 )}
               </dd>
@@ -689,11 +700,17 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
           <div className="mt-5 flex items-baseline justify-between border-t border-[#e4e0ee] pt-5">
             <span className="font-medium">Total</span>
             <span className="font-display text-2xl font-bold text-[#3f2b85]">
-              {formatNaira(total)}
+              <Price ngn={total} />
             </span>
           </div>
         </div>
-        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#9a9cab]">
+        {!isNaira && (
+          <p className="mt-3 rounded-xl bg-[#f4f0fb] px-3 py-2 text-center text-xs text-[#5c5668]">
+            You&apos;ll be charged {formatNaira(total)} in naira. Your bank converts it at its own
+            rate.
+          </p>
+        )}
+        <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#9b95ab]">
           <Lock className="size-3.5" /> Secure checkout
         </p>
       </aside>

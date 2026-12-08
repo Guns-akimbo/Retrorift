@@ -15,7 +15,7 @@ export default function NotFound() {
           <h1 className="font-display mt-3 text-2xl font-bold md:text-3xl">
             This page doesn&apos;t exist
           </h1>
-          <p className="mt-2 text-[#56565f]">
+          <p className="mt-2 text-[#5c5668]">
             It may have moved, or the link may be wrong. Try the shop or head back home.
           </p>
           <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
@@ -27,7 +27,7 @@ export default function NotFound() {
             </Link>
             <Link
               href="/"
-              className="inline-flex h-11 items-center justify-center rounded-lg border border-[#121214] px-6"
+              className="inline-flex h-11 items-center justify-center rounded-lg border border-[#16121f] px-6"
             >
               Go home
             </Link>

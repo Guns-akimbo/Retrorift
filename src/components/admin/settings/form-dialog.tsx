@@ -51,7 +51,7 @@ export function FormDialog({
             aria-label="Close"
             tabIndex={-1}
             onClick={onClose}
-            className="absolute inset-0 bg-[#121214]/40"
+            className="absolute inset-0 bg-[#16121f]/40"
           />
           <motion.form
             ref={formRef}
@@ -74,13 +74,13 @@ export function FormDialog({
                 <h2 id="form-dialog-title" className="text-lg font-semibold">
                   {title}
                 </h2>
-                {description && <p className="mt-1 text-sm text-[#56565f]">{description}</p>}
+                {description && <p className="mt-1 text-sm text-[#5c5668]">{description}</p>}
               </div>
               <button
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="-mt-1 -mr-2 grid size-9 place-items-center rounded-lg text-[#56565f] hover:bg-[#f6f6f8]"
+                className="-mt-1 -mr-2 grid size-9 place-items-center rounded-lg text-[#5c5668] hover:bg-[#f7f5fa]"
               >
                 <X className="size-5" />
               </button>

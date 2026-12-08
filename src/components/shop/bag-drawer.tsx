@@ -7,6 +7,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ShoppingBag, X } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { bagCount, bagSubtotal, resolveLines, useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { buttonStyles } from "@/components/ui/button-link";
@@ -58,13 +59,13 @@ export function BagDrawer() {
             transition={DRAWER_EASE}
             className="absolute inset-y-0 right-0 flex w-full max-w-[644px] flex-col bg-white"
           >
-            <header className="flex items-center justify-between border-b border-[#c9cbd4] px-5 py-6 md:px-10">
-              <h2 className="text-lg text-[#3a3a40]">Shopping Bag ({count})</h2>
+            <header className="flex items-center justify-between border-b border-[#cdc7d9] px-5 py-6 md:px-10">
+              <h2 className="text-lg text-[#3b3546]">Shopping Bag ({count})</h2>
               <button
                 type="button"
                 onClick={close}
                 aria-label="Close bag"
-                className="p-1 text-[#9a9cab] hover:text-[#121214]"
+                className="p-1 text-[#9b95ab] hover:text-[#16121f]"
               >
                 <X className="size-6" strokeWidth={1.5} />
               </button>
@@ -85,13 +86,13 @@ export function BagDrawer() {
               </div>
             ) : (
               <>
-                <ul className="flex-1 divide-y divide-[#e4e5ea] overflow-y-auto px-5 md:px-10">
+                <ul className="flex-1 divide-y divide-[#e7e2ef] overflow-y-auto px-5 md:px-10">
                   {items.map((item) => (
                     <li key={item.key} className="flex gap-5 py-4">
                       <Link
                         href={`/product/${item.slug}`}
                         onClick={close}
-                        className="relative h-[129px] w-[129px] shrink-0 overflow-hidden bg-[#f2f0ee]"
+                        className="relative h-[129px] w-[129px] shrink-0 overflow-hidden bg-[#f4efe9]"
                       >
                         <Image
                           src={item.colourInfo.image}
@@ -103,7 +104,9 @@ export function BagDrawer() {
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col text-sm">
                         <p>{item.product.name}</p>
-                        <p className="mt-1.5">{formatNaira(item.product.price)}</p>
+                        <p className="mt-1.5">
+                          <Price ngn={item.product.price} />
+                        </p>
                         <p className="mt-3">Size: {item.size}</p>
                         <p>Colour: {item.colour}</p>
                         <div className="mt-2.5 flex items-end justify-between gap-3">
@@ -127,9 +130,9 @@ export function BagDrawer() {
                 </ul>
                 <footer className="bg-[#e9eaee] px-5 py-6 md:px-10">
                   <div className="flex items-center justify-between text-base">
-                    <span className="text-[#56565f]">Subtotal</span>
-                    <span className="font-medium text-[#56565f]">
-                      {formatNaira(bagSubtotal(lines))}
+                    <span className="text-[#5c5668]">Subtotal</span>
+                    <span className="font-medium text-[#5c5668]">
+                      <Price ngn={bagSubtotal(lines)} />
                     </span>
                   </div>
                   <p className="text-muted mt-1 text-xs">Delivery is calculated at checkout.</p>

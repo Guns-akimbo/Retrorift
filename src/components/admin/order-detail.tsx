@@ -89,7 +89,7 @@ export function OrderDetail({
       <AdminBody>
         <Link
           href={back.href}
-          className="inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+          className="inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
         >
           <ArrowLeft className="size-4" /> {back.label}
         </Link>
@@ -116,7 +116,7 @@ export function OrderDetail({
       <div className="px-4 pt-6 md:px-8 md:pt-8">
         <Link
           href={back.href}
-          className="inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+          className="inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
         >
           <ArrowLeft className="size-4" /> {back.label}
         </Link>
@@ -124,17 +124,17 @@ export function OrderDetail({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="flex items-center gap-2">
-                <span className="font-display text-[22px] font-bold md:text-[28px]">Order</span>
+                <span className="font-display text-[20px] font-bold md:text-[22px]">Order</span>
                 <OrderId value={order.orderNumber} size="lg" />
               </h1>
               <StatusPill status={order.status} />
               {order.kind === "wholesale" && (
-                <span className="rounded-md bg-[#121214] px-2 py-0.5 text-xs text-white">
+                <span className="rounded-md bg-[#16121f] px-2 py-0.5 text-xs text-white">
                   Wholesale
                 </span>
               )}
             </div>
-            <p className="mt-1 text-sm text-[#56565f]">
+            <p className="mt-1 text-sm text-[#5c5668]">
               Placed {fmt(order.placedAt, true)} · {items} {items === 1 ? "item" : "items"} ·{" "}
               {order.customer.name}
             </p>
@@ -170,15 +170,15 @@ export function OrderDetail({
             </Panel>
 
             <Panel title={`Items (${items})`}>
-              <ul className="mt-2 divide-y divide-[#f1f1f4] px-5">
+              <ul className="mt-2 divide-y divide-[#f3f0f7] px-5">
                 {order.lines.map((l, i) => (
                   <li key={i} className="flex items-center gap-4 py-3.5">
-                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-[#f6f6f8]">
+                    <span className="relative size-14 shrink-0 overflow-hidden rounded-xl bg-[#f7f5fa]">
                       <Image src={l.image} alt="" fill sizes="56px" className="object-cover" />
                     </span>
                     <div className="min-w-0 flex-1">
                       <p className="truncate text-sm font-medium">{l.name}</p>
-                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#56565f]">
+                      <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5c5668]">
                         <span
                           className="size-2.5 rounded-full ring-1 ring-black/10"
                           style={{ backgroundColor: l.colourHex }}
@@ -186,7 +186,7 @@ export function OrderDetail({
                         {l.colour} · Size {l.size}
                       </p>
                     </div>
-                    <p className="text-sm text-[#56565f] tabular-nums">×{l.quantity}</p>
+                    <p className="text-sm text-[#5c5668] tabular-nums">×{l.quantity}</p>
                     {mode === "admin" && (
                       <p className="w-24 text-right text-sm font-medium tabular-nums">
                         {formatNaira(l.price * l.quantity)}
@@ -196,9 +196,9 @@ export function OrderDetail({
                 ))}
               </ul>
               {mode === "admin" && (
-                <dl className="mx-5 mt-1 mb-5 space-y-2 border-t border-[#f1f1f4] pt-4 text-sm">
+                <dl className="mx-5 mt-1 mb-5 space-y-2 border-t border-[#f3f0f7] pt-4 text-sm">
                   <div className="flex justify-between">
-                    <dt className="text-[#56565f]">Subtotal</dt>
+                    <dt className="text-[#5c5668]">Subtotal</dt>
                     <dd className="tabular-nums">
                       {formatNaira(order.subtotal + (order.promo?.amount ?? 0))}
                     </dd>
@@ -210,10 +210,10 @@ export function OrderDetail({
                     </div>
                   )}
                   <div className="flex justify-between">
-                    <dt className="text-[#56565f]">Delivery ({order.deliveryType})</dt>
+                    <dt className="text-[#5c5668]">Delivery ({order.deliveryType})</dt>
                     <dd className="tabular-nums">{formatNaira(order.shipping)}</dd>
                   </div>
-                  <div className="flex justify-between border-t border-[#f1f1f4] pt-3 text-base font-semibold">
+                  <div className="flex justify-between border-t border-[#f3f0f7] pt-3 text-base font-semibold">
                     <dt>Total paid</dt>
                     <dd className="tabular-nums">{formatNaira(order.total)}</dd>
                   </div>
@@ -226,24 +226,24 @@ export function OrderDetail({
             <Panel title="Customer">
               <div className="space-y-2.5 px-5 pt-3 pb-5 text-sm">
                 <p className="flex items-center gap-2.5">
-                  <UserRound className="size-4 text-[#9a9cab]" /> {order.customer.name}
+                  <UserRound className="size-4 text-[#9b95ab]" /> {order.customer.name}
                 </p>
                 <a
                   href={`tel:${order.customer.phone.replace(/\s/g, "")}`}
                   className="hover:text-brand flex items-center gap-2.5"
                 >
-                  <Phone className="size-4 text-[#9a9cab]" /> {order.customer.phone}
+                  <Phone className="size-4 text-[#9b95ab]" /> {order.customer.phone}
                 </a>
                 {mode === "admin" && (
                   <a
                     href={`mailto:${order.customer.email}`}
                     className="hover:text-brand flex items-center gap-2.5"
                   >
-                    <Mail className="size-4 text-[#9a9cab]" /> {order.customer.email}
+                    <Mail className="size-4 text-[#9b95ab]" /> {order.customer.email}
                   </a>
                 )}
                 <p className="flex items-start gap-2.5">
-                  <MapPin className="mt-0.5 size-4 shrink-0 text-[#9a9cab]" />
+                  <MapPin className="mt-0.5 size-4 shrink-0 text-[#9b95ab]" />
                   <span>
                     {order.customer.address}
                     <br />
@@ -262,10 +262,10 @@ export function OrderDetail({
                   />
                 ) : (
                   <p className="flex items-center gap-2.5">
-                    <Truck className="size-4 text-[#9a9cab]" /> {partner?.name ?? "Unassigned"}
+                    <Truck className="size-4 text-[#9b95ab]" /> {partner?.name ?? "Unassigned"}
                   </p>
                 )}
-                <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[#f1f1f4] pt-4">
+                <dl className="mt-4 grid grid-cols-2 gap-x-4 gap-y-3 border-t border-[#f3f0f7] pt-4">
                   <Meta label="Delivery type" value={order.deliveryType} />
                   <Meta label="Estimated delivery" value={fmt(order.estimatedDelivery)} />
                   <Meta label="Tracking number" value={order.trackingNumber} copy />
@@ -305,7 +305,7 @@ export function OrderDetail({
 function Meta({ label, value, copy }: { label: string; value?: string; copy?: boolean }) {
   return (
     <div className="min-w-0">
-      <dt className="text-xs text-[#9a9cab]">{label}</dt>
+      <dt className="text-xs text-[#9b95ab]">{label}</dt>
       <dd className="mt-0.5 flex items-center gap-1.5 font-medium">
         <span className="truncate">{value ?? "—"}</span>
         {copy && value && (
@@ -313,7 +313,7 @@ function Meta({ label, value, copy }: { label: string; value?: string; copy?: bo
             type="button"
             onClick={() => copyWithToast(value, label)}
             aria-label={`Copy ${label}`}
-            className="text-[#9a9cab] hover:text-[#121214]"
+            className="text-[#9b95ab] hover:text-[#16121f]"
           >
             <Copy className="size-3.5" />
           </button>
@@ -341,22 +341,22 @@ function Timeline({ order }: { order: AdminOrder }) {
                 aria-hidden
                 className={cn(
                   "absolute top-7 bottom-0 left-[13px] w-0.5 md:top-[13px] md:right-0 md:bottom-auto md:left-7 md:h-0.5 md:w-auto",
-                  i < current ? "bg-brand" : "bg-[#ececef]",
+                  i < current ? "bg-brand" : "bg-[#ede9f3]",
                 )}
               />
             )}
             <span
               className={cn(
                 "relative z-10 grid size-7 shrink-0 place-items-center rounded-full text-xs font-medium",
-                done ? "bg-brand text-white" : "border-2 border-[#e4e5ea] bg-white text-[#9a9cab]",
+                done ? "bg-brand text-white" : "border-2 border-[#e7e2ef] bg-white text-[#9b95ab]",
                 i === current && "ring-4 ring-[#e5dcfd]",
               )}
             >
               {done ? <Check className="size-3.5" /> : i + 1}
             </span>
             <div>
-              <p className={cn("text-sm", done ? "font-medium" : "text-[#9a9cab]")}>{s.label}</p>
-              <p className="text-xs text-[#9a9cab]">{at ? fmt(at, true) : "Pending"}</p>
+              <p className={cn("text-sm", done ? "font-medium" : "text-[#9b95ab]")}>{s.label}</p>
+              <p className="text-xs text-[#9b95ab]">{at ? fmt(at, true) : "Pending"}</p>
             </div>
           </li>
         );
@@ -378,7 +378,7 @@ function PartnerPicker({
   );
   return (
     <fieldset>
-      <legend className="text-xs text-[#9a9cab]">Delivery partner</legend>
+      <legend className="text-xs text-[#9b95ab]">Delivery partner</legend>
       <div className="mt-2 space-y-2">
         {options.map((p) => {
           const on = order.partnerId === p.id;
@@ -396,13 +396,13 @@ function PartnerPicker({
               }}
               className={cn(
                 "flex w-full items-center justify-between gap-3 rounded-xl border px-3 py-2.5 text-left transition-colors",
-                on ? "border-brand bg-[#faf8ff]" : "border-[#e4e5ea] hover:border-[#c9cbd4]",
+                on ? "border-brand bg-[#faf8ff]" : "border-[#e7e2ef] hover:border-[#cdc7d9]",
                 !covers && "cursor-not-allowed opacity-50",
               )}
             >
               <span className="min-w-0">
                 <span className="block truncate font-medium">{p.name}</span>
-                <span className="text-xs text-[#9a9cab]">
+                <span className="text-xs text-[#9b95ab]">
                   {unavailable
                     ? "No longer active · remove and pick another"
                     : covers
@@ -413,7 +413,7 @@ function PartnerPicker({
               <span
                 className={cn(
                   "grid size-5 shrink-0 place-items-center rounded-full border",
-                  on ? "border-brand bg-brand text-white" : "border-[#c9cbd4]",
+                  on ? "border-brand bg-brand text-white" : "border-[#cdc7d9]",
                 )}
               >
                 {on && <Check className="size-3" />}

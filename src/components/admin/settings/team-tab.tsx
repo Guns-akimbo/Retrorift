@@ -72,7 +72,7 @@ export function TeamTab({ onDirtyChange }: TabProps) {
       <div className="flex flex-wrap items-center justify-between gap-3">
         <div>
           <h2 className="text-base font-medium">Team members</h2>
-          <p className="text-sm text-[#56565f]">People who can sign in to the back office.</p>
+          <p className="text-sm text-[#5c5668]">People who can sign in to the back office.</p>
         </div>
         <Button
           type="button"
@@ -86,7 +86,7 @@ export function TeamTab({ onDirtyChange }: TabProps) {
         </Button>
       </div>
 
-      <ul className="divide-y divide-[#f1f1f4] rounded-2xl border border-[#ececef] bg-white">
+      <ul className="divide-y divide-[#f3f0f7] rounded-2xl border border-[#ede9f3] bg-white">
         {team.map((m) => (
           <li key={m.id} className="flex flex-wrap items-center gap-3 p-4 sm:flex-nowrap">
             <span className="grid size-10 shrink-0 place-items-center rounded-full bg-[#f1ebff] text-sm font-medium text-[#3f2b85]">
@@ -97,11 +97,11 @@ export function TeamTab({ onDirtyChange }: TabProps) {
                 {m.name}
                 {m.status === "invited" && <Badge tone="warning">Invited</Badge>}
               </p>
-              <p className="truncate text-xs text-[#9a9cab]">{m.email}</p>
+              <p className="truncate text-xs text-[#9b95ab]">{m.email}</p>
             </div>
             <div className="flex w-full items-center gap-2 sm:w-auto">
               {m.role === "Owner" ? (
-                <span className="flex-1 text-sm text-[#56565f] sm:w-[150px] sm:flex-none">
+                <span className="flex-1 text-sm text-[#5c5668] sm:w-[150px] sm:flex-none">
                   Owner
                 </span>
               ) : (
@@ -131,7 +131,7 @@ export function TeamTab({ onDirtyChange }: TabProps) {
                 onClick={() => setRemoving(m)}
                 aria-label={`Remove ${m.name}`}
                 title={m.role === "Owner" ? "The owner can't be removed" : "Remove"}
-                className="grid size-9 shrink-0 place-items-center rounded-lg text-[#9a9cab] hover:bg-[#fdecec] hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
+                className="grid size-9 shrink-0 place-items-center rounded-lg text-[#9b95ab] hover:bg-[#fdecec] hover:text-red-600 disabled:cursor-not-allowed disabled:opacity-30 disabled:hover:bg-transparent"
               >
                 <Trash2 className="size-4" />
               </button>
@@ -139,10 +139,10 @@ export function TeamTab({ onDirtyChange }: TabProps) {
           </li>
         ))}
       </ul>
-      <dl className="grid gap-2 text-xs text-[#56565f] sm:grid-cols-3">
+      <dl className="grid gap-2 text-xs text-[#5c5668] sm:grid-cols-3">
         {(Object.keys(ROLE_NOTE) as TeamMember["role"][]).map((r) => (
-          <div key={r} className="rounded-xl bg-white p-3 ring-1 ring-[#ececef]">
-            <dt className="font-medium text-[#121214]">{r}</dt>
+          <div key={r} className="rounded-xl bg-white p-3 ring-1 ring-[#ede9f3]">
+            <dt className="font-medium text-[#16121f]">{r}</dt>
             <dd>{ROLE_NOTE[r]}</dd>
           </div>
         ))}

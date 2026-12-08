@@ -11,10 +11,10 @@ export function AdminHeader({
   return (
     <header className="flex flex-wrap items-end justify-between gap-4 px-4 pt-6 md:px-8 md:pt-9">
       <div className="min-w-0">
-        <h1 className="font-display text-[26px] leading-tight font-bold text-[#121214] md:text-[30px]">
+        <h1 className="font-display text-[22px] leading-tight font-bold text-[#16121f] md:text-[28px]">
           {title}
         </h1>
-        {description && <p className="mt-1 text-sm text-[#56565f]">{description}</p>}
+        {description && <p className="mt-1 text-sm text-[#5c5668]">{description}</p>}
       </div>
       {actions && <div className="flex items-center gap-2">{actions}</div>}
     </header>
@@ -38,10 +38,10 @@ export function Panel({
   className?: string;
 }) {
   return (
-    <section className={`rounded-2xl border border-[#ececef] bg-white ${className}`}>
+    <section className={`rounded-2xl border border-[#ede9f3] bg-white ${className}`}>
       {(title || action) && (
         <div className="flex items-center justify-between gap-3 px-5 pt-5">
-          {title && <h2 className="text-base font-medium text-[#121214]">{title}</h2>}
+          {title && <h2 className="text-base font-medium text-[#16121f]">{title}</h2>}
           {action}
         </div>
       )}

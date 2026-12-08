@@ -70,13 +70,13 @@ function Notice({
 }) {
   return (
     <div className="mt-10">
-      <h1 className="font-display text-[28px] font-bold">{title}</h1>
-      <p className="mt-2 text-[15px] text-[#56565f]">{body}</p>
+      <h1 className="font-display text-[22px] font-bold">{title}</h1>
+      <p className="mt-2 text-[14px] text-[#5c5668]">{body}</p>
       <div className="mt-6 flex flex-col items-start gap-3">
         {children}
         <Link
           href="/admin/login"
-          className="text-sm text-[#56565f] hover:text-[#121214] hover:underline"
+          className="text-sm text-[#5c5668] hover:text-[#16121f] hover:underline"
         >
           Go to sign in
         </Link>
@@ -171,7 +171,7 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
                   ? "bg-brand text-white"
                   : i === step
                     ? "ring-brand bg-[#f1ebff] text-[#3f2b85] ring-2"
-                    : "bg-[#f1f1f4] text-[#9a9cab]",
+                    : "bg-[#f3f0f7] text-[#9b95ab]",
               )}
             >
               {i < step ? <Check className="size-3.5" /> : i + 1}
@@ -179,13 +179,13 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
             </span>
             {i < STEPS.length - 1 && (
               <span
-                className={cn("h-0.5 flex-1 rounded-full", i < step ? "bg-brand" : "bg-[#ececef]")}
+                className={cn("h-0.5 flex-1 rounded-full", i < step ? "bg-brand" : "bg-[#ede9f3]")}
               />
             )}
           </li>
         ))}
       </ol>
-      <p className="mt-3 text-xs text-[#9a9cab]">
+      <p className="mt-3 text-xs text-[#9b95ab]">
         Step {Math.min(step + 1, 4)} of 4 · {STEPS[step]}
       </p>
 
@@ -194,8 +194,8 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
           <span className="text-brand grid size-12 place-items-center rounded-full bg-[#f1ebff]">
             <PartyPopper className="size-6" />
           </span>
-          <h1 className="font-display mt-5 text-[28px] font-bold">You&apos;re all set</h1>
-          <p className="mt-2 text-[15px] text-[#56565f]">
+          <h1 className="font-display mt-5 text-[22px] font-bold">You&apos;re all set</h1>
+          <p className="mt-2 text-[14px] text-[#5c5668]">
             {company.name} is now a Retrorift delivery partner. Orders assigned to you will appear
             in My deliveries.
           </p>
@@ -207,8 +207,8 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
         <form onSubmit={next} noValidate className="mt-5">
           {step === 0 && (
             <>
-              <h1 className="font-display text-[28px] font-bold">Welcome, {partner.name}</h1>
-              <p className="mt-1 text-[15px] text-[#56565f]">
+              <h1 className="font-display text-[22px] font-bold">Welcome, {partner.name}</h1>
+              <p className="mt-1 text-[14px] text-[#5c5668]">
                 You&apos;ve been invited to deliver orders for Retrorift. Create a password to get
                 started.
               </p>
@@ -247,8 +247,8 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
           )}
           {step === 1 && (
             <>
-              <h1 className="font-display text-[28px] font-bold">Your company</h1>
-              <p className="mt-1 text-[15px] text-[#56565f]">
+              <h1 className="font-display text-[22px] font-bold">Your company</h1>
+              <p className="mt-1 text-[14px] text-[#5c5668]">
                 The Retrorift team uses these to reach you about deliveries.
               </p>
               <div className="mt-6 grid gap-4 sm:grid-cols-2">
@@ -301,8 +301,8 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
           )}
           {step === 2 && (
             <>
-              <h1 className="font-display text-[28px] font-bold">Set your delivery prices</h1>
-              <p className="mt-1 text-[15px] text-[#56565f]">
+              <h1 className="font-display text-[22px] font-bold">Set your delivery prices</h1>
+              <p className="mt-1 text-[14px] text-[#5c5668]">
                 Retrorift adds your price to the customer&apos;s total at checkout, so enter what
                 you charge to deliver.
               </p>

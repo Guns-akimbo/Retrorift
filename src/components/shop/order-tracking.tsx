@@ -4,6 +4,7 @@ import Image from "@/components/ui/img";
 import Link from "next/link";
 import { Check, Copy, Home, MapPin, Package, PackageCheck, Truck } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { STAGES, findOrder, formatOrderDate, orderProgress, useOrders } from "@/store/orders";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { copyWithToast } from "@/lib/notify";
@@ -20,7 +21,7 @@ function CopyButton({ text, label }: { text: string; label: string }) {
       type="button"
       onClick={() => copyWithToast(text, label)}
       aria-label={`Copy ${label.toLowerCase()}`}
-      className="rounded-md p-1 text-[#9a9cab] transition-colors hover:bg-[#f2f0f6] hover:text-[#3f2b85]"
+      className="rounded-md p-1 text-[#9b95ab] transition-colors hover:bg-[#f4f0fb] hover:text-[#3f2b85]"
     >
       <Copy className="size-3.5" />
     </button>
@@ -105,9 +106,9 @@ export function OrderTracking({ code }: { code: string }) {
         <section aria-label="Order details" className="grid grid-cols-2 gap-3 md:grid-cols-4">
           {details.map((detail) => (
             <div key={detail.label} className="min-w-0 rounded-xl bg-white p-4">
-              <p className="text-xs text-[#9a9cab]">{detail.label}</p>
+              <p className="text-xs text-[#9b95ab]">{detail.label}</p>
               <div className="mt-1 flex items-center gap-1">
-                <p className="truncate text-[15px] font-medium">{detail.value}</p>
+                <p className="truncate text-[14px] font-medium">{detail.value}</p>
                 {detail.copy && detail.copyLabel && (
                   <CopyButton text={detail.copy} label={detail.copyLabel} />
                 )}
@@ -145,10 +146,10 @@ export function OrderTracking({ code }: { code: string }) {
                   >
                     <Icon className="size-5" />
                   </span>
-                  <span className={cn("mt-3 text-sm font-medium", !done && "text-[#9a9cab]")}>
+                  <span className={cn("mt-3 text-sm font-medium", !done && "text-[#9b95ab]")}>
                     {stage.label}
                   </span>
-                  <span className="mt-0.5 text-xs text-[#9a9cab]">
+                  <span className="mt-0.5 text-xs text-[#9b95ab]">
                     {done ? "" : "Est. "}
                     {formatOrderDate(stageDate(stage.afterHours))}
                   </span>
@@ -187,10 +188,10 @@ export function OrderTracking({ code }: { code: string }) {
                     )}
                   </span>
                   <div className="pt-1.5">
-                    <p className={cn("text-sm font-medium", !done && "text-[#9a9cab]")}>
+                    <p className={cn("text-sm font-medium", !done && "text-[#9b95ab]")}>
                       {stage.label}
                     </p>
-                    <p className="text-xs text-[#9a9cab]">
+                    <p className="text-xs text-[#9b95ab]">
                       {done ? "" : "Estimated "}
                       {formatOrderDate(stageDate(stage.afterHours))}
                     </p>
@@ -210,7 +211,7 @@ export function OrderTracking({ code }: { code: string }) {
 
             {/* Desktop table */}
             <table className="mt-4 hidden w-full text-left text-sm md:table">
-              <thead className="bg-[#f2f0f6] text-xs tracking-wide text-[#3f2b85] uppercase">
+              <thead className="bg-[#f4f0fb] text-xs tracking-wide text-[#3f2b85] uppercase">
                 <tr>
                   <th className="px-6 py-3 font-medium">Product</th>
                   <th className="px-4 py-3 font-medium">Size</th>
@@ -223,7 +224,7 @@ export function OrderTracking({ code }: { code: string }) {
                   <tr key={`${line.slug}-${line.colour}-${line.size}`}>
                     <td className="px-6 py-3">
                       <div className="flex items-center gap-4">
-                        <div className="relative h-16 w-[52px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+                        <div className="relative h-16 w-[52px] shrink-0 overflow-hidden rounded-lg bg-[#f4efe9]">
                           <Image
                             src={line.image}
                             alt={line.name}
@@ -239,7 +240,7 @@ export function OrderTracking({ code }: { code: string }) {
                           >
                             {line.name}
                           </Link>
-                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#56565f]">
+                          <p className="mt-0.5 flex items-center gap-1.5 text-xs text-[#5c5668]">
                             <span
                               className="size-3 rounded-full ring-1 ring-black/10"
                               style={{ backgroundColor: line.colourHex }}
@@ -252,7 +253,7 @@ export function OrderTracking({ code }: { code: string }) {
                     <td className="px-4">{line.size}</td>
                     <td className="px-4">{line.quantity}</td>
                     <td className="px-6 text-right font-medium">
-                      {formatNaira(line.price * line.quantity)}
+                      <Price ngn={line.price * line.quantity} />
                     </td>
                   </tr>
                 ))}
@@ -266,7 +267,7 @@ export function OrderTracking({ code }: { code: string }) {
                   key={`${line.slug}-${line.colour}-${line.size}`}
                   className="flex items-center gap-3 px-5 py-3"
                 >
-                  <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+                  <div className="relative h-[72px] w-[60px] shrink-0 overflow-hidden rounded-lg bg-[#f4efe9]">
                     <Image
                       src={line.image}
                       alt={line.name}
@@ -282,7 +283,7 @@ export function OrderTracking({ code }: { code: string }) {
                     >
                       {line.name}
                     </Link>
-                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#56565f]">
+                    <p className="mt-1 flex items-center gap-1.5 text-xs text-[#5c5668]">
                       <span
                         className="size-3 shrink-0 rounded-full ring-1 ring-black/10"
                         style={{ backgroundColor: line.colourHex }}
@@ -291,7 +292,7 @@ export function OrderTracking({ code }: { code: string }) {
                     </p>
                   </div>
                   <p className="shrink-0 text-sm font-medium">
-                    {formatNaira(line.price * line.quantity)}
+                    <Price ngn={line.price * line.quantity} />
                   </p>
                 </li>
               ))}
@@ -304,24 +305,30 @@ export function OrderTracking({ code }: { code: string }) {
               <h2 className="font-display text-lg font-bold text-[#3f2b85]">Payment summary</h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-[#56565f]">Subtotal</dt>
-                  <dd>{formatNaira(order.subtotal + (order.promo?.amount ?? 0))}</dd>
+                  <dt className="text-[#5c5668]">Subtotal</dt>
+                  <dd>
+                    <Price ngn={order.subtotal + (order.promo?.amount ?? 0)} />
+                  </dd>
                 </div>
                 {order.promo && (
                   <div className="flex justify-between text-green-700">
                     <dt>Discount ({order.promo.code})</dt>
-                    <dd>−{formatNaira(order.promo.amount)}</dd>
+                    <dd>
+                      −<Price ngn={order.promo.amount} />
+                    </dd>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <dt className="text-[#56565f]">Shipping</dt>
-                  <dd>{formatNaira(order.shipping)}</dd>
+                  <dt className="text-[#5c5668]">Shipping</dt>
+                  <dd>
+                    <Price ngn={order.shipping} />
+                  </dd>
                 </div>
               </dl>
               <div className="mt-4 flex items-baseline justify-between border-t border-[#f0eef5] pt-4">
                 <span className="font-medium">Total</span>
                 <span className="font-display text-2xl font-bold text-[#3f2b85]">
-                  {formatNaira(order.total)}
+                  <Price ngn={order.total} />
                 </span>
               </div>
             </section>
@@ -338,11 +345,11 @@ export function OrderTracking({ code }: { code: string }) {
                 <br />
                 {order.customer.city}, {order.customer.state}, {order.customer.country}
                 <br />
-                <span className="text-[#56565f]">{order.customer.phone}</span>
+                <span className="text-[#5c5668]">{order.customer.phone}</span>
               </address>
             </section>
 
-            <p className="px-1 text-xs text-[#9a9cab]">
+            <p className="px-1 text-xs text-[#9b95ab]">
               Questions about this order?{" "}
               <Link href="/contact-us" className="text-brand underline underline-offset-4">
                 Contact us

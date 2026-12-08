@@ -21,8 +21,8 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
           <div
             key={item.question}
             className={cn(
-              "rounded-lg border border-[#c9cbd4] transition-colors",
-              isOpen ? "bg-white" : "bg-[#d9dae0]",
+              "rounded-lg border border-[#cdc7d9] transition-colors",
+              isOpen ? "bg-white" : "bg-[#ddd7e6]",
             )}
           >
             <h3>
@@ -54,7 +54,7 @@ export function Accordion({ items }: { items: AccordionItem[] }) {
                   transition={{ duration: 0.3, ease: [0.22, 1, 0.36, 1] }}
                   className="overflow-hidden"
                 >
-                  <div className="max-w-[820px] px-5 pb-6 text-base leading-relaxed text-[#3a3a40] md:px-7">
+                  <div className="max-w-[820px] px-5 pb-6 text-base leading-relaxed text-[#3b3546] md:px-7">
                     {item.answer}
                   </div>
                 </motion.div>

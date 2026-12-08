@@ -26,11 +26,11 @@ export default function LimitedEditionPage() {
         <div className="relative mx-auto max-w-[1440px] md:aspect-[1440/722] md:max-h-[722px]">
           <Reveal className="relative z-10 px-4 pt-10 md:absolute md:top-[84px] md:left-[60px] md:p-0">
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.05] font-bold uppercase">
-              Our <span className="text-brand">Premium</span>
+              Our <span className="text-gradient">Premium</span>
               <br />
               Wears
             </h1>
-            <p className="mt-4 hidden max-w-[458px] text-[22px] leading-snug md:block">
+            <p className="mt-4 hidden max-w-[458px] text-[20px] leading-snug md:block">
               No basic fits. No playing safe. Just streetwear made for those who know how to show up
               and stand out.
             </p>

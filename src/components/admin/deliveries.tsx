@@ -50,19 +50,19 @@ export function Deliveries() {
                 "rounded-2xl border p-3 text-left transition-colors md:p-4",
                 tab === t.id
                   ? "border-brand bg-[#faf8ff]"
-                  : "border-[#ececef] bg-white hover:border-[#c9cbd4]",
+                  : "border-[#ede9f3] bg-white hover:border-[#cdc7d9]",
               )}
             >
-              <t.icon className={cn("size-5", tab === t.id ? "text-brand" : "text-[#9a9cab]")} />
+              <t.icon className={cn("size-5", tab === t.id ? "text-brand" : "text-[#9b95ab]")} />
               <p className="mt-2 text-2xl font-semibold tabular-nums">{count(t.id)}</p>
-              <p className="text-xs text-[#56565f] md:text-sm">{t.label}</p>
+              <p className="text-xs text-[#5c5668] md:text-sm">{t.label}</p>
             </button>
           ))}
         </div>
 
         <ul className="mt-5 space-y-3 md:max-w-[880px]">
           {list.length === 0 && (
-            <li className="rounded-2xl border border-dashed border-[#d9dae0] bg-white py-14 text-center text-sm text-[#56565f]">
+            <li className="rounded-2xl border border-dashed border-[#ddd7e6] bg-white py-14 text-center text-sm text-[#5c5668]">
               {TABS.find((t) => t.id === tab)?.empty}
             </li>
           )}
@@ -83,7 +83,7 @@ function DeliveryCard({ order }: { order: AdminOrder }) {
     month: "short",
   });
   return (
-    <li className="rounded-2xl border border-[#ececef] bg-white">
+    <li className="rounded-2xl border border-[#ede9f3] bg-white">
       <Link
         href={`/admin/deliveries/${order.orderNumber}`}
         className="flex items-start gap-3 p-4 md:p-5"
@@ -94,23 +94,23 @@ function DeliveryCard({ order }: { order: AdminOrder }) {
             <StatusPill status={order.status} />
           </div>
           <p className="mt-2 flex items-start gap-2 text-sm">
-            <MapPin className="mt-0.5 size-4 shrink-0 text-[#9a9cab]" />
+            <MapPin className="mt-0.5 size-4 shrink-0 text-[#9b95ab]" />
             <span>
               {order.customer.name} · {order.customer.address}, {order.customer.city},{" "}
               {order.customer.state}
             </span>
           </p>
-          <p className="mt-1.5 text-xs text-[#56565f]">
+          <p className="mt-1.5 text-xs text-[#5c5668]">
             {items} {items === 1 ? "item" : "items"} · {order.deliveryType} · Due {eta}
           </p>
         </div>
-        <ChevronRight className="mt-1 size-5 shrink-0 text-[#c9cbd4]" />
+        <ChevronRight className="mt-1 size-5 shrink-0 text-[#cdc7d9]" />
       </Link>
       {order.status !== "delivered" && (
-        <div className="flex border-t border-[#f1f1f4]">
+        <div className="flex border-t border-[#f3f0f7]">
           <a
             href={`tel:${order.customer.phone.replace(/\s/g, "")}`}
-            className="flex h-11 flex-1 items-center justify-center gap-2 text-sm text-[#3a3a40] hover:bg-[#fafafb]"
+            className="flex h-11 flex-1 items-center justify-center gap-2 text-sm text-[#3b3546] hover:bg-[#fbfafd]"
           >
             <Phone className="size-4" /> Call customer
           </a>
@@ -118,7 +118,7 @@ function DeliveryCard({ order }: { order: AdminOrder }) {
             href={`https://www.google.com/maps/search/?api=1&query=${encodeURIComponent(`${order.customer.address}, ${order.customer.city}, ${order.customer.state}`)}`}
             target="_blank"
             rel="noreferrer"
-            className="flex h-11 flex-1 items-center justify-center gap-2 border-l border-[#f1f1f4] text-sm text-[#3a3a40] hover:bg-[#fafafb]"
+            className="flex h-11 flex-1 items-center justify-center gap-2 border-l border-[#f3f0f7] text-sm text-[#3b3546] hover:bg-[#fbfafd]"
           >
             <MapPin className="size-4" /> Directions
           </a>

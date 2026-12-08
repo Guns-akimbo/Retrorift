@@ -73,11 +73,11 @@ export function LoginForm() {
 
   return (
     <>
-      <h1 className="font-display mt-10 text-[30px] font-bold">Welcome back</h1>
-      <p className="mt-1 text-[15px] text-[#56565f]">Sign in to the Retrorift back office.</p>
+      <h1 className="font-display mt-10 text-[28px] font-bold">Welcome back</h1>
+      <p className="mt-1 text-[14px] text-[#5c5668]">Sign in to the Retrorift back office.</p>
 
       <div className="mt-6 rounded-xl border border-dashed border-[#c3b0fa] bg-[#faf8ff] p-3">
-        <p className="text-xs text-[#56565f]">Prototype: choose who to sign in as</p>
+        <p className="text-xs text-[#5c5668]">Prototype: choose who to sign in as</p>
         <div
           role="radiogroup"
           aria-label="Sign in as"
@@ -98,7 +98,7 @@ export function LoginForm() {
                 "h-9 rounded-md text-sm transition-colors",
                 role === r
                   ? "bg-brand font-medium text-white"
-                  : "text-[#56565f] hover:bg-[#f6f6f8]",
+                  : "text-[#5c5668] hover:bg-[#f7f5fa]",
               )}
             >
               {r === "admin" ? "Admin" : "Delivery partner"}
@@ -109,7 +109,7 @@ export function LoginForm() {
 
       <form onSubmit={handleSubmit(onSubmit)} noValidate className="mt-6 space-y-5">
         <div>
-          <label htmlFor="login-email" className="text-sm font-medium text-[#3a3a40]">
+          <label htmlFor="login-email" className="text-sm font-medium text-[#3b3546]">
             Email
           </label>
           <input
@@ -128,7 +128,7 @@ export function LoginForm() {
         </div>
         <div>
           <div className="flex items-center justify-between">
-            <label htmlFor="login-password" className="text-sm font-medium text-[#3a3a40]">
+            <label htmlFor="login-password" className="text-sm font-medium text-[#3b3546]">
               Password
             </label>
             <Link href="/admin/forgot-password" className="text-brand text-sm hover:underline">
@@ -157,13 +157,13 @@ export function LoginForm() {
         <button
           type="submit"
           disabled={isSubmitting}
-          className="bg-brand flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[15px] font-medium text-white transition-colors hover:bg-[#6a3ee6] disabled:opacity-70"
+          className="bg-brand flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-medium text-white transition-colors hover:bg-[#6a3ee6] disabled:opacity-70"
         >
           {isSubmitting && <Loader2 className="size-4 animate-spin" />}
           Sign in
         </button>
       </form>
-      <p className="mt-6 text-center text-sm text-[#56565f]">
+      <p className="mt-6 text-center text-sm text-[#5c5668]">
         Delivery partner with an invite?{" "}
         <Link href="/admin/join" className="text-brand font-medium hover:underline">
           Set up your account

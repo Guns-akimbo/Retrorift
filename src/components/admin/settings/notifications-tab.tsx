@@ -34,7 +34,7 @@ export function NotificationsTab({ onDirtyChange }: TabProps) {
     <div className="flex items-start justify-between gap-4">
       <div>
         <p className="text-sm font-medium">{title}</p>
-        <p className="mt-0.5 text-xs text-[#56565f]">{body}</p>
+        <p className="mt-0.5 text-xs text-[#5c5668]">{body}</p>
       </div>
       <Toggle label={title} checked={checked} onChange={onChange} />
     </div>
@@ -56,7 +56,7 @@ export function NotificationsTab({ onDirtyChange }: TabProps) {
           checked: draft.notifyNewOrder,
           onChange: (v) => set({ notifyNewOrder: v }),
         })}
-        <div className="border-t border-[#f1f1f4] pt-4">
+        <div className="border-t border-[#f3f0f7] pt-4">
           {row({
             title: "Low stock",
             body: "A daily email listing products running low.",

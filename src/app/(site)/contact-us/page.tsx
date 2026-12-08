@@ -29,7 +29,7 @@ function InfoCard({
       </span>
       <div>
         <p className="text-brand text-sm">{label}</p>
-        <div className="mt-1 text-lg leading-snug text-[#2c1a6b] md:text-[22px]">{children}</div>
+        <div className="mt-1 text-lg leading-snug text-[#2c1a6b] md:text-[20px]">{children}</div>
       </div>
     </div>
   );

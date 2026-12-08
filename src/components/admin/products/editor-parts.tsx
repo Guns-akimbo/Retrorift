@@ -19,10 +19,10 @@ export function Section({
   return (
     <section
       id={id}
-      className="scroll-mt-24 rounded-2xl border border-[#ececef] bg-white p-5 md:p-6"
+      className="scroll-mt-24 rounded-2xl border border-[#ede9f3] bg-white p-5 md:p-6"
     >
       <h2 className="text-base font-medium">{title}</h2>
-      {description && <p className="mt-0.5 text-sm text-[#56565f]">{description}</p>}
+      {description && <p className="mt-0.5 text-sm text-[#5c5668]">{description}</p>}
       <div className="mt-4">{children}</div>
     </section>
   );
@@ -45,14 +45,14 @@ export function EditorTop({
     <div className="px-4 pt-6 md:px-8 md:pt-8">
       <Link
         href={back}
-        className="inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+        className="inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
       >
         <ArrowLeft className="size-4" /> {backLabel}
       </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-display truncate text-[24px] font-bold md:text-[30px]">{title}</h1>
-          {subtitle && <p className="mt-1 text-sm text-[#56565f]">{subtitle}</p>}
+          <h1 className="font-display truncate text-[22px] font-bold md:text-[28px]">{title}</h1>
+          {subtitle && <p className="mt-1 text-sm text-[#5c5668]">{subtitle}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}
       </div>
@@ -73,13 +73,13 @@ export function NotFound({
     <AdminBody>
       <Link
         href={back}
-        className="inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+        className="inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
       >
         <ArrowLeft className="size-4" /> {backLabel}
       </Link>
       <div className="mt-16 text-center">
         <p className="text-lg font-medium">We couldn&apos;t find that {noun}.</p>
-        <p className="mt-1 text-sm text-[#56565f]">It may have been deleted.</p>
+        <p className="mt-1 text-sm text-[#5c5668]">It may have been deleted.</p>
       </div>
     </AdminBody>
   );

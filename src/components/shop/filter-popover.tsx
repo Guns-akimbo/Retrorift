@@ -61,8 +61,8 @@ export function FilterPopover({
           className={cn(
             "grid size-10 place-items-center rounded-full border transition-colors",
             open
-              ? "border-[#121214] bg-[#121214] text-white"
-              : "border-[#d9dae0] bg-white hover:border-[#121214]",
+              ? "border-[#16121f] bg-[#16121f] text-white"
+              : "border-[#ddd7e6] bg-white hover:border-[#16121f]",
           )}
         >
           <ArrowUpDown className="size-4" />
@@ -76,13 +76,13 @@ export function FilterPopover({
           className={cn(
             "flex h-10 items-center gap-1.5 rounded-full border px-3 text-sm whitespace-nowrap transition-colors sm:gap-2 sm:px-4",
             active || open
-              ? "border-[#121214] bg-[#121214] text-white"
-              : "border-[#d9dae0] bg-white hover:border-[#121214]",
+              ? "border-[#16121f] bg-[#16121f] text-white"
+              : "border-[#ddd7e6] bg-white hover:border-[#16121f]",
           )}
         >
           {valueLabel ? (
             <>
-              <span className={cn(open ? "text-white/70" : "text-[#9a9cab]")}>{label}:</span>
+              <span className={cn(open ? "text-white/70" : "text-[#9b95ab]")}>{label}:</span>
               {valueLabel}
             </>
           ) : (
@@ -110,7 +110,7 @@ export function FilterPopover({
             exit={{ opacity: 0, y: -6, scale: 0.98 }}
             transition={{ duration: 0.15 }}
             className={cn(
-              "absolute top-full z-30 mt-2 min-w-[220px] rounded-2xl border border-[#ececef] bg-white p-2 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]",
+              "absolute top-full z-30 mt-2 min-w-[220px] rounded-2xl border border-[#ede9f3] bg-white p-2 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]",
               // "right" only from tablet up: on phones the pill wraps to the left edge
               compact
                 ? "right-0"
@@ -134,13 +134,13 @@ export function FilterPopover({
                     onToggle(option.id);
                     if (!multiple) setOpen(false);
                   }}
-                  className="flex w-full items-center justify-between gap-6 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-[#f2f0f6]"
+                  className="flex w-full items-center justify-between gap-6 rounded-xl px-3 py-2.5 text-left text-sm hover:bg-[#f4f0fb]"
                 >
                   {option.label}
                   <span
                     className={cn(
                       "grid size-5 shrink-0 place-items-center rounded-full border transition-colors",
-                      on ? "border-brand bg-brand text-white" : "border-[#d9dae0]",
+                      on ? "border-brand bg-brand text-white" : "border-[#ddd7e6]",
                     )}
                   >
                     {on && <Check className="size-3" strokeWidth={3} />}

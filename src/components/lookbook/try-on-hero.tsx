@@ -65,7 +65,7 @@ export function TryOnHero() {
       <div className="relative mx-auto h-[500px] max-w-[1440px] sm:h-[640px] md:h-[630px]">
         <div className="relative z-20 px-4 pt-8 md:absolute md:top-[71px] md:left-[81px] md:max-w-[434px] md:p-0">
           <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight font-bold">
-            <span className="text-brand">Shop</span> the style
+            <span className="text-gradient">Shop</span> the style
           </h1>
           {/* CONFIRM: the Figma sentence stops at "and find"; the ending is a placeholder */}
           <p className="mt-1 hidden text-xl leading-snug md:block">
@@ -163,7 +163,7 @@ export function TryOnHero() {
               type="button"
               onClick={() => userGo(active - 1, -1)}
               aria-label="Previous colour"
-              className="grid size-8 place-items-center rounded-full hover:bg-[#f2f0f6]"
+              className="grid size-8 place-items-center rounded-full hover:bg-[#f4f0fb]"
             >
               <ChevronLeft className="size-4" />
             </button>
@@ -176,7 +176,7 @@ export function TryOnHero() {
                 onClick={() => userGo(i, i >= active ? 1 : -1)}
                 className={cn(
                   "grid size-7 place-items-center rounded-full border-2 transition",
-                  i === active ? "border-[#121214]" : "border-transparent hover:border-[#c9cbd4]",
+                  i === active ? "border-[#16121f]" : "border-transparent hover:border-[#cdc7d9]",
                 )}
               >
                 <span
@@ -189,7 +189,7 @@ export function TryOnHero() {
               type="button"
               onClick={() => userGo(active + 1, 1)}
               aria-label="Next colour"
-              className="grid size-8 place-items-center rounded-full hover:bg-[#f2f0f6]"
+              className="grid size-8 place-items-center rounded-full hover:bg-[#f4f0fb]"
             >
               <ChevronRight className="size-4" />
             </button>
@@ -197,7 +197,7 @@ export function TryOnHero() {
               type="button"
               onClick={() => setPlaying((p) => !p)}
               aria-label={playing ? "Pause the slider" : "Play the slider"}
-              className="grid size-8 place-items-center rounded-full hover:bg-[#f2f0f6]"
+              className="grid size-8 place-items-center rounded-full hover:bg-[#f4f0fb]"
             >
               {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}
             </button>

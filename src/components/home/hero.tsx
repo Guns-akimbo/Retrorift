@@ -17,7 +17,7 @@ export function Hero() {
 
   const headline = (
     <>
-      <span className="text-brand">Dress</span> like you
+      <span className="text-gradient">Dress</span> like you
       <br />
       mean it.
     </>

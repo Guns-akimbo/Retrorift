@@ -91,7 +91,7 @@ export function PartnersList() {
             </p>
             <Link
               href={`/admin/partners/${closures[0].id}`}
-              className="flex h-9 shrink-0 items-center gap-1.5 self-start rounded-lg bg-[#121214] px-3 text-sm text-white sm:self-auto"
+              className="flex h-9 shrink-0 items-center gap-1.5 self-start rounded-lg bg-[#16121f] px-3 text-sm text-white sm:self-auto"
             >
               Review request <ArrowRight className="size-4" />
             </Link>
@@ -102,10 +102,10 @@ export function PartnersList() {
           {DELIVERY_TYPES.map((t) => {
             const name = nameOf(settings.defaultPartner[t.id]);
             return (
-              <div key={t.id} className="rounded-2xl border border-[#ececef] bg-white p-4">
+              <div key={t.id} className="rounded-2xl border border-[#ede9f3] bg-white p-4">
                 <div className="flex items-start justify-between gap-3">
                   <div className="min-w-0">
-                    <p className="text-xs text-[#9a9cab]">Default for {t.label.toLowerCase()}</p>
+                    <p className="text-xs text-[#9b95ab]">Default for {t.label.toLowerCase()}</p>
                     <p className={cn("mt-1 truncate font-medium", !name && "text-[#c58a00]")}>
                       {name ?? "Not set"}
                     </p>
@@ -141,7 +141,7 @@ export function PartnersList() {
               aria-label="Filter by status"
               value={filter}
               onChange={(e) => setFilter(e.target.value as PartnerState | "all")}
-              className="rounded-xl border-[#e4e5ea] text-sm"
+              className="rounded-xl border-[#e7e2ef] text-sm"
             >
               {FILTERS.map((f) => (
                 <option key={f.id} value={f.id}>
@@ -168,9 +168,9 @@ export function PartnersList() {
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#ececef] bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#ede9f3] bg-white">
               <table className="hidden w-full text-left text-sm lg:table">
-                <thead className="bg-[#fafafb] text-xs text-[#9a9cab]">
+                <thead className="bg-[#fbfafd] text-xs text-[#9b95ab]">
                   <tr>
                     <th className="px-5 py-3 font-medium">Partner</th>
                     <th className="px-3 py-3 font-medium">Coverage</th>
@@ -186,7 +186,7 @@ export function PartnersList() {
                     <tr
                       key={p.id}
                       onClick={() => router.push(`/admin/partners/${p.id}`)}
-                      className="group cursor-pointer border-t border-[#f1f1f4] hover:bg-[#fafafb]"
+                      className="group cursor-pointer border-t border-[#f3f0f7] hover:bg-[#fbfafd]"
                     >
                       <td className="px-5 py-3.5">
                         <div className="flex items-center gap-3">
@@ -199,7 +199,7 @@ export function PartnersList() {
                             >
                               {p.name}
                             </Link>
-                            <p className="truncate text-xs text-[#9a9cab]">
+                            <p className="truncate text-xs text-[#9b95ab]">
                               {p.contactName} · {p.email}
                             </p>
                           </div>
@@ -225,13 +225,13 @@ export function PartnersList() {
                         />
                       </td>
                       <td className="pr-4">
-                        <ChevronRight className="size-4 text-[#c9cbd4] group-hover:text-[#121214]" />
+                        <ChevronRight className="size-4 text-[#cdc7d9] group-hover:text-[#16121f]" />
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
-              <ul className="divide-y divide-[#f1f1f4] lg:hidden">
+              <ul className="divide-y divide-[#f3f0f7] lg:hidden">
                 {results.map((p) => (
                   <li key={p.id} className="flex items-center gap-3 px-4 py-3.5">
                     <Link
@@ -241,7 +241,7 @@ export function PartnersList() {
                       <Avatar name={p.name} />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium">{p.name}</p>
-                        <p className="truncate text-xs text-[#56565f]">
+                        <p className="truncate text-xs text-[#5c5668]">
                           {p.coverage.join(" · ")} · {live(p.id)} live
                         </p>
                         <div className="mt-1.5">

@@ -7,6 +7,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Plus } from "lucide-react";
 import { CATEGORIES, SIZES, formatNaira, isSoldOut, type Product, type Size } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { POLICY } from "@/data/site";
 import { useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
@@ -73,7 +74,7 @@ export function ProductDetail({ product }: { product: Product }) {
     <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-4 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
       {/* Gallery: thumbnails down the side on desktop, under the photo on phones */}
       <div className="flex flex-col gap-3 lg:flex-row-reverse">
-        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f2f0ee] lg:max-h-[calc(100vh-140px)]">
+        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={mainImage}
@@ -114,7 +115,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 }}
                 className={cn(
                   "relative aspect-[4/5] overflow-hidden bg-[#ececee] ring-offset-2 transition",
-                  image === mainImage ? "ring-2 ring-[#121214]" : "opacity-80 hover:opacity-100",
+                  image === mainImage ? "ring-2 ring-[#16121f]" : "opacity-80 hover:opacity-100",
                 )}
               >
                 <Image
@@ -132,24 +133,24 @@ export function ProductDetail({ product }: { product: Product }) {
 
       {/* Details: stays in view beside the photo */}
       <div className="lg:sticky lg:top-[110px] lg:self-start">
-        <p className="text-sm text-[#56565f]">
+        <p className="text-sm text-[#5c5668]">
           {CATEGORIES.find((c) => c.id === product.category)?.label}
         </p>
-        <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3a3a40] uppercase">
+        <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3b3546] uppercase">
           {product.name}
         </h1>
-        <p className="mt-1.5 flex items-center gap-3 text-xl text-[#3a3a40]">
-          {formatNaira(product.price)}
+        <p className="mt-1.5 flex items-center gap-3 text-xl text-[#3b3546]">
+          <Price ngn={product.price} />
           {soldOut && (
-            <span className="rounded-full bg-[#121214] px-2.5 py-0.5 text-xs font-medium text-white">
+            <span className="rounded-full bg-[#16121f] px-2.5 py-0.5 text-xs font-medium text-white">
               Sold out
             </span>
           )}
         </p>
 
         <fieldset className="mt-6">
-          <legend className="text-sm text-[#56565f]">
-            Colour <span className="text-[#9a9cab]">— {colour.name}</span>
+          <legend className="text-sm text-[#5c5668]">
+            Colour <span className="text-[#9b95ab]">— {colour.name}</span>
           </legend>
           <div className="mt-2 flex gap-2">
             {product.colours.map((option) => (
@@ -165,8 +166,8 @@ export function ProductDetail({ product }: { product: Product }) {
                 className={cn(
                   "grid size-9 place-items-center rounded-full border transition",
                   option.name === colour.name
-                    ? "border-[#121214]"
-                    : "border-transparent hover:border-[#c9cbd4]",
+                    ? "border-[#16121f]"
+                    : "border-transparent hover:border-[#cdc7d9]",
                 )}
               >
                 <span
@@ -179,7 +180,7 @@ export function ProductDetail({ product }: { product: Product }) {
         </fieldset>
 
         <fieldset id="size-picker" className="mt-5">
-          <legend className="text-sm text-[#56565f]">Size</legend>
+          <legend className="text-sm text-[#5c5668]">Size</legend>
           <div className="mt-2 grid grid-cols-5 gap-2">
             {SIZES.map((option) => {
               const available = product.inStock.includes(option);
@@ -198,9 +199,9 @@ export function ProductDetail({ product }: { product: Product }) {
                   className={cn(
                     "flex h-10 items-center justify-center rounded-lg border text-sm transition",
                     available
-                      ? "border-[#c9cbd4] hover:border-[#121214]"
-                      : "cursor-not-allowed border-[#e4e5ea] text-[#c9cbd4] line-through",
-                    selected && "border-[#121214] bg-[#121214] text-white",
+                      ? "border-[#cdc7d9] hover:border-[#16121f]"
+                      : "cursor-not-allowed border-[#e7e2ef] text-[#cdc7d9] line-through",
+                    selected && "border-[#16121f] bg-[#16121f] text-white",
                   )}
                 >
                   {option}
@@ -231,12 +232,12 @@ export function ProductDetail({ product }: { product: Product }) {
               <QuantityStepper
                 value={quantity}
                 onChange={setQuantity}
-                className="h-11 w-[92px] shrink-0 rounded-lg border-[#c9cbd4] px-0 text-sm"
+                className="h-11 w-[92px] shrink-0 rounded-lg border-[#cdc7d9] px-0 text-sm"
               />
               <button
                 type="button"
                 onClick={addToBag}
-                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#121214] text-sm font-medium transition-colors hover:bg-[#121214] hover:text-white"
+                className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#16121f] text-sm font-medium transition-colors hover:bg-[#16121f] hover:text-white"
               >
                 Add to cart <Plus className="size-4" />
               </button>
@@ -255,7 +256,7 @@ export function ProductDetail({ product }: { product: Product }) {
           <div
             role="tablist"
             aria-label="Product information"
-            className="flex gap-6 border-b border-[#e4e5ea] text-sm"
+            className="flex gap-6 border-b border-[#e7e2ef] text-sm"
           >
             {TABS.map((name) => (
               <button
@@ -265,17 +266,17 @@ export function ProductDetail({ product }: { product: Product }) {
                 aria-selected={tab === name}
                 onClick={() => setTab(name)}
                 className={cn(
-                  "-mb-px border-b-2 pb-2 text-left text-[#56565f] transition-colors",
+                  "-mb-px border-b-2 pb-2 text-left text-[#5c5668] transition-colors",
                   tab === name
-                    ? "border-[#121214] text-[#121214]"
-                    : "border-transparent hover:text-[#121214]",
+                    ? "border-[#16121f] text-[#16121f]"
+                    : "border-transparent hover:text-[#16121f]",
                 )}
               >
                 {name}
               </button>
             ))}
           </div>
-          <div role="tabpanel" className="pt-5 text-base leading-relaxed text-[#3a3a40]">
+          <div role="tabpanel" className="pt-5 text-base leading-relaxed text-[#3b3546]">
             {tab === "Product Details" && (
               <>
                 <p>{product.description}</p>
@@ -306,7 +307,7 @@ export function ProductDetail({ product }: { product: Product }) {
                   </thead>
                   <tbody>
                     {SIZE_GUIDE.map((row) => (
-                      <tr key={row.size} className="border-b border-[#e4e5ea]">
+                      <tr key={row.size} className="border-b border-[#e7e2ef]">
                         <td className="px-3 py-2 font-medium">{row.size}</td>
                         <td className="px-3 py-2">{row.chest}</td>
                         <td className="px-3 py-2">{row.waist}</td>

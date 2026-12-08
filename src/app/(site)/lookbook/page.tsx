@@ -67,10 +67,10 @@ export default function LookbookPage() {
               id="styles-title"
               className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold uppercase"
             >
-              One piece. <span className="text-brand">Three styles.</span>
+              One piece. <span className="text-gradient">Three styles.</span>
             </h2>
             <p className="mt-1 text-lg md:text-xl">One sweatshirt, three different moods.</p>
-            <p className="mt-2 max-w-[640px] text-sm text-[#3a3a40]">
+            <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">
               From laid-back everyday comfort to sporty streetwear and effortless smart casual,
               there&apos;s more than one way to make your favourite sweatshirt work.
             </p>

@@ -9,7 +9,7 @@ export function ErrorState({ reset, homeHref = "/" }: { reset: () => void; homeH
     <div role="alert" className="grid min-h-[60vh] place-items-center px-4 py-16 text-center">
       <div className="max-w-[440px]">
         <p className="font-display text-2xl font-bold md:text-3xl">Something went wrong</p>
-        <p className="mt-2 text-[#56565f]">
+        <p className="mt-2 text-[#5c5668]">
           This page didn&apos;t load properly. Try again, and if it keeps happening, come back in a
           few minutes.
         </p>
@@ -23,7 +23,7 @@ export function ErrorState({ reset, homeHref = "/" }: { reset: () => void; homeH
           </button>
           <Link
             href={homeHref}
-            className="inline-flex h-11 items-center justify-center rounded-lg border border-[#121214] px-6"
+            className="inline-flex h-11 items-center justify-center rounded-lg border border-[#16121f] px-6"
           >
             Go home
           </Link>

@@ -24,9 +24,9 @@ export function BackLink({ href, label }: { href: string; label: string }) {
             router.back();
           }
         }}
-        className="group inline-flex items-center gap-2 text-sm text-[#56565f] transition-colors hover:text-[#121214]"
+        className="group inline-flex items-center gap-2 text-sm text-[#5c5668] transition-colors hover:text-[#16121f]"
       >
-        <span className="grid size-8 place-items-center rounded-full bg-[#f2f0f6] transition-colors group-hover:bg-[#e5dcfd]">
+        <span className="grid size-8 place-items-center rounded-full bg-[#f4f0fb] transition-colors group-hover:bg-[#e5dcfd]">
           <ArrowLeft className="size-4" />
         </span>
         {label}

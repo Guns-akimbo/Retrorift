@@ -26,7 +26,7 @@ export function ShopFallback({
           {products.length} {products.length === 1 ? "product" : "products"}
         </p>
       </div>
-      <div className="mt-3 h-[61px] border-b border-[#ececef] sm:mt-4" />
+      <div className="mt-3 h-[61px] border-b border-[#ede9f3] sm:mt-4" />
       <div className="mt-6 grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3 md:gap-x-3 lg:grid-cols-4">
         {first.map((product) => (
           <ProductCard key={product.slug} product={product} />
@@ -35,7 +35,7 @@ export function ShopFallback({
       {products.length > first.length && (
         <nav aria-label="More products" className="mt-10 flex flex-wrap gap-x-4 gap-y-2 text-sm">
           {products.slice(first.length).map((p) => (
-            <Link key={p.slug} href={`/product/${p.slug}`} className="text-[#56565f] underline">
+            <Link key={p.slug} href={`/product/${p.slug}`} className="text-[#5c5668] underline">
               {p.name}
             </Link>
           ))}

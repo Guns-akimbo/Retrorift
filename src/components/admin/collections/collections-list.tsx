@@ -74,7 +74,7 @@ export function CollectionsList() {
               return (
                 <li
                   key={c.id}
-                  className="group relative overflow-hidden rounded-2xl border border-[#ececef] bg-white transition-shadow hover:shadow-[0_12px_32px_-16px_rgba(18,18,20,0.25)]"
+                  className="group relative overflow-hidden rounded-2xl border border-[#ede9f3] bg-white transition-shadow hover:shadow-[0_12px_32px_-16px_rgba(18,18,20,0.25)]"
                 >
                   <Link href={`/admin/collections/${c.id}`} className="block">
                     <div className="relative aspect-[16/9] bg-[#f1ebff]">
@@ -96,7 +96,7 @@ export function CollectionsList() {
                     </div>
                     <div className="p-4 pr-14">
                       <h2 className="truncate text-base font-medium">{c.label}</h2>
-                      <p className="mt-0.5 line-clamp-2 min-h-10 text-sm text-[#56565f]">
+                      <p className="mt-0.5 line-clamp-2 min-h-10 text-sm text-[#5c5668]">
                         {c.blurb || "No description"}
                       </p>
                       <div className="mt-3 flex items-center gap-3">
@@ -104,7 +104,7 @@ export function CollectionsList() {
                           {products.slice(0, 4).map((p) => (
                             <span
                               key={p.slug}
-                              className="relative size-8 overflow-hidden rounded-full bg-[#f6f6f8] ring-2 ring-white"
+                              className="relative size-8 overflow-hidden rounded-full bg-[#f7f5fa] ring-2 ring-white"
                             >
                               {p.images[0] && (
                                 <Image
@@ -119,7 +119,7 @@ export function CollectionsList() {
                             </span>
                           ))}
                         </div>
-                        <span className="text-xs text-[#56565f]">
+                        <span className="text-xs text-[#5c5668]">
                           {products.length} {products.length === 1 ? "product" : "products"}
                         </span>
                       </div>
@@ -130,7 +130,7 @@ export function CollectionsList() {
                     onClick={() => setDeleting(c)}
                     aria-label={`Delete ${c.label}`}
                     title="Delete collection"
-                    className="absolute right-3 bottom-4 grid size-9 place-items-center rounded-lg text-[#9a9cab] hover:bg-[#fdecec] hover:text-red-600"
+                    className="absolute right-3 bottom-4 grid size-9 place-items-center rounded-lg text-[#9b95ab] hover:bg-[#fdecec] hover:text-red-600"
                   >
                     <Trash2 className="size-4" />
                   </button>

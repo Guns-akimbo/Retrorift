@@ -1,6 +1,7 @@
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { formatNaira } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import type { WholesaleProduct } from "@/data/wholesale";
 
 // Wholesale tile from the Figma design: photo, name, "MOQ - 10 pieces", price per piece, Place Order.
@@ -8,7 +9,7 @@ export function WholesaleCard({ product }: { product: WholesaleProduct }) {
   const href = `/wholesale/${product.slug}`;
   return (
     <article className="group flex h-full flex-col">
-      <Link href={href} className="relative block aspect-[262/322] overflow-hidden bg-[#f2f0ee]">
+      <Link href={href} className="relative block aspect-[262/322] overflow-hidden bg-[#f4efe9]">
         <Image
           src={product.designs[0].image}
           alt={product.name}
@@ -22,13 +23,13 @@ export function WholesaleCard({ product }: { product: WholesaleProduct }) {
           </span>
         )}
       </Link>
-      <Link href={href} className="mt-3 line-clamp-1 text-[15px] text-[#56565f]">
+      <Link href={href} className="mt-3 line-clamp-1 text-[14px] text-[#5c5668]">
         {product.name}
       </Link>
       <div className="mt-1 flex items-center justify-between gap-2">
         <p className="text-base whitespace-nowrap sm:text-lg">
-          {formatNaira(product.pricePerPiece)}
-          <span className="text-xs text-[#9a9cab] sm:text-sm">/piece</span>
+          <Price ngn={product.pricePerPiece} />
+          <span className="text-xs text-[#9b95ab] sm:text-sm">/piece</span>
         </p>
         <span className="bg-lilac shrink-0 rounded-full px-2 py-0.5 text-[11px] whitespace-nowrap text-[#3f2b85]">
           MOQ {product.moq}
@@ -37,7 +38,7 @@ export function WholesaleCard({ product }: { product: WholesaleProduct }) {
       <div className="min-h-3 flex-1" />
       <Link
         href={href}
-        className="flex h-10 items-center justify-center rounded-lg border border-[#121214] text-sm transition-colors hover:bg-[#121214] hover:text-white"
+        className="flex h-10 items-center justify-center rounded-lg border border-[#16121f] text-sm transition-colors hover:bg-[#16121f] hover:text-white"
       >
         Place Order
       </Link>

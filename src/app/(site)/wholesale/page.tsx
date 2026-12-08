@@ -34,7 +34,7 @@ export default function WholesalePage() {
         <div className="mx-auto grid max-w-[1440px] items-center md:grid-cols-[1fr_1.15fr]">
           <Reveal className="relative z-10 px-4 pt-10 pb-4 md:py-16 md:pl-[90px]">
             <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.875rem)] leading-[1.1] font-bold">
-              The collections you love, now <span className="text-brand">wholesale</span>
+              The collections you love, now <span className="text-gradient">wholesale</span>
             </h1>
             <p className="mt-4 hidden max-w-[440px] text-lg leading-snug md:block">
               Explore our wholesale collection and access a wide range of fashion styles at
@@ -61,7 +61,7 @@ export default function WholesalePage() {
         </div>
       </section>
 
-      <div className="border-b border-[#ececef]">
+      <div className="border-b border-[#ede9f3]">
         <ul className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 md:grid-cols-4 md:px-[60px]">
           {perks.map((perk) => (
             <li key={perk.title} className="flex items-center gap-3">
@@ -70,7 +70,7 @@ export default function WholesalePage() {
               </span>
               <div>
                 <p className="text-sm font-medium">{perk.title}</p>
-                <p className="text-xs text-[#56565f]">{perk.text}</p>
+                <p className="text-xs text-[#5c5668]">{perk.text}</p>
               </div>
             </li>
           ))}
@@ -79,7 +79,7 @@ export default function WholesalePage() {
 
       <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-28 md:px-[60px] md:pt-14">
         <WholesaleBrowser />
-        <p className="mt-16 text-center text-sm text-[#56565f]">
+        <p className="mt-16 text-center text-sm text-[#5c5668]">
           Prices are per piece and drop automatically at {TIERS[1].min} and {TIERS[2].min} pieces
           per product. Buying for a large store? Contact us for custom terms.
         </p>

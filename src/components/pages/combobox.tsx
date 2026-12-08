@@ -105,7 +105,7 @@ export function Combobox({
     <div ref={wrapper} className="relative">
       <div className="relative">
         {open && (
-          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#9a9cab]" />
+          <Search className="pointer-events-none absolute top-1/2 left-4 size-4 -translate-y-1/2 text-[#9b95ab]" />
         )}
         <input
           ref={input}
@@ -153,10 +153,10 @@ export function Combobox({
             animate={{ opacity: 1, y: 0 }}
             exit={{ opacity: 0, y: -4 }}
             transition={{ duration: 0.12 }}
-            className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-[#ececef] bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]"
+            className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-[#ede9f3] bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]"
           >
             {filtered.length === 0 ? (
-              <li className="px-3 py-2.5 text-sm text-[#9a9cab]">No match for “{query}”</li>
+              <li className="px-3 py-2.5 text-sm text-[#9b95ab]">No match for “{query}”</li>
             ) : (
               filtered.map((option, i) => (
                 <li
@@ -169,8 +169,8 @@ export function Combobox({
                   onClick={() => pick(option)}
                   onMouseEnter={() => setActive(i)}
                   className={cn(
-                    "flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[15px]",
-                    i === active && "bg-[#f2f0f6]",
+                    "flex cursor-pointer items-center justify-between rounded-lg px-3 py-2.5 text-[14px]",
+                    i === active && "bg-[#f4f0fb]",
                     option === value && "font-medium text-[#3f2b85]",
                   )}
                 >

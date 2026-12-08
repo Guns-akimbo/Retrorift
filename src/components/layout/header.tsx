@@ -6,6 +6,7 @@ import { usePathname } from "next/navigation";
 import { useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ChevronDown, Menu, Search, ShoppingBag } from "lucide-react";
+import { CurrencySwitcher } from "@/components/layout/currency-switcher";
 import { CATEGORIES, COLLECTIONS } from "@/data/catalog";
 import { bagCount, useBag } from "@/store/bag";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -73,7 +74,7 @@ function ShopMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
           animate={{ opacity: 1, y: 0 }}
           exit={{ opacity: 0, y: -8 }}
           transition={{ duration: 0.18 }}
-          className="absolute inset-x-0 top-full hidden border-t border-[#ececef] bg-white shadow-[0_24px_40px_-24px_rgba(18,18,20,0.25)] lg:block"
+          className="absolute inset-x-0 top-full hidden border-t border-[#ede9f3] bg-white shadow-[0_24px_40px_-24px_rgba(18,18,20,0.25)] lg:block"
         >
           <div className="mx-auto flex max-w-[1440px] justify-between gap-10 p-10">
             <div className="flex gap-[clamp(3rem,10vw,193px)]">
@@ -209,13 +210,14 @@ export function Header() {
           </nav>
 
           <div className="flex items-center gap-1 md:gap-3">
+            <CurrencySwitcher className="hidden md:block" />
             <button type="button" aria-label="Search" className="p-2">
               <Search className="size-5 md:size-6" strokeWidth={1.5} />
             </button>
             <BagButton />
             <Link
               href="/track-order"
-              className="hover:text-brand hidden text-base text-[#56565f] uppercase transition-colors md:inline"
+              className="hover:text-brand hidden text-base text-[#5c5668] uppercase transition-colors md:inline"
             >
               Track order
             </Link>

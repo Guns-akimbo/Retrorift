@@ -66,11 +66,11 @@ export function DeliveryTab({ onDirtyChange }: TabProps) {
             </Field>
           ))}
         </div>
-        <div className="rounded-xl border border-[#ececef] p-4">
+        <div className="rounded-xl border border-[#ede9f3] p-4">
           <div className="flex items-start justify-between gap-4">
             <div>
               <p className="text-sm font-medium">Free delivery over a set amount</p>
-              <p className="mt-0.5 text-xs text-[#56565f]">
+              <p className="mt-0.5 text-xs text-[#5c5668]">
                 Orders above the threshold ship free within Nigeria.
               </p>
             </div>
@@ -92,7 +92,7 @@ export function DeliveryTab({ onDirtyChange }: TabProps) {
             </Field>
           )}
         </div>
-        <p className="flex items-start gap-2 rounded-xl bg-[#f6f2ff] p-3 text-sm text-[#3a3a40]">
+        <p className="flex items-start gap-2 rounded-xl bg-[#f6f2ff] p-3 text-sm text-[#3b3546]">
           <Info className="text-brand mt-0.5 size-4 shrink-0" />
           <span>
             At checkout the fee appears once the customer picks their state. Example: a{" "}
@@ -107,7 +107,7 @@ export function DeliveryTab({ onDirtyChange }: TabProps) {
         description="New paid orders are offered to this partner first. You can still change it on any order."
       >
         {usable.length === 0 ? (
-          <p className="text-sm text-[#56565f]">
+          <p className="text-sm text-[#5c5668]">
             No active partners yet.{" "}
             <Link href="/admin/partners" className="text-brand font-medium hover:underline">
               Invite one

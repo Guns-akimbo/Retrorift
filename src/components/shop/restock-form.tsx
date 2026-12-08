@@ -37,13 +37,13 @@ export function RestockForm({ slug, name }: { slug: string; name: string }) {
         <BellRing className="text-brand size-4" /> Sold out in every size
       </p>
       {hydrated && saved ? (
-        <p className="mt-2 flex items-start gap-2 text-sm text-[#3a3a40]">
+        <p className="mt-2 flex items-start gap-2 text-sm text-[#3b3546]">
           <Check className="mt-0.5 size-4 shrink-0 text-green-700" />
           We&apos;ll email {saved.email} as soon as it&apos;s back.
         </p>
       ) : (
         <form onSubmit={submit} noValidate className="mt-3">
-          <p className="text-sm text-[#56565f]">
+          <p className="text-sm text-[#5c5668]">
             Leave your email and we&apos;ll tell you when it&apos;s back.
           </p>
           <div className="mt-3 flex gap-2">
@@ -60,7 +60,7 @@ export function RestockForm({ slug, name }: { slug: string; name: string }) {
               aria-invalid={!!error}
               aria-describedby={error ? "restock-error" : undefined}
               className={cn(
-                "focus:border-brand focus:ring-brand/15 h-11 min-w-0 flex-1 rounded-lg border border-[#c9cbd4] bg-white px-3 text-sm transition-shadow placeholder:text-[#b3b5c2] focus:ring-4 focus:outline-none",
+                "focus:border-brand focus:ring-brand/15 h-11 min-w-0 flex-1 rounded-lg border border-[#cdc7d9] bg-white px-3 text-sm transition-shadow placeholder:text-[#b6b0c4] focus:ring-4 focus:outline-none",
                 error && "border-red-500",
               )}
             />

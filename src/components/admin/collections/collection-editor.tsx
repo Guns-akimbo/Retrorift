@@ -45,7 +45,7 @@ export function CollectionEditor({ id }: { id?: string }) {
         <BackLink />
         <div className="mt-16 text-center">
           <p className="text-lg">We couldn&apos;t find that collection.</p>
-          <p className="mt-1 text-sm text-[#56565f]">It may have been deleted.</p>
+          <p className="mt-1 text-sm text-[#5c5668]">It may have been deleted.</p>
         </div>
       </AdminBody>
     );
@@ -57,7 +57,7 @@ function BackLink() {
   return (
     <Link
       href="/admin/collections"
-      className="inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+      className="inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
     >
       <ArrowLeft className="size-4" /> Collections
     </Link>
@@ -139,7 +139,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
     <form onSubmit={submit} noValidate className="px-4 pt-6 md:px-8 md:pt-8">
       <BackLink />
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-[26px] leading-tight font-bold md:text-[30px]">
+        <h1 className="font-display text-[22px] leading-tight font-bold md:text-[28px]">
           {isNew ? "New collection" : initial.label}
         </h1>
         {!isNew && (
@@ -201,7 +201,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
           <Panel
             title="Products"
             action={
-              <span className="text-sm text-[#56565f]">{draft.productSlugs.length} selected</span>
+              <span className="text-sm text-[#5c5668]">{draft.productSlugs.length} selected</span>
             }
           >
             <div className="px-5 pt-4 pb-5">
@@ -227,9 +227,9 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                   ]}
                 />
               </div>
-              <ul className="mt-3 max-h-[380px] divide-y divide-[#f1f1f4] overflow-y-auto rounded-xl border border-[#ececef]">
+              <ul className="mt-3 max-h-[380px] divide-y divide-[#f3f0f7] overflow-y-auto rounded-xl border border-[#ede9f3]">
                 {results.length === 0 && (
-                  <li className="py-10 text-center text-sm text-[#9a9cab]">No products match.</li>
+                  <li className="py-10 text-center text-sm text-[#9b95ab]">No products match.</li>
                 )}
                 {results.map((p) => {
                   const on = draft.productSlugs.includes(p.slug);
@@ -241,18 +241,18 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                         onClick={() => toggle(p.slug)}
                         className={cn(
                           "flex w-full items-center gap-3 px-3 py-2.5 text-left transition-colors",
-                          on ? "bg-[#faf8ff]" : "hover:bg-[#fafafb]",
+                          on ? "bg-[#faf8ff]" : "hover:bg-[#fbfafd]",
                         )}
                       >
                         <span
                           className={cn(
                             "grid size-5 shrink-0 place-items-center rounded-md border",
-                            on ? "border-brand bg-brand text-white" : "border-[#c9cbd4] bg-white",
+                            on ? "border-brand bg-brand text-white" : "border-[#cdc7d9] bg-white",
                           )}
                         >
                           {on && <Check className="size-3.5" />}
                         </span>
-                        <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f6f6f8]">
+                        <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f7f5fa]">
                           {p.images[0] && (
                             <Image
                               src={p.images[0]}
@@ -266,7 +266,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                         </span>
                         <span className="min-w-0 flex-1">
                           <span className="block truncate text-sm">{p.name}</span>
-                          <span className="text-xs text-[#9a9cab] capitalize">
+                          <span className="text-xs text-[#9b95ab] capitalize">
                             {p.category} · {formatNaira(p.price)}
                           </span>
                         </span>
@@ -294,7 +294,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                     unoptimized={draft.image.startsWith("blob:")}
                   />
                 ) : (
-                  <span className="absolute inset-0 grid place-items-center text-sm text-[#9a9cab]">
+                  <span className="absolute inset-0 grid place-items-center text-sm text-[#9b95ab]">
                     Add a cover image
                   </span>
                 )}
@@ -310,14 +310,14 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                   </p>
                 </div>
               </div>
-              <p className="mt-2 text-xs text-[#9a9cab]">How the tile appears in the Shop menu.</p>
+              <p className="mt-2 text-xs text-[#9b95ab]">How the tile appears in the Shop menu.</p>
             </div>
           </Panel>
 
           <Panel title={`Selected (${selected.length})`}>
             <div className="px-5 pt-3 pb-5">
               {selected.length === 0 ? (
-                <p className="py-6 text-center text-sm text-[#9a9cab]">
+                <p className="py-6 text-center text-sm text-[#9b95ab]">
                   Pick products from the list.
                 </p>
               ) : (
@@ -325,12 +325,12 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                   {selected.map((p, i) => (
                     <li
                       key={p.slug}
-                      className="flex items-center gap-2 rounded-lg border border-[#f1f1f4] p-1.5"
+                      className="flex items-center gap-2 rounded-lg border border-[#f3f0f7] p-1.5"
                     >
-                      <span className="w-5 text-center text-xs text-[#9a9cab] tabular-nums">
+                      <span className="w-5 text-center text-xs text-[#9b95ab] tabular-nums">
                         {i + 1}
                       </span>
-                      <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#f6f6f8]">
+                      <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#f7f5fa]">
                         {p.images[0] && (
                           <Image
                             src={p.images[0]}
@@ -348,7 +348,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                         onClick={() => move(i, -1)}
                         disabled={i === 0}
                         aria-label={`Move ${p.name} up`}
-                        className="grid size-7 place-items-center rounded-md text-[#56565f] hover:bg-[#f1f1f4] disabled:opacity-30"
+                        className="grid size-7 place-items-center rounded-md text-[#5c5668] hover:bg-[#f3f0f7] disabled:opacity-30"
                       >
                         <ArrowUp className="size-3.5" />
                       </button>
@@ -357,7 +357,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                         onClick={() => move(i, 1)}
                         disabled={i === selected.length - 1}
                         aria-label={`Move ${p.name} down`}
-                        className="grid size-7 place-items-center rounded-md text-[#56565f] hover:bg-[#f1f1f4] disabled:opacity-30"
+                        className="grid size-7 place-items-center rounded-md text-[#5c5668] hover:bg-[#f3f0f7] disabled:opacity-30"
                       >
                         <ArrowDown className="size-3.5" />
                       </button>
@@ -365,7 +365,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
                         type="button"
                         onClick={() => toggle(p.slug)}
                         aria-label={`Remove ${p.name}`}
-                        className="grid size-7 place-items-center rounded-md text-[#9a9cab] hover:bg-[#fdecec] hover:text-red-600"
+                        className="grid size-7 place-items-center rounded-md text-[#9b95ab] hover:bg-[#fdecec] hover:text-red-600"
                       >
                         <X className="size-3.5" />
                       </button>

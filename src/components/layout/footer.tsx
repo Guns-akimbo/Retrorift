@@ -3,7 +3,7 @@ import { FOOTER_COLUMNS } from "@/data/site";
 
 export function Footer() {
   return (
-    <footer className="bg-ink relative overflow-hidden text-white">
+    <footer className="relative overflow-hidden bg-[linear-gradient(160deg,#16121f_0%,#221a3a_55%,#3f2b85_120%)] text-white">
       {/* Faint brand pattern along the bottom edge, as in the design */}
       <div
         aria-hidden

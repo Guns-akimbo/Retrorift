@@ -154,9 +154,9 @@ export function RetailList() {
               }
             />
           ) : (
-            <div className="overflow-hidden rounded-2xl border border-[#ececef] bg-white">
+            <div className="overflow-hidden rounded-2xl border border-[#ede9f3] bg-white">
               <table className="hidden w-full text-left text-sm lg:table">
-                <thead className="bg-[#fafafb] text-xs text-[#9a9cab]">
+                <thead className="bg-[#fbfafd] text-xs text-[#9b95ab]">
                   <tr>
                     <th className="px-5 py-3 font-medium">Product</th>
                     <th className="px-3 py-3 font-medium">Category</th>
@@ -172,14 +172,14 @@ export function RetailList() {
                     <tr
                       key={p.slug}
                       onClick={() => edit(p)}
-                      className="group cursor-pointer border-t border-[#f1f1f4] hover:bg-[#fafafb]"
+                      className="group cursor-pointer border-t border-[#f3f0f7] hover:bg-[#fbfafd]"
                     >
                       <td className="px-5 py-3">
                         <div className="flex items-center gap-3">
                           <Thumb src={p.images[0] ?? p.colours[0]?.image} />
                           <div className="min-w-0">
                             <p className="group-hover:text-brand truncate font-medium">{p.name}</p>
-                            <p className="text-xs text-[#9a9cab]">
+                            <p className="text-xs text-[#9b95ab]">
                               {typeLabel(p.type)} · {p.colours.length}{" "}
                               {p.colours.length === 1 ? "colour" : "colours"}
                             </p>
@@ -188,7 +188,7 @@ export function RetailList() {
                       </td>
                       <td className="px-3 py-3">{categoryLabel(p.category)}</td>
                       <td className="px-3 py-3 font-medium tabular-nums">{formatNaira(p.price)}</td>
-                      <td className="px-3 py-3 text-[#56565f]">{p.sizes.join(", ") || "—"}</td>
+                      <td className="px-3 py-3 text-[#5c5668]">{p.sizes.join(", ") || "—"}</td>
                       <td className="px-3 py-3">
                         <StockBadge stock={p.stock} />
                       </td>
@@ -205,7 +205,7 @@ export function RetailList() {
                             type="button"
                             onClick={() => edit(p)}
                             aria-label={`Edit ${p.name}`}
-                            className="grid size-9 place-items-center rounded-lg text-[#56565f] hover:bg-[#f1f1f4] hover:text-[#121214]"
+                            className="grid size-9 place-items-center rounded-lg text-[#5c5668] hover:bg-[#f3f0f7] hover:text-[#16121f]"
                           >
                             <Pencil className="size-4" />
                           </button>
@@ -213,7 +213,7 @@ export function RetailList() {
                             type="button"
                             onClick={() => setDeleting(p)}
                             aria-label={`Delete ${p.name}`}
-                            className="grid size-9 place-items-center rounded-lg text-[#56565f] hover:bg-[#fdecec] hover:text-red-600"
+                            className="grid size-9 place-items-center rounded-lg text-[#5c5668] hover:bg-[#fdecec] hover:text-red-600"
                           >
                             <Trash2 className="size-4" />
                           </button>
@@ -224,7 +224,7 @@ export function RetailList() {
                 </tbody>
               </table>
 
-              <ul className="divide-y divide-[#f1f1f4] lg:hidden">
+              <ul className="divide-y divide-[#f3f0f7] lg:hidden">
                 {pager.pageItems.map((p) => (
                   <li key={p.slug} className="flex items-center gap-3 px-4 py-3">
                     <Link
@@ -234,13 +234,13 @@ export function RetailList() {
                       <Thumb src={p.images[0] ?? p.colours[0]?.image} size={56} />
                       <div className="min-w-0">
                         <p className="truncate text-sm font-medium">{p.name}</p>
-                        <p className="text-xs text-[#56565f] tabular-nums">
+                        <p className="text-xs text-[#5c5668] tabular-nums">
                           {formatNaira(p.price)} · {categoryLabel(p.category)}
                         </p>
                         <div className="mt-1.5 flex flex-wrap items-center gap-1.5 text-xs">
                           {p.status === "draft" && <Badge>Draft</Badge>}
                           <StockBadge stock={p.stock} />
-                          {p.stock > LOW_STOCK && <span className="text-[#9a9cab]">in stock</span>}
+                          {p.stock > LOW_STOCK && <span className="text-[#9b95ab]">in stock</span>}
                         </div>
                       </div>
                     </Link>
@@ -254,7 +254,7 @@ export function RetailList() {
                         type="button"
                         onClick={() => setDeleting(p)}
                         aria-label={`Delete ${p.name}`}
-                        className="grid size-8 place-items-center rounded-lg text-[#9a9cab] hover:text-red-600"
+                        className="grid size-8 place-items-center rounded-lg text-[#9b95ab] hover:text-red-600"
                       >
                         <Trash2 className="size-4" />
                       </button>

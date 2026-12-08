@@ -123,7 +123,7 @@ export function WelcomeOffer() {
             aria-label="Close"
             tabIndex={-1}
             onClick={close}
-            className="absolute inset-0 bg-[#121214]/45"
+            className="absolute inset-0 bg-[#16121f]/45"
           />
           <motion.div
             role="dialog"
@@ -150,7 +150,7 @@ export function WelcomeOffer() {
               type="button"
               onClick={close}
               aria-label="Close"
-              className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-[#56565f] transition-colors hover:text-[#121214] sm:top-6 sm:right-6 sm:bg-transparent"
+              className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-[#5c5668] transition-colors hover:text-[#16121f] sm:top-6 sm:right-6 sm:bg-transparent"
             >
               <X className="size-6" />
             </button>
@@ -173,7 +173,7 @@ export function WelcomeOffer() {
                     className="group mt-6 flex w-full items-center justify-between rounded-lg border-2 border-dashed border-[#c3b0fa] bg-[#f6f2ff] px-5 py-4 text-left"
                   >
                     <span>
-                      <span className="block text-xs text-[#56565f]">Your code</span>
+                      <span className="block text-xs text-[#5c5668]">Your code</span>
                       <span className="text-2xl font-bold tracking-[0.12em] text-[#3f2b85] tabular-nums">
                         {code}
                       </span>
@@ -182,7 +182,7 @@ export function WelcomeOffer() {
                       <Copy className="size-4" /> Copy
                     </span>
                   </button>
-                  <p className="mt-3 flex items-center gap-1.5 text-sm text-[#56565f]">
+                  <p className="mt-3 flex items-center gap-1.5 text-sm text-[#5c5668]">
                     <Check className="size-4 text-green-700" /> We&apos;ll add it for you at
                     checkout.
                   </p>
@@ -204,7 +204,7 @@ export function WelcomeOffer() {
                   </h2>
                   <p className="mt-3 text-lg sm:mt-5 sm:text-xl">Enter your email to enjoy!</p>
                   <form onSubmit={submit} noValidate className="mt-5 sm:mt-[30px]">
-                    <label htmlFor="welcome-email" className="block text-sm text-[#3a3a40]">
+                    <label htmlFor="welcome-email" className="block text-sm text-[#3b3546]">
                       Email
                     </label>
                     <input
@@ -219,7 +219,7 @@ export function WelcomeOffer() {
                       aria-invalid={!!error}
                       aria-describedby={error ? "welcome-error" : undefined}
                       className={cn(
-                        "focus:border-brand focus:ring-brand/15 mt-2 h-12 w-full rounded-lg border border-[#c9cbd4] px-4 text-base placeholder:text-[#b3b5c2] focus:ring-4 focus:outline-none",
+                        "focus:border-brand focus:ring-brand/15 mt-2 h-12 w-full rounded-lg border border-[#cdc7d9] px-4 text-base placeholder:text-[#b6b0c4] focus:ring-4 focus:outline-none",
                         error && "border-red-500",
                       )}
                     />
@@ -238,7 +238,7 @@ export function WelcomeOffer() {
                   <button
                     type="button"
                     onClick={close}
-                    className="mx-auto mt-3 block text-sm text-[#9a9cab] underline-offset-4 hover:text-[#56565f] hover:underline"
+                    className="mx-auto mt-3 block text-sm text-[#9b95ab] underline-offset-4 hover:text-[#5c5668] hover:underline"
                   >
                     No thanks
                   </button>

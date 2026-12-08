@@ -103,13 +103,13 @@ export function RateEditor({
       <div
         className={cn(
           "rounded-2xl border p-4 transition-colors",
-          on ? "border-[#d9cefc] bg-[#fcfbff]" : "border-[#ececef] bg-white",
+          on ? "border-[#d9cefc] bg-[#fcfbff]" : "border-[#ede9f3] bg-white",
         )}
       >
         <div className="flex items-start justify-between gap-4">
           <div>
             <p className="text-sm font-medium">{title}</p>
-            <p className="mt-0.5 text-xs text-[#56565f]">{hint}</p>
+            <p className="mt-0.5 text-xs text-[#5c5668]">{hint}</p>
           </div>
           <Toggle
             checked={on}
@@ -129,7 +129,7 @@ export function RateEditor({
         "Local delivery",
         "Within a state. Set a price per state, and per area if it differs.",
         <div>
-          <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_40px] gap-2 px-0.5 pb-1.5 text-xs text-[#9a9cab] sm:grid">
+          <div className="hidden grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_40px] gap-2 px-0.5 pb-1.5 text-xs text-[#9b95ab] sm:grid">
             <span>State</span>
             <span>Area (optional)</span>
             <span>Price</span>
@@ -139,7 +139,7 @@ export function RateEditor({
             {rates.local.map((row, i) => (
               <li
                 key={row.id}
-                className="grid grid-cols-[minmax(0,1fr)_40px] gap-2 rounded-xl border border-[#ececef] bg-white p-2 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_40px] sm:border-0 sm:bg-transparent sm:p-0"
+                className="grid grid-cols-[minmax(0,1fr)_40px] gap-2 rounded-xl border border-[#ede9f3] bg-white p-2 sm:grid-cols-[minmax(0,1.2fr)_minmax(0,1fr)_minmax(0,0.8fr)_40px] sm:border-0 sm:bg-transparent sm:p-0"
               >
                 <Select
                   aria-label={`State for price ${i + 1}`}
@@ -156,7 +156,7 @@ export function RateEditor({
                   type="button"
                   onClick={() => setRates({ local: rates.local.filter((r) => r.id !== row.id) })}
                   aria-label={`Remove price ${i + 1}`}
-                  className="col-start-2 row-start-1 grid size-11 place-items-center rounded-xl text-[#9a9cab] hover:bg-[#fdecec] hover:text-red-600 sm:col-start-4"
+                  className="col-start-2 row-start-1 grid size-11 place-items-center rounded-xl text-[#9b95ab] hover:bg-[#fdecec] hover:text-red-600 sm:col-start-4"
                 >
                   <X className="size-4" />
                 </button>
@@ -192,7 +192,7 @@ export function RateEditor({
             >
               <Plus className="size-4" /> Add price
             </Button>
-            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium text-[#56565f] hover:bg-[#f1f1f4] hover:text-[#121214]">
+            <label className="inline-flex h-9 cursor-pointer items-center gap-2 rounded-xl px-3 text-sm font-medium text-[#5c5668] hover:bg-[#f3f0f7] hover:text-[#16121f]">
               <FileUp className="size-4" /> Upload CSV
               <input
                 ref={fileRef}
@@ -203,7 +203,7 @@ export function RateEditor({
               />
             </label>
           </div>
-          <p className="mt-2 text-xs text-[#9a9cab]">
+          <p className="mt-2 text-xs text-[#9b95ab]">
             CSV columns: state, area, price — e.g. <code>Lagos,Lekki,3500</code>
           </p>
           {imported && (

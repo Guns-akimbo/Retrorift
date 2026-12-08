@@ -13,9 +13,9 @@ export function Providers({ children }: { children: React.ReactNode }) {
         toastOptions={{
           classNames: {
             toast:
-              "!rounded-xl !border-0 !bg-[#121214] !text-white !shadow-[0_16px_40px_-12px_rgba(18,18,20,0.45)] !font-sans",
+              "!rounded-xl !border-0 !bg-[#16121f] !text-white !shadow-[0_16px_40px_-12px_rgba(18,18,20,0.45)] !font-sans",
             description: "!text-white/70",
-            actionButton: "!bg-white !text-[#121214] !rounded-full !px-3 !font-medium",
+            actionButton: "!bg-white !text-[#16121f] !rounded-full !px-3 !font-medium",
           },
         }}
       />

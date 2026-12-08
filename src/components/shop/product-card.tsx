@@ -5,6 +5,7 @@ import Link from "next/link";
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
 import { SIZES, formatNaira, isSoldOut, type Product, type Size } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { useBag } from "@/store/bag";
 import { QuickAddSheet } from "@/components/shop/quick-add-sheet";
 import { cn } from "@/lib/utils";
@@ -38,7 +39,7 @@ export function ProductCard({
 
   return (
     <article className={cn("group", className)}>
-      <div className="relative aspect-[280/348] overflow-hidden bg-[#f2f0ee]">
+      <div className="relative aspect-[280/348] overflow-hidden bg-[#f4efe9]">
         <Link href={href} aria-label={product.name} className="absolute inset-0">
           <Image
             key={colour.image}
@@ -55,7 +56,7 @@ export function ProductCard({
         </Link>
 
         {soldOut && (
-          <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-[#121214] px-2.5 py-1 text-[11px] font-medium text-white">
+          <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-[#16121f] px-2.5 py-1 text-[11px] font-medium text-white">
             Sold out
           </span>
         )}
@@ -63,7 +64,7 @@ export function ProductCard({
         {/* Desktop: sizes slide up on hover */}
         {!soldOut && (
           <div className="absolute inset-x-2 bottom-2 hidden translate-y-3 rounded-xl bg-white/95 p-2.5 opacity-0 shadow-sm backdrop-blur transition-all duration-300 group-focus-within:translate-y-0 group-focus-within:opacity-100 group-hover:translate-y-0 group-hover:opacity-100 md:block">
-            <p className="mb-2 text-xs text-[#56565f]">
+            <p className="mb-2 text-xs text-[#5c5668]">
               {justAdded ? (
                 <span className="flex items-center gap-1 text-green-700">
                   <Check className="size-3.5" /> Added size {justAdded}
@@ -89,9 +90,9 @@ export function ProductCard({
                     className={cn(
                       "h-8 rounded-md text-xs transition-colors",
                       available
-                        ? "border border-[#d9dae0] hover:border-[#121214] hover:bg-[#121214] hover:text-white"
-                        : "cursor-not-allowed text-[#c9cbd4] line-through",
-                      justAdded === size && "border-[#121214] bg-[#121214] text-white",
+                        ? "border border-[#ddd7e6] hover:border-[#16121f] hover:bg-[#16121f] hover:text-white"
+                        : "cursor-not-allowed text-[#cdc7d9] line-through",
+                      justAdded === size && "border-[#16121f] bg-[#16121f] text-white",
                     )}
                   >
                     {size}
@@ -117,9 +118,9 @@ export function ProductCard({
 
       <div className="mt-3 flex items-start justify-between gap-3">
         <Link href={href} className="min-w-0">
-          <h3 className="text-[15px] text-[#56565f]">{product.name}</h3>
-          <p className={cn("mt-1 text-lg", soldOut && "text-[#9a9cab]")}>
-            {formatNaira(product.price)}
+          <h3 className="text-[14px] text-[#5c5668]">{product.name}</h3>
+          <p className={cn("mt-1 text-lg", soldOut && "text-[#9b95ab]")}>
+            <Price ngn={product.price} />
           </p>
         </Link>
         {product.colours.length > 1 && (
@@ -135,7 +136,7 @@ export function ProductCard({
                 onMouseEnter={() => setColourIndex(i)}
                 className={cn(
                   "grid size-5 place-items-center rounded-full border transition",
-                  i === colourIndex ? "border-[#121214]" : "border-transparent",
+                  i === colourIndex ? "border-[#16121f]" : "border-transparent",
                 )}
               >
                 <span

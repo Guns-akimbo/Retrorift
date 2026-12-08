@@ -59,7 +59,7 @@ export function OrderComplete() {
       </p>
 
       <div className="mt-11 w-full rounded bg-[#e9eaee] px-6 py-10">
-        <p className="text-2xl text-[#56565f]">Tracking Number</p>
+        <p className="text-2xl text-[#5c5668]">Tracking Number</p>
         <div className="mt-3 flex items-center justify-center gap-3">
           <p className="text-[clamp(1.4rem,3vw,2rem)] font-medium tracking-wide break-all">
             {order.trackingNumber}
@@ -68,12 +68,12 @@ export function OrderComplete() {
             type="button"
             onClick={copy}
             aria-label="Copy tracking number"
-            className="rounded p-2 text-[#56565f] hover:bg-white"
+            className="rounded p-2 text-[#5c5668] hover:bg-white"
           >
             {copied ? <Check className="size-5 text-green-600" /> : <Copy className="size-5" />}
           </button>
         </div>
-        <p className="mt-3 text-base text-[#56565f]">
+        <p className="mt-3 text-base text-[#5c5668]">
           Save this number for the purpose of tracking your order
         </p>
       </div>
@@ -81,7 +81,7 @@ export function OrderComplete() {
       <div className="mt-10 grid w-full gap-5 sm:grid-cols-2">
         <Link
           href={`/track-order/${order.trackingNumber}`}
-          className="flex h-14 items-center justify-center rounded-lg border border-[#121214] text-2xl transition-colors hover:bg-[#121214] hover:text-white"
+          className="flex h-14 items-center justify-center rounded-lg border border-[#16121f] text-2xl transition-colors hover:bg-[#16121f] hover:text-white"
         >
           View Order Details
         </Link>

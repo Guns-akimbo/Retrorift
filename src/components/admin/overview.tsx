@@ -105,7 +105,7 @@ export function Overview() {
           <div
             role="tablist"
             aria-label="Period"
-            className="flex rounded-xl border border-[#ececef] bg-white p-1"
+            className="flex rounded-xl border border-[#ede9f3] bg-white p-1"
           >
             {RANGES.map((r) => (
               <button
@@ -117,8 +117,8 @@ export function Overview() {
                 className={cn(
                   "h-8 rounded-lg px-3 text-sm whitespace-nowrap transition-colors",
                   range === r.id
-                    ? "bg-[#121214] text-white"
-                    : "text-[#56565f] hover:text-[#121214]",
+                    ? "bg-[#16121f] text-white"
+                    : "text-[#5c5668] hover:text-[#16121f]",
                 )}
               >
                 {r.label}
@@ -140,7 +140,7 @@ export function Overview() {
             </p>
             <Link
               href="/admin/orders?status=packed"
-              className="flex h-9 shrink-0 items-center gap-1.5 self-start rounded-lg bg-[#121214] px-3 text-sm text-white sm:self-auto"
+              className="flex h-9 shrink-0 items-center gap-1.5 self-start rounded-lg bg-[#16121f] px-3 text-sm text-white sm:self-auto"
             >
               Review orders <ArrowRight className="size-4" />
             </Link>
@@ -149,18 +149,18 @@ export function Overview() {
 
         <div className="grid grid-cols-2 gap-3 md:gap-4 xl:grid-cols-4">
           {tiles.map((t) => (
-            <div key={t.label} className="rounded-2xl border border-[#ececef] bg-white p-4 md:p-5">
+            <div key={t.label} className="rounded-2xl border border-[#ede9f3] bg-white p-4 md:p-5">
               <div className="flex items-center justify-between">
-                <p className="text-sm text-[#56565f]">{t.label}</p>
+                <p className="text-sm text-[#5c5668]">{t.label}</p>
                 <span className="text-brand grid size-8 place-items-center rounded-lg bg-[#f6f2ff]">
                   <t.icon className="size-4" />
                 </span>
               </div>
-              <p className="mt-3 text-[22px] font-semibold tracking-tight text-[#121214] tabular-nums md:text-[28px]">
+              <p className="mt-3 text-[20px] font-semibold tracking-tight text-[#16121f] tabular-nums md:text-[22px]">
                 {t.value}
               </p>
               {"delta" in t && t.delta !== undefined ? (
-                <p className="mt-1 flex items-center gap-1 text-xs text-[#56565f]">
+                <p className="mt-1 flex items-center gap-1 text-xs text-[#5c5668]">
                   {t.delta === null ? (
                     "No earlier data"
                   ) : (
@@ -183,7 +183,7 @@ export function Overview() {
                   )}
                 </p>
               ) : (
-                <p className="mt-1 text-xs text-[#56565f]">{t.note}</p>
+                <p className="mt-1 text-xs text-[#5c5668]">{t.note}</p>
               )}
             </div>
           ))}
@@ -193,7 +193,7 @@ export function Overview() {
           <Panel
             title="Revenue"
             action={
-              <span className="text-sm text-[#56565f] tabular-nums">{formatNaira(revenue)}</span>
+              <span className="text-sm text-[#5c5668] tabular-nums">{formatNaira(revenue)}</span>
             }
           >
             <div className="px-5 pt-4 pb-5">
@@ -207,17 +207,17 @@ export function Overview() {
                     <div
                       className={cn(
                         "w-full rounded-t-md transition-colors",
-                        d.total ? "group-hover:bg-brand bg-[#c9b8fb]" : "bg-[#f1f1f4]",
+                        d.total ? "group-hover:bg-brand bg-[#c9b8fb]" : "bg-[#f3f0f7]",
                       )}
                       style={{ height: `${Math.max(3, (d.total / peak) * 100)}%` }}
                     />
-                    <span className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 rounded-md bg-[#121214] px-2 py-1 text-[11px] whitespace-nowrap text-white group-hover:block [@media(hover:none)]:!hidden">
+                    <span className="pointer-events-none absolute -top-8 left-1/2 z-10 hidden -translate-x-1/2 rounded-md bg-[#16121f] px-2 py-1 text-[11px] whitespace-nowrap text-white group-hover:block [@media(hover:none)]:!hidden">
                       {d.label}: {formatNaira(d.total)}
                     </span>
                   </div>
                 ))}
               </div>
-              <div className="mt-2 flex justify-between text-[11px] text-[#9a9cab]">
+              <div className="mt-2 flex justify-between text-[11px] text-[#9b95ab]">
                 <span>{days[0]?.label}</span>
                 <span>{days[days.length - 1]?.label}</span>
               </div>
@@ -268,7 +268,7 @@ function TopItems({ orders }: { orders: AdminOrder[] }) {
     <Panel
       title="Top items"
       action={
-        <div className="flex rounded-lg bg-[#f1f1f4] p-0.5 text-xs">
+        <div className="flex rounded-lg bg-[#f3f0f7] p-0.5 text-xs">
           {(["retail", "wholesale"] as const).map((k) => (
             <button
               key={k}
@@ -277,7 +277,7 @@ function TopItems({ orders }: { orders: AdminOrder[] }) {
               onClick={() => setKind(k)}
               className={cn(
                 "h-7 rounded-md px-2.5 capitalize",
-                kind === k ? "bg-white font-medium shadow-sm" : "text-[#56565f]",
+                kind === k ? "bg-white font-medium shadow-sm" : "text-[#5c5668]",
               )}
             >
               {k}
@@ -288,22 +288,22 @@ function TopItems({ orders }: { orders: AdminOrder[] }) {
     >
       <ul className="px-5 pt-3 pb-4">
         {items.length === 0 && (
-          <li className="py-8 text-center text-sm text-[#9a9cab]">
+          <li className="py-8 text-center text-sm text-[#9b95ab]">
             No {kind} sales in this period.
           </li>
         )}
         {items.map((item, i) => (
           <li
             key={item.name}
-            className="flex items-center gap-3 border-b border-[#f1f1f4] py-2.5 last:border-0"
+            className="flex items-center gap-3 border-b border-[#f3f0f7] py-2.5 last:border-0"
           >
-            <span className="w-4 text-xs text-[#9a9cab] tabular-nums">{i + 1}</span>
-            <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f6f6f8]">
+            <span className="w-4 text-xs text-[#9b95ab] tabular-nums">{i + 1}</span>
+            <span className="relative size-10 shrink-0 overflow-hidden rounded-lg bg-[#f7f5fa]">
               <Image src={item.image} alt="" fill sizes="40px" className="object-cover" />
             </span>
             <span className="min-w-0 flex-1">
               <span className="block truncate text-sm">{item.name}</span>
-              <span className="text-xs text-[#9a9cab]">{item.units} sold</span>
+              <span className="text-xs text-[#9b95ab]">{item.units} sold</span>
             </span>
             <span className="text-sm font-medium tabular-nums">{formatNaira(item.revenue)}</span>
           </li>
@@ -319,8 +319,8 @@ export function OrdersMiniTable({ orders }: { orders: AdminOrder[] }) {
   return (
     <div className="mt-3 overflow-x-auto">
       <table className="w-full min-w-[720px] text-left text-sm">
-        <thead className="text-xs text-[#9a9cab]">
-          <tr className="border-y border-[#f1f1f4]">
+        <thead className="text-xs text-[#9b95ab]">
+          <tr className="border-y border-[#f3f0f7]">
             <th className="px-5 py-2.5 font-medium">Order</th>
             <th className="px-3 py-2.5 font-medium">Customer</th>
             <th className="px-3 py-2.5 font-medium">Total</th>
@@ -332,7 +332,7 @@ export function OrdersMiniTable({ orders }: { orders: AdminOrder[] }) {
           {orders.map((o) => (
             <tr
               key={o.orderNumber}
-              className="group border-b border-[#f1f1f4] last:border-0 hover:bg-[#fafafb]"
+              className="group border-b border-[#f3f0f7] last:border-0 hover:bg-[#fbfafd]"
             >
               <td className="px-5 py-3">
                 <Link href={`/admin/orders/${o.orderNumber}`} aria-label={`Order ${o.orderNumber}`}>
@@ -341,7 +341,7 @@ export function OrdersMiniTable({ orders }: { orders: AdminOrder[] }) {
                     className="group-hover:border-brand group-hover:text-brand"
                   />
                 </Link>
-                <p className="mt-1 flex items-center gap-1 text-xs text-[#9a9cab]">
+                <p className="mt-1 flex items-center gap-1 text-xs text-[#9b95ab]">
                   <Clock className="size-3" />{" "}
                   {new Date(o.placedAt).toLocaleDateString("en-GB", {
                     day: "numeric",

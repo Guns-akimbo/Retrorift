@@ -60,7 +60,7 @@ export function ConfirmDialog({
             aria-label="Cancel"
             tabIndex={-1}
             onClick={onClose}
-            className="absolute inset-0 bg-[#121214]/40"
+            className="absolute inset-0 bg-[#16121f]/40"
           />
           <motion.div
             ref={dialogRef}
@@ -76,14 +76,14 @@ export function ConfirmDialog({
             <h2 id="confirm-title" className="text-lg font-semibold">
               {title}
             </h2>
-            {body && <div className="mt-2 text-sm text-[#56565f]">{body}</div>}
+            {body && <div className="mt-2 text-sm text-[#5c5668]">{body}</div>}
             {children}
             <div className="mt-6 flex flex-col-reverse gap-2 sm:flex-row sm:justify-end">
               <button
                 ref={cancelRef}
                 type="button"
                 onClick={onClose}
-                className="h-11 rounded-xl border border-[#d9dae0] px-5 text-sm font-medium hover:bg-[#f6f6f8]"
+                className="h-11 rounded-xl border border-[#ddd7e6] px-5 text-sm font-medium hover:bg-[#f7f5fa]"
               >
                 Cancel
               </button>

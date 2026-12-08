@@ -21,7 +21,7 @@ export function QuantityStepper({
       role="group"
       aria-label={label}
       className={cn(
-        "flex h-[46px] items-center justify-between border border-[#121214]",
+        "flex h-[46px] items-center justify-between border border-[#16121f]",
         className,
       )}
     >
@@ -30,7 +30,7 @@ export function QuantityStepper({
         aria-label="Decrease quantity"
         disabled={value <= min}
         onClick={() => onChange(value - 1)}
-        className="grid h-full w-10 place-items-center text-[#121214] disabled:text-[#c9cbd4]"
+        className="grid h-full w-10 place-items-center text-[#16121f] disabled:text-[#cdc7d9]"
       >
         <Minus className="size-3.5" />
       </button>
@@ -42,7 +42,7 @@ export function QuantityStepper({
         aria-label="Increase quantity"
         disabled={value >= max}
         onClick={() => onChange(value + 1)}
-        className="grid h-full w-10 place-items-center text-[#121214] disabled:text-[#c9cbd4]"
+        className="grid h-full w-10 place-items-center text-[#16121f] disabled:text-[#cdc7d9]"
       >
         <Plus className="size-3.5" />
       </button>

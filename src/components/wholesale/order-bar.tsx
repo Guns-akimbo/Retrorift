@@ -5,6 +5,7 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
 import { formatNaira } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { resolveWholesale, useWholesale } from "@/store/wholesale";
 import { useHydrated } from "@/hooks/use-hydrated";
 
@@ -29,14 +30,16 @@ export function WholesaleOrderBar() {
           animate={{ y: 0 }}
           exit={{ y: "100%" }}
           transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
-          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ececef] bg-white/95 backdrop-blur"
+          className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ede9f3] bg-white/95 backdrop-blur"
         >
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 md:px-[60px]">
             <div className="min-w-0">
-              <p className="text-xs text-[#9a9cab]">Your wholesale order</p>
+              <p className="text-xs text-[#9b95ab]">Your wholesale order</p>
               <p className="truncate text-sm font-medium">
                 {lines.length} {lines.length === 1 ? "product" : "products"} · {pieces} pieces ·{" "}
-                <span className="text-[#3f2b85]">{formatNaira(total)}</span>
+                <span className="text-[#3f2b85]">
+                  <Price ngn={total} />
+                </span>
               </p>
             </div>
             <Link

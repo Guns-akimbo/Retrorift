@@ -119,7 +119,7 @@ export function InvitePartnerDialog({ open, onClose }: { open: boolean; onClose:
             aria-label="Close"
             tabIndex={-1}
             onClick={onClose}
-            className="absolute inset-0 bg-[#121214]/40"
+            className="absolute inset-0 bg-[#16121f]/40"
           />
           <motion.form
             ref={dialogRef}
@@ -139,7 +139,7 @@ export function InvitePartnerDialog({ open, onClose }: { open: boolean; onClose:
                 <h2 id="invite-title" className="text-lg font-semibold">
                   Invite a delivery partner
                 </h2>
-                <p className="mt-1 text-sm text-[#56565f]">
+                <p className="mt-1 text-sm text-[#5c5668]">
                   They&apos;ll get a link to create a password and set their delivery prices.
                 </p>
               </div>
@@ -147,7 +147,7 @@ export function InvitePartnerDialog({ open, onClose }: { open: boolean; onClose:
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="grid size-9 shrink-0 place-items-center rounded-lg text-[#56565f] hover:bg-[#f1f1f4]"
+                className="grid size-9 shrink-0 place-items-center rounded-lg text-[#5c5668] hover:bg-[#f3f0f7]"
               >
                 <X className="size-5" />
               </button>

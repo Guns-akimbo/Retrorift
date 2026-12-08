@@ -14,6 +14,7 @@ import {
 } from "lucide-react";
 import { toast } from "sonner";
 import { formatNaira, type Product, type Size } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import {
   BOTTOM_TYPE_OPTIONS,
   GENDERS,
@@ -103,7 +104,7 @@ export function LookBuilder() {
         Select Your Look!
       </h2>
       <p className="mt-1 text-lg md:text-xl">One sweatshirt, three different moods.</p>
-      <p className="mt-2 max-w-[640px] text-sm text-[#3a3a40]">
+      <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">
         From laid-back everyday comfort to sporty streetwear and effortless smart casual,
         there&apos;s more than one way to make your favourite sweatshirt work.
       </p>
@@ -129,7 +130,7 @@ export function LookBuilder() {
               "h-12 rounded-lg border text-base transition-colors md:h-14",
               mode === id
                 ? "bg-brand border-brand text-white"
-                : "border-[#121214] hover:bg-[#f6f2ff]",
+                : "border-[#16121f] hover:bg-[#f6f2ff]",
             )}
           >
             {label}
@@ -147,14 +148,14 @@ export function LookBuilder() {
 
           {mode === "generate" ? (
             <div className="mt-3">
-              <p id="gender-label" className="text-sm text-[#56565f]">
+              <p id="gender-label" className="text-sm text-[#5c5668]">
                 Gender
               </p>
               <div className="mt-1 flex flex-col gap-3 sm:flex-row">
                 <div
                   role="radiogroup"
                   aria-labelledby="gender-label"
-                  className="grid h-12 shrink-0 grid-cols-3 rounded-lg bg-[#f2f0f6] p-1 sm:flex-1"
+                  className="grid h-12 shrink-0 grid-cols-3 rounded-lg bg-[#f4f0fb] p-1 sm:flex-1"
                 >
                   {GENDERS.map((g) => (
                     <button
@@ -167,7 +168,7 @@ export function LookBuilder() {
                         "rounded-md text-sm transition-colors",
                         gender === g.id
                           ? "bg-white font-medium shadow-sm"
-                          : "text-[#56565f] hover:text-[#121214]",
+                          : "text-[#5c5668] hover:text-[#16121f]",
                       )}
                     >
                       {g.label}
@@ -184,7 +185,7 @@ export function LookBuilder() {
               </div>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-[#56565f]">
+            <p className="mt-3 text-sm text-[#5c5668]">
               Step through the tops and bottoms with the arrows, or open the full list to search.
             </p>
           )}
@@ -194,7 +195,7 @@ export function LookBuilder() {
               const { product, colour, size } = look[slot];
               const swatch = product.colours[colour];
               return (
-                <li key={slot} className="flex gap-4 border-b border-[#e4e5ea] py-4">
+                <li key={slot} className="flex gap-4 border-b border-[#e7e2ef] py-4">
                   <Link
                     href={`/product/${product.slug}`}
                     className="relative size-[72px] shrink-0 overflow-hidden rounded-md bg-[#f6f2ff] md:size-[88px]"
@@ -210,7 +211,7 @@ export function LookBuilder() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs tracking-wide text-[#9a9cab] uppercase">{slot}</p>
+                        <p className="text-xs tracking-wide text-[#9b95ab] uppercase">{slot}</p>
                         <Link
                           href={`/product/${product.slug}`}
                           className="block truncate text-base hover:underline"
@@ -224,7 +225,7 @@ export function LookBuilder() {
                           onClick={() => reroll(slot)}
                           aria-label={`Swap the ${slot}`}
                           title={`Swap the ${slot}`}
-                          className="grid size-8 shrink-0 place-items-center rounded-md border border-[#121214] transition-colors hover:bg-[#121214] hover:text-white"
+                          className="grid size-8 shrink-0 place-items-center rounded-md border border-[#16121f] transition-colors hover:bg-[#16121f] hover:text-white"
                         >
                           <RotateCw className="size-3.5" />
                         </button>
@@ -234,7 +235,7 @@ export function LookBuilder() {
                             type="button"
                             onClick={() => step(slot, -1)}
                             aria-label={`Previous ${slot}`}
-                            className="grid size-8 place-items-center rounded-md border border-[#d9dae0] hover:border-[#121214]"
+                            className="grid size-8 place-items-center rounded-md border border-[#ddd7e6] hover:border-[#16121f]"
                           >
                             <ChevronLeft className="size-4" />
                           </button>
@@ -242,14 +243,14 @@ export function LookBuilder() {
                             type="button"
                             onClick={() => step(slot, 1)}
                             aria-label={`Next ${slot}`}
-                            className="grid size-8 place-items-center rounded-md border border-[#d9dae0] hover:border-[#121214]"
+                            className="grid size-8 place-items-center rounded-md border border-[#ddd7e6] hover:border-[#16121f]"
                           >
                             <ChevronRight className="size-4" />
                           </button>
                           <button
                             type="button"
                             onClick={() => setPicker(slot)}
-                            className="flex h-8 items-center gap-1.5 rounded-md border border-[#121214] px-2.5 text-sm transition-colors hover:bg-[#121214] hover:text-white"
+                            className="flex h-8 items-center gap-1.5 rounded-md border border-[#16121f] px-2.5 text-sm transition-colors hover:bg-[#16121f] hover:text-white"
                           >
                             <LayoutGrid className="size-3.5" /> All {slot}s
                           </button>
@@ -267,7 +268,7 @@ export function LookBuilder() {
                             onClick={() => update(slot, { colour: i })}
                             className={cn(
                               "grid size-5 place-items-center rounded-full border transition",
-                              i === colour ? "border-[#121214]" : "border-transparent",
+                              i === colour ? "border-[#16121f]" : "border-transparent",
                             )}
                           >
                             <span
@@ -284,7 +285,7 @@ export function LookBuilder() {
                         <select
                           value={size}
                           onChange={(e) => update(slot, { size: e.target.value as Size })}
-                          className="focus:border-brand h-8 appearance-none rounded-md border border-[#121214] bg-white pr-7 pl-2.5 text-sm focus:outline-none"
+                          className="focus:border-brand h-8 appearance-none rounded-md border border-[#16121f] bg-white pr-7 pl-2.5 text-sm focus:outline-none"
                         >
                           {product.inStock.map((s) => (
                             <option key={s}>{s}</option>
@@ -292,7 +293,9 @@ export function LookBuilder() {
                         </select>
                         <ChevronDown className="pointer-events-none absolute top-1/2 right-1.5 size-3.5 -translate-y-1/2" />
                       </label>
-                      <p className="text-base">{formatNaira(product.price)}</p>
+                      <p className="text-base">
+                        <Price ngn={product.price} />
+                      </p>
                     </div>
                   </div>
                 </li>
@@ -302,12 +305,14 @@ export function LookBuilder() {
 
           <div className="mt-4 flex items-center justify-between">
             <p className="text-lg">Total</p>
-            <p className="text-xl font-medium">{formatNaira(total)}</p>
+            <p className="text-xl font-medium">
+              <Price ngn={total} />
+            </p>
           </div>
           <button
             type="button"
             onClick={order}
-            className="mt-4 h-12 w-full rounded-lg border border-[#121214] text-base transition-colors hover:bg-[#121214] hover:text-white"
+            className="mt-4 h-12 w-full rounded-lg border border-[#16121f] text-base transition-colors hover:bg-[#16121f] hover:text-white"
           >
             Order this look
           </button>

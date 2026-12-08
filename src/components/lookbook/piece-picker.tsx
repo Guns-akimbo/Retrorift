@@ -5,6 +5,7 @@ import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Search, X } from "lucide-react";
 import { PRODUCT_TYPES, formatNaira, type Product } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { cn } from "@/lib/utils";
 
 /**
@@ -68,7 +69,7 @@ export function PiecePicker({
   const chip = (on: boolean) =>
     cn(
       "h-9 shrink-0 rounded-full px-4 text-sm whitespace-nowrap transition-colors",
-      on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] hover:bg-[#e5dcfd]",
+      on ? "bg-[#16121f] text-white" : "bg-[#f4f0fb] hover:bg-[#e5dcfd]",
     );
 
   return (
@@ -84,7 +85,7 @@ export function PiecePicker({
             type="button"
             aria-label="Close"
             onClick={onClose}
-            className="absolute inset-0 bg-[#121214]/40"
+            className="absolute inset-0 bg-[#16121f]/40"
           />
           <motion.div
             role="dialog"
@@ -102,7 +103,7 @@ export function PiecePicker({
                 type="button"
                 onClick={onClose}
                 aria-label="Close"
-                className="grid size-9 place-items-center rounded-full hover:bg-[#f2f0f6]"
+                className="grid size-9 place-items-center rounded-full hover:bg-[#f4f0fb]"
               >
                 <X className="size-5" />
               </button>
@@ -110,14 +111,14 @@ export function PiecePicker({
             <div className="px-5 pt-4">
               <label className="relative block">
                 <span className="sr-only">Search</span>
-                <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#9a9cab]" />
+                <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#9b95ab]" />
                 <input
                   ref={inputRef}
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
                   placeholder="Search by name or colour"
-                  className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-lg border border-[#c9cbd4] pr-3 pl-10 text-base focus:ring-4 focus:outline-none"
+                  className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-lg border border-[#cdc7d9] pr-3 pl-10 text-base focus:ring-4 focus:outline-none"
                 />
               </label>
               <div className="-mx-1 mt-3 flex [scrollbar-width:none] gap-2 overflow-x-auto px-1 pb-1">
@@ -136,13 +137,13 @@ export function PiecePicker({
                   </button>
                 ))}
               </div>
-              <p className="mt-2 text-xs text-[#9a9cab]" aria-live="polite">
+              <p className="mt-2 text-xs text-[#9b95ab]" aria-live="polite">
                 {results.length} {results.length === 1 ? "piece" : "pieces"}
               </p>
             </div>
             <div className="mt-2 overflow-y-auto px-5 pb-6">
               {results.length === 0 ? (
-                <p className="py-12 text-center text-sm text-[#56565f]">
+                <p className="py-12 text-center text-sm text-[#5c5668]">
                   Nothing matches that search.
                 </p>
               ) : (
@@ -163,10 +164,10 @@ export function PiecePicker({
                         >
                           <span
                             className={cn(
-                              "relative block aspect-[4/5] overflow-hidden rounded-lg bg-[#f2f0f6] ring-offset-2 transition",
+                              "relative block aspect-[4/5] overflow-hidden rounded-lg bg-[#f4f0fb] ring-offset-2 transition",
                               on
-                                ? "ring-2 ring-[#121214]"
-                                : "group-hover:ring-2 group-hover:ring-[#c9cbd4]",
+                                ? "ring-2 ring-[#16121f]"
+                                : "group-hover:ring-2 group-hover:ring-[#cdc7d9]",
                             )}
                           >
                             <Image
@@ -177,14 +178,14 @@ export function PiecePicker({
                               className={colour.cutout ? "object-contain p-2" : "object-cover"}
                             />
                             {on && (
-                              <span className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-[#121214] text-white">
+                              <span className="absolute top-1.5 right-1.5 grid size-6 place-items-center rounded-full bg-[#16121f] text-white">
                                 <Check className="size-3.5" />
                               </span>
                             )}
                           </span>
                           <span className="mt-1.5 block truncate text-sm">{product.name}</span>
-                          <span className="block text-xs text-[#56565f]">
-                            {formatNaira(product.price)}
+                          <span className="block text-xs text-[#5c5668]">
+                            <Price ngn={product.price} />
                           </span>
                         </button>
                       </li>

@@ -37,7 +37,7 @@ export function WholesaleBrowser() {
   const pill = (on: boolean) =>
     cn(
       "h-10 shrink-0 rounded-full px-3 text-sm whitespace-nowrap transition-colors sm:px-5",
-      on ? "bg-[#121214] text-white" : "bg-[#f2f0f6] hover:bg-[#e5dcfd]",
+      on ? "bg-[#16121f] text-white" : "bg-[#f4f0fb] hover:bg-[#e5dcfd]",
     );
 
   const productFilter = (
@@ -67,7 +67,7 @@ export function WholesaleBrowser() {
         <p className="text-muted text-sm">{results.length} products</p>
       </div>
 
-      <div className="sticky top-16 z-20 -mx-4 mt-3 flex items-center gap-1.5 border-b border-[#ececef] bg-white/95 px-4 py-3 backdrop-blur sm:gap-2 md:top-[77px] md:-mx-[60px] md:px-[60px]">
+      <div className="sticky top-16 z-20 -mx-4 mt-3 flex items-center gap-1.5 border-b border-[#ede9f3] bg-white/95 px-4 py-3 backdrop-blur sm:gap-2 md:top-[77px] md:-mx-[60px] md:px-[60px]">
         <div className="-my-1 flex min-w-0 [scrollbar-width:none] items-center gap-1.5 overflow-x-auto py-1 sm:gap-2">
           <button
             type="button"

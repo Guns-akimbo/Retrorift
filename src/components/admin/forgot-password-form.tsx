@@ -25,7 +25,7 @@ export function ForgotPasswordForm() {
     <>
       <Link
         href="/admin/login"
-        className="mt-10 inline-flex items-center gap-1.5 text-sm text-[#56565f] hover:text-[#121214]"
+        className="mt-10 inline-flex items-center gap-1.5 text-sm text-[#5c5668] hover:text-[#16121f]"
       >
         <ArrowLeft className="size-4" /> Back to sign in
       </Link>
@@ -34,9 +34,9 @@ export function ForgotPasswordForm() {
           <span className="text-brand grid size-12 place-items-center rounded-full bg-[#f1ebff]">
             <MailCheck className="size-6" />
           </span>
-          <h1 className="font-display mt-5 text-[28px] font-bold">Check your inbox</h1>
-          <p className="mt-2 text-[15px] text-[#56565f]">
-            If <span className="font-medium text-[#121214]">{email}</span> has an account,
+          <h1 className="font-display mt-5 text-[22px] font-bold">Check your inbox</h1>
+          <p className="mt-2 text-[14px] text-[#5c5668]">
+            If <span className="font-medium text-[#16121f]">{email}</span> has an account,
             we&apos;ve sent a link to set a new password. It expires in 30 minutes.
           </p>
           <Link
@@ -55,13 +55,13 @@ export function ForgotPasswordForm() {
         </div>
       ) : (
         <>
-          <h1 className="font-display mt-6 text-[28px] font-bold">Reset your password</h1>
-          <p className="mt-1 text-[15px] text-[#56565f]">
+          <h1 className="font-display mt-6 text-[22px] font-bold">Reset your password</h1>
+          <p className="mt-1 text-[14px] text-[#5c5668]">
             Enter your work email and we&apos;ll send you a reset link.
           </p>
           <form onSubmit={submit} noValidate className="mt-6 space-y-5">
             <div>
-              <label htmlFor="reset-email" className="text-sm font-medium text-[#3a3a40]">
+              <label htmlFor="reset-email" className="text-sm font-medium text-[#3b3546]">
                 Email
               </label>
               <input
@@ -82,7 +82,7 @@ export function ForgotPasswordForm() {
             <button
               type="submit"
               disabled={state === "sending"}
-              className="bg-brand flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[15px] font-medium text-white hover:bg-[#6a3ee6] disabled:opacity-70"
+              className="bg-brand flex h-12 w-full items-center justify-center gap-2 rounded-xl text-[14px] font-medium text-white hover:bg-[#6a3ee6] disabled:opacity-70"
             >
               {state === "sending" && <Loader2 className="size-4 animate-spin" />}
               Send reset link

@@ -67,7 +67,7 @@ export function OrdersList() {
           <div
             role="tablist"
             aria-label="Order status"
-            className="flex w-max gap-1 border-b border-[#e4e5ea]"
+            className="flex w-max gap-1 border-b border-[#e7e2ef]"
           >
             {TABS.map((t) => (
               <button
@@ -79,15 +79,15 @@ export function OrdersList() {
                 className={cn(
                   "-mb-px flex h-10 items-center gap-2 border-b-2 px-3 text-sm whitespace-nowrap transition-colors",
                   status === t.id
-                    ? "border-[#121214] font-medium text-[#121214]"
-                    : "border-transparent text-[#56565f] hover:text-[#121214]",
+                    ? "border-[#16121f] font-medium text-[#16121f]"
+                    : "border-transparent text-[#5c5668] hover:text-[#16121f]",
                 )}
               >
                 {t.label}
                 <span
                   className={cn(
                     "rounded-full px-1.5 py-0.5 text-[11px] tabular-nums",
-                    status === t.id ? "bg-[#121214] text-white" : "bg-[#ececef]",
+                    status === t.id ? "bg-[#16121f] text-white" : "bg-[#ede9f3]",
                   )}
                 >
                   {counts[t.id]}
@@ -100,16 +100,16 @@ export function OrdersList() {
         <div className="mt-4 flex flex-col gap-3 sm:flex-row">
           <label className="relative flex-1">
             <span className="sr-only">Search orders</span>
-            <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#9a9cab]" />
+            <Search className="absolute top-1/2 left-3.5 size-4 -translate-y-1/2 text-[#9b95ab]" />
             <input
               type="search"
               value={query}
               onChange={(e) => setQuery(e.target.value)}
               placeholder="Search by order number, tracking number or customer"
-              className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-xl border border-[#e4e5ea] bg-white pr-3 pl-10 text-sm focus:ring-4 focus:outline-none"
+              className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-xl border border-[#e7e2ef] bg-white pr-3 pl-10 text-sm focus:ring-4 focus:outline-none"
             />
           </label>
-          <div className="flex rounded-xl border border-[#e4e5ea] bg-white p-1">
+          <div className="flex rounded-xl border border-[#e7e2ef] bg-white p-1">
             {(["all", "retail", "wholesale"] as const).map((k) => (
               <button
                 key={k}
@@ -118,7 +118,7 @@ export function OrdersList() {
                 onClick={() => setKind(k)}
                 className={cn(
                   "h-9 flex-1 rounded-lg px-3 text-sm capitalize sm:flex-none",
-                  kind === k ? "bg-[#f1ebff] font-medium text-[#3f2b85]" : "text-[#56565f]",
+                  kind === k ? "bg-[#f1ebff] font-medium text-[#3f2b85]" : "text-[#5c5668]",
                 )}
               >
                 {k === "all" ? "All types" : k}
@@ -127,16 +127,16 @@ export function OrdersList() {
           </div>
         </div>
 
-        <div className="mt-4 overflow-hidden rounded-2xl border border-[#ececef] bg-white">
+        <div className="mt-4 overflow-hidden rounded-2xl border border-[#ede9f3] bg-white">
           {results.length === 0 ? (
-            <p className="py-16 text-center text-sm text-[#56565f]">
+            <p className="py-16 text-center text-sm text-[#5c5668]">
               No orders match these filters.
             </p>
           ) : (
             <>
               {/* Desktop table */}
               <table className="hidden w-full text-left text-sm md:table">
-                <thead className="bg-[#fafafb] text-xs text-[#9a9cab]">
+                <thead className="bg-[#fbfafd] text-xs text-[#9b95ab]">
                   <tr>
                     <th className="px-5 py-3 font-medium">Order</th>
                     <th className="px-3 py-3 font-medium">Customer</th>
@@ -152,7 +152,7 @@ export function OrdersList() {
                     <tr
                       key={o.orderNumber}
                       onClick={() => router.push(`/admin/orders/${o.orderNumber}`)}
-                      className="group cursor-pointer border-t border-[#f1f1f4] hover:bg-[#fafafb]"
+                      className="group cursor-pointer border-t border-[#f3f0f7] hover:bg-[#fbfafd]"
                     >
                       <td className="px-5 py-3.5">
                         <Link
@@ -165,10 +165,10 @@ export function OrdersList() {
                             className="group-hover:border-brand group-hover:text-brand"
                           />
                         </Link>
-                        <p className="mt-1 text-xs text-[#9a9cab]">
+                        <p className="mt-1 text-xs text-[#9b95ab]">
                           {date(o.placedAt)}
                           {o.kind === "wholesale" && (
-                            <span className="ml-1.5 rounded bg-[#121214] px-1 py-px text-[10px] text-white">
+                            <span className="ml-1.5 rounded bg-[#16121f] px-1 py-px text-[10px] text-white">
                               Wholesale
                             </span>
                           )}
@@ -176,7 +176,7 @@ export function OrdersList() {
                       </td>
                       <td className="px-3 py-3.5">
                         <p className="font-medium">{o.customer.name}</p>
-                        <p className="text-xs text-[#9a9cab]">
+                        <p className="text-xs text-[#9b95ab]">
                           {o.customer.city}, {o.customer.state}
                         </p>
                       </td>
@@ -193,44 +193,44 @@ export function OrdersList() {
                         {partner(o.partnerId) ?? <span className="text-[#c58a00]">Unassigned</span>}
                       </td>
                       <td className="pr-4">
-                        <ChevronRight className="size-4 text-[#c9cbd4] group-hover:text-[#121214]" />
+                        <ChevronRight className="size-4 text-[#cdc7d9] group-hover:text-[#16121f]" />
                       </td>
                     </tr>
                   ))}
                 </tbody>
               </table>
               {/* Phone cards */}
-              <ul className="divide-y divide-[#f1f1f4] md:hidden">
+              <ul className="divide-y divide-[#f3f0f7] md:hidden">
                 {pager.pageItems.map((o) => (
                   <li key={o.orderNumber}>
                     <Link
                       href={`/admin/orders/${o.orderNumber}`}
-                      className="flex items-center gap-3 px-4 py-3.5 active:bg-[#fafafb]"
+                      className="flex items-center gap-3 px-4 py-3.5 active:bg-[#fbfafd]"
                     >
                       <div className="min-w-0 flex-1">
                         <div className="flex items-center justify-between gap-2">
-                          <p className="truncate text-[15px] font-medium">{o.customer.name}</p>
-                          <p className="text-[15px] font-semibold tabular-nums">
+                          <p className="truncate text-[14px] font-medium">{o.customer.name}</p>
+                          <p className="text-[14px] font-semibold tabular-nums">
                             {formatNaira(o.total)}
                           </p>
                         </div>
-                        <div className="mt-1 flex items-center gap-2 text-xs text-[#9a9cab]">
+                        <div className="mt-1 flex items-center gap-2 text-xs text-[#9b95ab]">
                           <OrderId value={o.orderNumber} />
                           <span className="truncate">{date(o.placedAt)}</span>
                           {o.kind === "wholesale" && (
-                            <span className="rounded bg-[#121214] px-1 py-px text-[10px] text-white">
+                            <span className="rounded bg-[#16121f] px-1 py-px text-[10px] text-white">
                               Wholesale
                             </span>
                           )}
                         </div>
                         <div className="mt-2 flex items-center gap-2">
                           <StatusPill status={o.status} />
-                          <span className="truncate text-xs text-[#9a9cab]">
+                          <span className="truncate text-xs text-[#9b95ab]">
                             {partner(o.partnerId) ?? "Unassigned"}
                           </span>
                         </div>
                       </div>
-                      <ChevronRight className="size-4 shrink-0 text-[#c9cbd4]" />
+                      <ChevronRight className="size-4 shrink-0 text-[#cdc7d9]" />
                     </Link>
                   </li>
                 ))}

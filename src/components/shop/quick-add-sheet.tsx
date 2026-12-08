@@ -6,6 +6,7 @@ import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
 import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
+import { Price } from "@/components/ui/price";
 import { useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
 import { cn } from "@/lib/utils";
@@ -64,7 +65,7 @@ export function QuickAddSheet({
             className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white px-5 pt-5 pb-6"
           >
             <div className="flex gap-4">
-              <div className="relative h-[110px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-[#f2f0ee]">
+              <div className="relative h-[110px] w-[88px] shrink-0 overflow-hidden rounded-lg bg-[#f4efe9]">
                 <Image
                   src={colour.image}
                   alt=""
@@ -75,7 +76,9 @@ export function QuickAddSheet({
               </div>
               <div className="min-w-0 flex-1">
                 <p className="font-medium">{product.name}</p>
-                <p className="mt-0.5">{formatNaira(product.price)}</p>
+                <p className="mt-0.5">
+                  <Price ngn={product.price} />
+                </p>
                 <Link
                   href={`/product/${product.slug}`}
                   onClick={onClose}
@@ -96,8 +99,8 @@ export function QuickAddSheet({
 
             {product.colours.length > 1 && (
               <fieldset className="mt-5">
-                <legend className="text-sm text-[#56565f]">
-                  Colour <span className="text-[#9a9cab]">— {colour.name}</span>
+                <legend className="text-sm text-[#5c5668]">
+                  Colour <span className="text-[#9b95ab]">— {colour.name}</span>
                 </legend>
                 <div className="mt-2 flex gap-2">
                   {product.colours.map((option, i) => (
@@ -109,7 +112,7 @@ export function QuickAddSheet({
                       onClick={() => setColourIndex(i)}
                       className={cn(
                         "grid size-9 place-items-center rounded-full border",
-                        i === colourIndex ? "border-[#121214]" : "border-transparent",
+                        i === colourIndex ? "border-[#16121f]" : "border-transparent",
                       )}
                     >
                       <span
@@ -123,7 +126,7 @@ export function QuickAddSheet({
             )}
 
             <fieldset className="mt-4">
-              <legend className="text-sm text-[#56565f]">Size</legend>
+              <legend className="text-sm text-[#5c5668]">Size</legend>
               <div className="mt-2 grid grid-cols-5 gap-2">
                 {SIZES.map((option) => {
                   const available = product.inStock.includes(option);
@@ -136,9 +139,9 @@ export function QuickAddSheet({
                       onClick={() => setSize(option)}
                       className={cn(
                         "h-10 rounded-lg border text-sm",
-                        !available && "border-[#e4e5ea] text-[#c9cbd4] line-through",
-                        available && size !== option && "border-[#c9cbd4]",
-                        size === option && "border-[#121214] bg-[#121214] text-white",
+                        !available && "border-[#e7e2ef] text-[#cdc7d9] line-through",
+                        available && size !== option && "border-[#cdc7d9]",
+                        size === option && "border-[#16121f] bg-[#16121f] text-white",
                       )}
                     >
                       {option}
@@ -154,7 +157,7 @@ export function QuickAddSheet({
                 value={quantity}
                 onChange={setQuantity}
                 label={`Quantity of ${product.name}`}
-                className="h-12 w-[104px] shrink-0 rounded-lg border-[#c9cbd4] text-sm"
+                className="h-12 w-[104px] shrink-0 rounded-lg border-[#cdc7d9] text-sm"
               />
               <button
                 type="button"
@@ -167,7 +170,13 @@ export function QuickAddSheet({
                 }}
                 className="bg-brand h-12 min-w-0 flex-1 rounded-lg text-sm font-medium text-white transition-opacity disabled:opacity-40"
               >
-                {size ? `Add to bag · ${formatNaira(product.price * quantity)}` : "Choose a size"}
+                {size ? (
+                  <>
+                    Add to bag · <Price ngn={product.price * quantity} />
+                  </>
+                ) : (
+                  "Choose a size"
+                )}
               </button>
             </div>
           </motion.div>
