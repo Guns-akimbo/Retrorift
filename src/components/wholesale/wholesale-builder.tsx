@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { colourName, productCopy, productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -33,7 +34,7 @@ const TAB_KEYS = {
 export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
   const router = useRouter();
   const { format: money } = useMoney();
-  const { t } = useT();
+  const { t, locale } = useT();
   const hydrated = useHydrated();
   const saved = useWholesale((state) => state.items[product.slug]);
   const setItem = useWholesale((state) => state.setItem);
@@ -128,7 +129,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-4 pb-10 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_520px] xl:gap-20">
+    <div className="mx-auto grid max-w-[2400px] gap-8 px-4 pt-4 pb-10 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_520px] xl:gap-20">
       {/* Gallery */}
       <div className="flex min-w-0 flex-col gap-3 lg:flex-row-reverse lg:self-start">
         <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)]">
@@ -143,7 +144,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             >
               <Image
                 src={mainImage}
-                alt={product.name}
+                alt={productName(locale, product)}
                 fill
                 priority
                 sizes="(min-width: 1024px) 520px, 100vw"
@@ -177,7 +178,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
           {t(`category.${product.category}`)} · {t("nav.wholesale")}
         </p>
         <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3b3546] uppercase">
-          {product.name}
+          {productName(locale, product)}
         </h1>
         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <p className="text-xl text-[#3b3546]">
@@ -253,8 +254,8 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                 <button
                   key={design.name}
                   type="button"
-                  title={design.name}
-                  aria-label={design.name}
+                  title={colourName(locale, design.name)}
+                  aria-label={colourName(locale, design.name)}
                   aria-pressed={on}
                   onClick={() => toggleDesign(design.name)}
                   className={cn(
@@ -313,7 +314,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
               <tbody className="divide-y divide-[#f0eef5]">
                 {designs.map((name) => (
                   <tr key={name}>
-                    <td className="px-2 py-2 sm:px-3" title={name}>
+                    <td className="px-2 py-2 sm:px-3" title={colourName(locale, name)}>
                       <div className="flex items-center gap-2">
                         <span className="relative size-8 shrink-0 overflow-hidden rounded-md bg-[#f4efe9]">
                           <Image
@@ -326,9 +327,9 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                         </span>
                         <span
                           className="hidden max-w-[80px] truncate text-xs sm:inline"
-                          title={name}
+                          title={colourName(locale, name)}
                         >
-                          {name}
+                          {colourName(locale, name)}
                         </span>
                       </div>
                     </td>
@@ -417,13 +418,16 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             disabled={!meetsMoq}
             onClick={() => {
               if (!save()) return;
-              toast.success(inOrder ? t("ws.updated") : t("ws.added", { name: product.name }), {
-                description: `${t("ws.pieces", { count: pieces })} · ${money(total)}`,
-                action: {
-                  label: t("ws.review"),
-                  onClick: () => router.push("/wholesale/checkout"),
+              toast.success(
+                inOrder ? t("ws.updated") : t("ws.added", { name: productName(locale, product) }),
+                {
+                  description: `${t("ws.pieces", { count: pieces })} · ${money(total)}`,
+                  action: {
+                    label: t("ws.review"),
+                    onClick: () => router.push("/wholesale/checkout"),
+                  },
                 },
-              });
+              );
             }}
             className="h-11 flex-1 rounded-lg border border-[#16121f] text-sm font-medium transition-colors hover:bg-[#16121f] hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit"
           >
@@ -435,7 +439,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
               onClick={() => {
                 removeItem(product.slug);
                 setGrid({});
-                toast(t("ws.removed", { name: product.name }));
+                toast(t("ws.removed", { name: productName(locale, product) }));
               }}
               className="h-11 rounded-lg px-4 text-sm text-[#5c5668] hover:text-red-600"
             >
@@ -475,9 +479,9 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
           <div role="tabpanel" className="pt-4 text-sm leading-relaxed text-[#3b3546]">
             {tab === "Product Details" && (
               <>
-                <p>{product.description}</p>
+                <p>{productCopy(locale, product).description}</p>
                 <ul className="mt-3 space-y-1.5">
-                  {product.details.map((d) => (
+                  {productCopy(locale, product).details.map((d) => (
                     <li key={d} className="flex gap-2">
                       <Check className="text-brand mt-0.5 size-4 shrink-0" /> {d}
                     </li>

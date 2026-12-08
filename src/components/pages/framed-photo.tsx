@@ -20,6 +20,7 @@ export function FramedPhoto({
         priority={priority}
         sizes="100vw"
         className="object-cover object-top"
+        unoptimized={!src.startsWith("/")}
       />
       <div className="absolute inset-0 bg-black/5" />
       <div className="absolute inset-4 border border-[#b297f8] md:inset-x-[3.5%] md:inset-y-[6%]" />

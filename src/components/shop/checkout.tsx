@@ -1,12 +1,12 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
-import { colourName } from "@/i18n/catalog";
+import { colourName, productName } from "@/i18n/catalog";
 import type { MessageKey } from "@/i18n/messages/en";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
-import { useState } from "react";
+import { useCallback, useState } from "react";
 import { useRouter } from "next/navigation";
 import { Controller, useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
@@ -77,6 +77,16 @@ const COUNTRIES = [
   "Kenya",
   "Other",
 ];
+// Region codes so country names can be shown in the shopper's language (the saved value stays English)
+const COUNTRY_CODES: Record<string, string> = {
+  Nigeria: "NG",
+  Ghana: "GH",
+  "United Kingdom": "GB",
+  "United States": "US",
+  Canada: "CA",
+  "South Africa": "ZA",
+  Kenya: "KE",
+};
 
 const schema = z.object({
   name: z.string().trim().min(2, "Enter your full name"),
@@ -118,6 +128,18 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
   const isWholesale = variant === "wholesale";
   const { format: money, isNaira } = useMoney();
   const { t, locale } = useT();
+  const countryLabel = useCallback(
+    (name: string) => {
+      if (name === "Other") return t("checkout.countryOther");
+      const code = COUNTRY_CODES[name];
+      try {
+        return code ? (new Intl.DisplayNames([locale], { type: "region" }).of(code) ?? name) : name;
+      } catch {
+        return name;
+      }
+    },
+    [locale, t],
+  );
   const router = useRouter();
   const hydrated = useHydrated();
   const lines = useBag((state) => state.lines);
@@ -167,7 +189,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         return {
           key: line.product.slug,
           image: info(designs[0])?.image ?? line.product.designs[0].image,
-          name: line.product.name,
+          name: productName(locale, line.product),
           badge: line.pieces,
           hexes: designs.map((d) => info(d)?.hex ?? "#ccc"),
           meta: `${designs.length > 1 ? t("ws.designs", { count: designs.length }) : designs[0]} · ${bySize
@@ -179,7 +201,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
     : items.map((item) => ({
         key: item.key,
         image: item.colourInfo.image,
-        name: item.product.name,
+        name: productName(locale, item.product),
         badge: item.quantity,
         hexes: [item.colourInfo.hex],
         meta: t("product.colourSize", { colour: colourName(locale, item.colour), size: item.size }),
@@ -270,7 +292,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               .filter(([, n]) => (n ?? 0) > 0)
               .map(([size, n]) => ({
                 slug: line.product.slug,
-                name: line.product.name,
+                name: productName(locale, line.product),
                 image: info?.image ?? line.product.designs[0].image,
                 colour: design,
                 colourHex: info?.hex ?? "#ccc",
@@ -282,7 +304,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         )
       : items.map((item) => ({
           slug: item.slug,
-          name: item.product.name,
+          name: productName(locale, item.product),
           image: item.colourInfo.image,
           colour: item.colour,
           colourHex: item.colourInfo.hex,
@@ -306,7 +328,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
   };
 
   return (
-    <div className="mx-auto grid max-w-[1600px] gap-12 px-4 pt-8 pb-20 md:px-[60px] md:pt-10 md:pb-[120px] lg:grid-cols-[582fr_585fr] lg:gap-[153px]">
+    <div className="mx-auto grid max-w-[2400px] gap-12 px-4 pt-8 pb-20 md:px-[60px] md:pt-10 md:pb-[120px] lg:grid-cols-[582fr_585fr] lg:gap-[153px]">
       {/* Left: details then payment */}
       <div>
         <ol aria-label={t("checkout.steps")} className="mb-8 flex items-center gap-3 text-sm">
@@ -348,7 +370,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               className="space-y-5"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-[30px] text-[#3b3546]">{t("checkout.shippingAddress")}</h1>
+                <h1 className="text-[28px] text-[#3b3546]">{t("checkout.shippingAddress")}</h1>
                 {isWholesale && (
                   <span className="bg-lilac rounded-full px-3 py-1 text-xs font-medium text-[#3f2b85]">
                     {t("checkout.wholesaleOrder")}
@@ -411,6 +433,8 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                           setValue("state", "");
                         }}
                         options={COUNTRIES}
+                        labelOf={countryLabel}
+                        searchPlaceholder={t("combobox.search")}
                         placeholder={t("checkout.selectCountry")}
                         invalid={!!errors.country}
                         describedBy={describe("country")}
@@ -429,6 +453,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                           value={field.value}
                           onChange={(value) => field.onChange(value)}
                           options={NIGERIAN_STATES}
+                          searchPlaceholder={t("combobox.search")}
                           placeholder={t("checkout.selectState")}
                           invalid={!!errors.state}
                           describedBy={describe("state")}
@@ -485,7 +510,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               exit={{ opacity: 0, x: 12 }}
               className="space-y-6"
             >
-              <h1 className="text-[30px] text-[#3b3546]">{t("checkout.stepPayment")}</h1>
+              <h1 className="text-[28px] text-[#3b3546]">{t("checkout.stepPayment")}</h1>
               {customer && (
                 <div className="flex items-start justify-between gap-4 rounded-lg border border-[#cdc7d9] p-5 text-sm leading-relaxed">
                   <div>

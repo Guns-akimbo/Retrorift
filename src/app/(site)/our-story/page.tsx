@@ -4,6 +4,10 @@ import Image from "@/components/ui/img";
 import { PageTitle } from "@/components/pages/page-heroes";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
+import { localize } from "@/i18n/content/localize";
+import { OUR_STORY } from "@/i18n/content/our-story";
+
+const tr = localize(OUR_STORY);
 
 export const metadata: Metadata = pageMetadata({
   title: "Our Story",
@@ -18,7 +22,7 @@ const FOUNDERS = [
   { name: "Blessing Blessing", role: "CEO", image: "/images/pages/founder-2.png" },
 ];
 
-const container = "mx-auto max-w-[1600px] px-4 md:px-[60px]";
+const container = "mx-auto max-w-[2400px] px-4 md:px-[60px]";
 
 function Photo({ src, alt, className }: { src: string; alt: string; className: string }) {
   return (
@@ -37,11 +41,7 @@ function Photo({ src, alt, className }: { src: string; alt: string; className: s
 export default function OurStoryPage() {
   return (
     <div className="bg-mist">
-      <PageTitle
-        lead="Our"
-        accent="Story"
-        intro="No basic fits. No playing safe. Just streetwear made for those who know how to show up and stand out."
-      />
+      <PageTitle lead={tr("lead")} accent={tr("accent")} intro={tr("intro")} />
 
       <div className="relative aspect-[4/3] md:aspect-[1440/720]">
         <Image
@@ -55,12 +55,7 @@ export default function OurStoryPage() {
       </div>
 
       <Reveal className="mx-auto max-w-[760px] px-4 py-16 text-center md:py-24">
-        <blockquote className="text-lg leading-relaxed md:text-xl">
-          &ldquo;Our modern-day hunger for more clothes and the latest trends, together with the
-          premium we put on looking good, has undermined our self-esteem, our health, the
-          environment, our finances, our morals – but we continue to be more ravenous than
-          ever.&rdquo;
-        </blockquote>
+        <blockquote className="text-lg leading-relaxed md:text-xl">{tr("quote")}</blockquote>
         <p className="text-muted mt-4 text-sm">Michelle Lee</p>
       </Reveal>
 
@@ -87,20 +82,13 @@ export default function OurStoryPage() {
           </div>
         </Reveal>
         <Reveal delay={0.1} className="max-w-[430px]">
-          <h2 className="font-display text-xl font-bold md:text-2xl">Sustainable Elegance</h2>
+          <h2 className="font-display text-xl font-bold md:text-2xl">{tr("elegance")}</h2>
           <div className="mt-4 space-y-4 text-base leading-relaxed">
-            <p>
-              At Retrorift, we believe in creating fashion that feels as good as it looks. Our
-              collections bring together timeless designs, quality craftsmanship and carefully
-              selected fabrics to create pieces you&apos;ll love wearing again and again.
-            </p>
-            <p>
-              From everyday essentials to statement pieces, every collection is curated to celebrate
-              individuality, comfort and effortless style.
-            </p>
+            <p>{tr("elegance1")}</p>
+            <p>{tr("elegance2")}</p>
           </div>
           <ButtonLink href="/shop" className="mt-8 w-full rounded-lg">
-            Discover our collections
+            {tr("discover")}
           </ButtonLink>
         </Reveal>
       </section>
@@ -114,9 +102,7 @@ export default function OurStoryPage() {
       >
         <Reveal>
           <p className="font-display mx-auto max-w-[900px] text-[clamp(1.25rem,2.4vw,2rem)] leading-snug font-bold uppercase">
-            Your style. Your rules. Your statement.
-            <br />
-            Built different. Worn loud.
+            {tr("manifesto")}
           </p>
         </Reveal>
       </section>
@@ -131,9 +117,7 @@ export default function OurStoryPage() {
         </Reveal>
         <Reveal delay={0.1} className="flex flex-col gap-6">
           <p className="mx-auto max-w-[560px] text-center text-base leading-relaxed md:pt-6">
-            Fashion should inspire confidence, celebrate individuality, and make every person feel
-            comfortable in their own style. We are committed to creating meaningful fashion
-            experiences through quality, creativity, and timeless design.
+            {tr("confidence")}
           </p>
           <Photo
             src="/images/pages/story-sitting.jpg"
@@ -145,7 +129,7 @@ export default function OurStoryPage() {
 
       <section className={`${container} mt-20 md:mt-[100px]`}>
         <Reveal>
-          <h2 className="font-display text-xl font-bold md:text-2xl">Meet Our Founders</h2>
+          <h2 className="font-display text-xl font-bold md:text-2xl">{tr("founders")}</h2>
         </Reveal>
         <div className="mt-6 grid gap-6 sm:grid-cols-2">
           {FOUNDERS.map((founder, i) => (
@@ -160,15 +144,12 @@ export default function OurStoryPage() {
                 />
               </div>
               <p className="mt-4 text-base">{founder.name}</p>
-              <p className="text-muted text-sm">{founder.role}</p>
+              <p className="text-muted text-sm">{tr("ceo")}</p>
             </Reveal>
           ))}
         </div>
         <Reveal className="mx-auto mt-14 max-w-[960px] text-center text-base leading-relaxed">
-          Behind every fashion brand is a story, a vision, and a love for style that inspires
-          everything it creates. For us, fashion is more than putting outfits together; it&apos;s
-          about self-expression, confidence, creativity and finding joy in the little details that
-          make every look unique.
+          {tr("behind")}
         </Reveal>
       </section>
 
@@ -177,20 +158,14 @@ export default function OurStoryPage() {
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-1/2 bg-[url('/brand/pattern-band.png')] bg-[length:900px_auto] opacity-20"
         />
-        <div className="relative mx-auto grid max-w-[1600px] items-center md:grid-cols-2">
+        <div className="relative mx-auto grid max-w-[2400px] items-center md:grid-cols-2">
           <Reveal className="px-4 py-16 md:py-0 md:pr-10 md:pl-[100px]">
             <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight font-bold">
-              Not just another fit.
-              <br />
-              It&apos;s a whole presence.
+              {tr("presence")}
             </h2>
-            <p className="mt-4 max-w-[480px] text-base leading-relaxed">
-              We believe style is more than what you wear; it&apos;s an expression of who you are.
-              Built around individuality, comfort and a love for street culture, we&apos;re creating
-              pieces that let you show up, stand out and stay true to your own style.
-            </p>
+            <p className="mt-4 max-w-[480px] text-base leading-relaxed">{tr("presenceBody")}</p>
             <ButtonLink href="/shop" className="mt-6 w-full rounded-lg sm:w-[420px]">
-              Discover our collections
+              {tr("discover")}
             </ButtonLink>
           </Reveal>
           <div className="relative aspect-[4/3] md:aspect-auto md:h-[580px]">

@@ -156,7 +156,7 @@ export function Overview() {
                   <t.icon className="size-4" />
                 </span>
               </div>
-              <p className="mt-3 text-[20px] font-semibold tracking-tight text-[#16121f] tabular-nums md:text-[22px]">
+              <p className="mt-3 text-[18px] font-semibold tracking-tight text-[#16121f] tabular-nums md:text-[20px]">
                 {t.value}
               </p>
               {"delta" in t && t.delta !== undefined ? (

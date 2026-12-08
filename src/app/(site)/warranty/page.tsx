@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PolicyPage } from "@/components/pages/policy-page";
+import { ByLocale } from "@/components/ui/by-locale";
 import { WARRANTY } from "@/data/policies";
+import { WARRANTY_FR } from "@/i18n/content/policies.fr";
+import { WARRANTY_ES } from "@/i18n/content/policies.es";
 
 export const metadata: Metadata = pageMetadata({
   title: "Warranty",
@@ -11,5 +14,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <PolicyPage {...WARRANTY} />;
+  return (
+    <ByLocale
+      en={<PolicyPage {...WARRANTY} />}
+      fr={<PolicyPage {...WARRANTY_FR} locale="fr" />}
+      es={<PolicyPage {...WARRANTY_ES} locale="es" />}
+    />
+  );
 }

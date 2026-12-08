@@ -4,6 +4,8 @@ import Image from "@/components/ui/img";
 import { PatternHero } from "@/components/pages/page-heroes";
 import { FramedPhoto } from "@/components/pages/framed-photo";
 import { Reveal } from "@/components/ui/reveal";
+import { ByLocale } from "@/components/ui/by-locale";
+import { SUSTAINABILITY_COPY, type SustainabilityCopy } from "@/i18n/content/sustainability";
 
 export const metadata: Metadata = pageMetadata({
   title: "Sustainability",
@@ -17,44 +19,25 @@ export const metadata: Metadata = pageMetadata({
 // brand, so it says "At Retrorift" here.
 
 const grey = "bg-[#eaebee]"; // the design's 80% white over grey #989AAB
-const container = "mx-auto max-w-[1600px] px-4 md:px-[100px]";
+const container = "mx-auto max-w-[2400px] px-4 md:px-[100px]";
 
-export default function SustainabilityPage() {
+function Sustainability({ c }: { c: SustainabilityCopy }) {
   return (
     <>
-      <PatternHero title="Sustainability at Retrorift" tall />
+      <PatternHero title={c.title} tall />
 
-      <Reveal className="mx-auto max-w-[1600px] space-y-3 px-4 py-14 text-lg leading-snug md:px-[58px] md:py-[77px] md:text-2xl">
-        <p>
-          We acknowledge that the fashion and textile industry is not inherently sustainable. In
-          fact, the idea of a &ldquo;sustainable fashion brand&rdquo; can seem contradictory.
-        </p>
-        <p>
-          Ideally, the most sustainable choice would be to stop producing new clothes altogether.
-          However, we understand that this is not realistic. Fashion plays an important role in our
-          everyday lives, and the textile industry is one of the largest industries in the world,
-          providing livelihoods for millions of people.
-        </p>
-        <p>
-          At Retrorift, we are committed to making continuous improvements by adopting more
-          sustainable practices that reduce the environmental impact of our production and daily
-          operations.
-        </p>
-        <p>
-          We are always exploring better fabric options and more responsible production methods. Our
-          journey involves constant learning, growth, and a commitment to doing better. Above all,
-          we believe in being transparent and honest with our customers. We will never make
-          misleading sustainability claims or use environmental responsibility as a marketing
-          gimmick.
-        </p>
+      <Reveal className="mx-auto max-w-[2400px] space-y-3 px-4 py-14 text-lg leading-snug md:px-[58px] md:py-[77px] md:text-2xl">
+        {c.intro.map((text) => (
+          <p key={text}>{text}</p>
+        ))}
       </Reveal>
 
       <section className={grey}>
-        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-4 py-14 md:grid-cols-[766fr_614fr] md:px-[30px] md:py-[68px]">
+        <div className="mx-auto grid max-w-[2400px] items-center gap-8 px-4 py-14 md:grid-cols-[766fr_614fr] md:px-[30px] md:py-[68px]">
           <Reveal>
             <Image
               src="/images/pages/sus-pillars-wheel.png"
-              alt="The pillars of a great fashion product: Style (does it align with the brand's aesthetic and current fashion trends?), Performance (does it deliver on quality, durability, comfort and value?) and Impact (does the material and production process minimise environmental impact and support responsible fashion?)"
+              alt={c.wheelAlt}
               width={1319}
               height={1193}
               sizes="(min-width: 768px) 53vw, 100vw"
@@ -63,56 +46,32 @@ export default function SustainabilityPage() {
           </Reveal>
           <Reveal delay={0.1} className="max-w-[487px] md:max-w-[614px]">
             <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">
-              Product Performance
+              {c.performanceTitle}
             </h2>
             <div className="mt-6 max-w-[487px] space-y-6 text-lg leading-snug md:mt-8 md:text-2xl">
-              <p>
-                Every product from our brand is expected to meet customer expectations and comply
-                with our Performance Standards for Raw Materials and Finished Products. These
-                standards help ensure that products remain durable under different environmental
-                conditions and that materials do not cause unwanted reactions during the
-                manufacturing process.
-              </p>
-              <p>
-                To maintain our high standards of craftsmanship, we use an internal framework called
-                &ldquo;Style, Performance and Impact.&rdquo; This framework guides the development
-                of every product across our brands while informing decisions about environmentally
-                responsible materials and investments in material innovation.
-              </p>
+              {c.performance.map((text) => (
+                <p key={text}>{text}</p>
+              ))}
             </div>
           </Reveal>
         </div>
       </section>
 
-      <FramedPhoto
-        src="/images/pages/sus-photo.jpg"
-        alt="A model standing still while two people walk past in motion blur"
-      />
+      <FramedPhoto src="/images/pages/sus-photo.jpg" alt={c.photoAlt} />
 
       <section className={grey}>
         <Reveal className={`${container} space-y-5 py-14 md:py-20`}>
-          <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">
-            Creating Products with Care
-          </h2>
-          <p className="max-w-[1000px] text-lg leading-snug md:text-2xl">
-            We are committed to exploring innovative materials and adopting more responsible
-            production methods. Our approach focuses on reducing waste and pollution, extending the
-            life of our products, and supporting practices that help protect and restore the natural
-            environment.
-          </p>
+          <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">{c.careTitle}</h2>
+          <p className="max-w-[1000px] text-lg leading-snug md:text-2xl">{c.careText}</p>
         </Reveal>
       </section>
 
       <section>
         <Reveal className={`${container} space-y-5 py-14 md:py-20`}>
           <h2 className="font-display text-[clamp(1.5rem,2.3vw,2rem)] font-bold">
-            Supporting Our Communities
+            {c.communityTitle}
           </h2>
-          <p className="max-w-[1000px] text-lg leading-snug md:text-2xl">
-            We are committed to strengthening the communities where our employees live and work. We
-            also strive to equip our supply chain partners with the resources, knowledge, and
-            support they need to grow and thrive in the regions where we operate.
-          </p>
+          <p className="max-w-[1000px] text-lg leading-snug md:text-2xl">{c.communityText}</p>
         </Reveal>
       </section>
 
@@ -120,7 +79,7 @@ export default function SustainabilityPage() {
         <div className="relative aspect-[16/10] md:absolute md:inset-0 md:aspect-auto">
           <Image
             src="/images/pages/sus-ceo.jpg"
-            alt="Blessing Friday, Chief Executive Officer of Retrorift, smiling in a burgundy suit"
+            alt={c.ceoAlt}
             fill
             sizes="100vw"
             className="object-cover object-[75%_20%]"
@@ -135,17 +94,25 @@ export default function SustainabilityPage() {
         </div>
         <Reveal className="relative px-4 py-12 md:absolute md:top-[223px] md:left-[111px] md:p-0">
           <blockquote className="font-display max-w-[635px] text-xl leading-snug font-semibold md:text-2xl">
-            Through thoughtful design, innovative materials, and more responsible sourcing, we are
-            bringing together timeless style and modern creativity to shape fashion that evolves
-            with changing trends while staying true to our brand identity.
+            {c.quote}
           </blockquote>
           <div className="mt-8 md:mt-10">
-            <p className="text-2xl md:text-[22px]">Blessing Friday</p>
-            <p className="text-lg md:text-xl">Chief Executive Officer</p>
+            <p className="text-2xl md:text-[20px]">Blessing Friday</p>
+            <p className="text-lg md:text-xl">{c.ceoRole}</p>
             <p className="text-base">Retrorift</p>
           </div>
         </Reveal>
       </section>
     </>
+  );
+}
+
+export default function SustainabilityPage() {
+  return (
+    <ByLocale
+      en={<Sustainability c={SUSTAINABILITY_COPY.en} />}
+      fr={<Sustainability c={SUSTAINABILITY_COPY.fr} />}
+      es={<Sustainability c={SUSTAINABILITY_COPY.es} />}
+    />
   );
 }

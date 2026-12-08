@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
-import { colourName } from "@/i18n/catalog";
+import { colourName, productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -36,7 +36,10 @@ export function ProductCard({
 
   const quickAdd = (size: Size) => {
     add({ slug: product.slug, colour: colour.name, size });
-    notifyAddedToBag(product.name, t("product.colourSize", { colour: colourName(locale, colour.name), size }));
+    notifyAddedToBag(
+      product.name,
+      t("product.colourSize", { colour: colourName(locale, colour.name), size }),
+    );
     setJustAdded(size);
     setTimeout(() => setJustAdded(null), 1500);
   };
@@ -44,7 +47,7 @@ export function ProductCard({
   return (
     <article className={cn("group", className)}>
       <div className="relative aspect-[280/348] overflow-hidden bg-[#f4efe9]">
-        <Link href={href} aria-label={product.name} className="absolute inset-0">
+        <Link href={href} aria-label={productName(locale, product)} className="absolute inset-0">
           <Image
             key={colour.image}
             src={colour.image}
@@ -91,7 +94,7 @@ export function ProductCard({
                     onClick={() => quickAdd(size)}
                     aria-label={
                       available
-                        ? t("product.addSizeAria", { name: product.name, size })
+                        ? t("product.addSizeAria", { name: productName(locale, product), size })
                         : t("product.sizeSoldOut", { size })
                     }
                     className={cn(
@@ -115,7 +118,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            aria-label={t("product.quickAddAria", { name: product.name })}
+            aria-label={t("product.quickAddAria", { name: productName(locale, product) })}
             className="bg-ink absolute right-2 bottom-2 grid size-9 place-items-center rounded-full text-white md:hidden"
           >
             <Plus className="size-5" />
@@ -125,7 +128,7 @@ export function ProductCard({
 
       <div className="mt-3 flex items-start justify-between gap-3">
         <Link href={href} className="min-w-0">
-          <h3 className="text-[14px] text-[#5c5668]">{product.name}</h3>
+          <h3 className="text-[14px] text-[#5c5668]">{productName(locale, product)}</h3>
           <p className={cn("mt-1 text-lg", soldOut && "text-[#9b95ab]")}>
             <Price ngn={product.price} />
           </p>

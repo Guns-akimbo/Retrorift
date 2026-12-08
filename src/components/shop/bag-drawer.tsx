@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
-import { colourName } from "@/i18n/catalog";
+import { colourName, productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -100,14 +100,14 @@ export function BagDrawer() {
                       >
                         <Image
                           src={item.colourInfo.image}
-                          alt={item.product.name}
+                          alt={productName(locale, item.product)}
                           fill
                           sizes="129px"
                           className="object-cover"
                         />
                       </Link>
                       <div className="flex min-w-0 flex-1 flex-col text-sm">
-                        <p>{item.product.name}</p>
+                        <p>{productName(locale, item.product)}</p>
                         <p className="mt-1.5">
                           <Price ngn={item.product.price} />
                         </p>
@@ -118,7 +118,7 @@ export function BagDrawer() {
                             value={item.quantity}
                             onChange={(quantity) => setQuantity(item.key, quantity)}
                             className="h-8 w-[123px] text-sm"
-                            label={t("bag.quantityOf", { name: item.product.name })}
+                            label={t("bag.quantityOf", { name: productName(locale, item.product) })}
                           />
                           <button
                             type="button"

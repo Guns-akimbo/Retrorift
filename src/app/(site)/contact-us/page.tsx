@@ -5,6 +5,8 @@ import { PhotoHero } from "@/components/pages/page-heroes";
 import { ContactForm } from "@/components/pages/contact-form";
 import { Reveal } from "@/components/ui/reveal";
 import { STORE } from "@/data/site";
+import { ByLocale } from "@/components/ui/by-locale";
+import { T } from "@/components/ui/t";
 
 export const metadata: Metadata = pageMetadata({
   title: "Contact Us",
@@ -19,7 +21,7 @@ function InfoCard({
   children,
 }: {
   icon: typeof Mail;
-  label: string;
+  label: React.ReactNode;
   children: React.ReactNode;
 }) {
   return (
@@ -29,7 +31,7 @@ function InfoCard({
       </span>
       <div>
         <p className="text-brand text-sm">{label}</p>
-        <div className="mt-1 text-lg leading-snug text-[#2c1a6b] md:text-[20px]">{children}</div>
+        <div className="mt-1 text-lg leading-snug text-[#2c1a6b] md:text-[18px]">{children}</div>
       </div>
     </div>
   );
@@ -39,14 +41,20 @@ export default function ContactPage() {
   return (
     <>
       <PhotoHero
-        title="CONTACT US"
-        intro="Have a question, need assistance, or just want to say hello? We're always happy to hear from you. Reach out, and let's make your experience with us a great one."
+        title={<ByLocale en="CONTACT US" fr="NOUS CONTACTER" es="CONTÁCTANOS" />}
+        intro={
+          <ByLocale
+            en="Have a question, need assistance, or just want to say hello? We're always happy to hear from you. Reach out, and let's make your experience with us a great one."
+            fr="Une question, besoin d’aide ou simplement envie de dire bonjour ? Nous sommes toujours ravis d’avoir de vos nouvelles. Écrivez-nous, et faisons de votre expérience avec nous un vrai plaisir."
+            es="¿Tienes una pregunta, necesitas ayuda o solo quieres saludar? Siempre nos alegra saber de ti. Escríbenos y hagamos que tu experiencia con nosotros sea genial."
+          />
+        }
         image="/images/pages/contact-hero.jpg"
         alt="A smiling customer support agent wearing a headset at her desk"
       />
-      <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-16 md:grid-cols-2 md:gap-[100px] md:px-[60px] md:py-[128px]">
+      <div className="mx-auto grid max-w-[2400px] gap-12 px-4 py-16 md:grid-cols-2 md:gap-[100px] md:px-[60px] md:py-[128px]">
         <Reveal className="space-y-6 md:max-w-[506px]">
-          <InfoCard icon={MapPin} label="Store Location">
+          <InfoCard icon={MapPin} label={<T k="contact.storeLocation" />}>
             <a
               href={STORE.mapsUrl}
               target="_blank"
@@ -56,14 +64,16 @@ export default function ContactPage() {
               {STORE.addressLines.join(" ")}
             </a>
           </InfoCard>
-          <InfoCard icon={Mail} label="Email us">
+          <InfoCard icon={Mail} label={<T k="contact.emailUs" />}>
             <a href={`mailto:${STORE.email}`} className="break-all hover:underline">
               {STORE.email}
             </a>
           </InfoCard>
         </Reveal>
         <Reveal delay={0.1}>
-          <h2 className="mb-6 text-2xl">Customer Support</h2>
+          <h2 className="mb-6 text-2xl">
+            <T k="contact.support" />
+          </h2>
           <ContactForm />
         </Reveal>
       </div>

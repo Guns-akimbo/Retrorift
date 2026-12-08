@@ -70,7 +70,7 @@ function Notice({
 }) {
   return (
     <div className="mt-10">
-      <h1 className="font-display text-[22px] font-bold">{title}</h1>
+      <h1 className="font-display text-[20px] font-bold">{title}</h1>
       <p className="mt-2 text-[14px] text-[#5c5668]">{body}</p>
       <div className="mt-6 flex flex-col items-start gap-3">
         {children}
@@ -194,7 +194,7 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
           <span className="text-brand grid size-12 place-items-center rounded-full bg-[#f1ebff]">
             <PartyPopper className="size-6" />
           </span>
-          <h1 className="font-display mt-5 text-[22px] font-bold">You&apos;re all set</h1>
+          <h1 className="font-display mt-5 text-[20px] font-bold">You&apos;re all set</h1>
           <p className="mt-2 text-[14px] text-[#5c5668]">
             {company.name} is now a Retrorift delivery partner. Orders assigned to you will appear
             in My deliveries.
@@ -207,7 +207,7 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
         <form onSubmit={next} noValidate className="mt-5">
           {step === 0 && (
             <>
-              <h1 className="font-display text-[22px] font-bold">Welcome, {partner.name}</h1>
+              <h1 className="font-display text-[20px] font-bold">Welcome, {partner.name}</h1>
               <p className="mt-1 text-[14px] text-[#5c5668]">
                 You&apos;ve been invited to deliver orders for Retrorift. Create a password to get
                 started.
@@ -247,7 +247,7 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
           )}
           {step === 1 && (
             <>
-              <h1 className="font-display text-[22px] font-bold">Your company</h1>
+              <h1 className="font-display text-[20px] font-bold">Your company</h1>
               <p className="mt-1 text-[14px] text-[#5c5668]">
                 The Retrorift team uses these to reach you about deliveries.
               </p>
@@ -301,7 +301,7 @@ function JoinSteps({ partner, onActivate }: { partner: AdminPartner; onActivate:
           )}
           {step === 2 && (
             <>
-              <h1 className="font-display text-[22px] font-bold">Set your delivery prices</h1>
+              <h1 className="font-display text-[20px] font-bold">Set your delivery prices</h1>
               <p className="mt-1 text-[14px] text-[#5c5668]">
                 Retrorift adds your price to the customer&apos;s total at checkout, so enter what
                 you charge to deliver.

@@ -2,10 +2,30 @@ import { PatternHero } from "@/components/pages/page-heroes";
 import { StillQuestions } from "@/components/pages/still-questions";
 import { Reveal } from "@/components/ui/reveal";
 import { POLICY } from "@/data/site";
+import type { Locale } from "@/i18n/locales";
+import { localDate } from "@/i18n/content/dates";
 
 export type PolicySection = {
   heading: string;
   body: (string | { list: string[] })[];
+};
+
+const LABELS: Record<Locale, { onThisPage: string; lastUpdated: string; draft: string }> = {
+  en: {
+    onThisPage: "On this page",
+    lastUpdated: "Last updated",
+    draft: "This is a draft and will be reviewed before the site goes live.",
+  },
+  fr: {
+    onThisPage: "Sur cette page",
+    lastUpdated: "Dernière mise à jour :",
+    draft: "Ceci est une version provisoire, qui sera relue avant la mise en ligne du site.",
+  },
+  es: {
+    onThisPage: "En esta página",
+    lastUpdated: "Última actualización:",
+    draft: "Este es un borrador y se revisará antes de que el sitio se publique.",
+  },
 };
 
 /**
@@ -17,23 +37,27 @@ export function PolicyPage({
   intro,
   sections,
   draft = false,
+  locale = "en",
   children,
 }: {
   title: string;
   intro: string;
   sections: PolicySection[];
   draft?: boolean;
+  /** Language of the copy passed in; sets the page's own labels and date. */
+  locale?: Locale;
   children?: React.ReactNode;
 }) {
+  const labels = LABELS[locale];
   return (
     <>
       <PatternHero title={title} intro={intro} />
-      <div className="mx-auto max-w-[1600px] px-4 py-14 md:px-[90px] md:py-20">
+      <div className="mx-auto max-w-[2400px] px-4 py-14 md:px-[90px] md:py-20">
         <div className="grid gap-12 lg:grid-cols-[220px_1fr] lg:gap-20">
-          <nav aria-label="On this page" className="hidden lg:block">
+          <nav aria-label={labels.onThisPage} className="hidden lg:block">
             <div className="sticky top-28">
               <p className="text-muted mb-4 text-xs font-medium tracking-wide uppercase">
-                On this page
+                {labels.onThisPage}
               </p>
               <ul className="space-y-2.5 text-sm">
                 {sections.map((section, i) => (
@@ -48,10 +72,12 @@ export function PolicyPage({
           </nav>
 
           <article className="max-w-[760px]">
-            <p className="text-muted text-sm">Last updated {POLICY.lastUpdated}</p>
+            <p className="text-muted text-sm">
+              {labels.lastUpdated} {localDate(POLICY.lastUpdated, locale)}
+            </p>
             {draft && (
               <p className="bg-lilac mt-4 rounded-lg px-4 py-3 text-sm text-[#2c1a6b]">
-                This is a draft and will be reviewed before the site goes live.
+                {labels.draft}
               </p>
             )}
             {children}

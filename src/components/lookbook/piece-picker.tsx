@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import { useEffect, useMemo, useRef, useState } from "react";
@@ -32,7 +33,7 @@ export function PiecePicker({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState("");
-  const { t } = useT();
+  const { t, locale } = useT();
   const [type, setType] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -65,6 +66,7 @@ export function PiecePicker({
         (!type || p.type === type) &&
         (!q ||
           p.name.toLowerCase().includes(q) ||
+          productName(locale, p).toLowerCase().includes(q) ||
           p.colours.some((c) => c.name.toLowerCase().includes(q))),
     );
   }, [products, query, type]);
@@ -186,7 +188,9 @@ export function PiecePicker({
                               </span>
                             )}
                           </span>
-                          <span className="mt-1.5 block truncate text-sm">{product.name}</span>
+                          <span className="mt-1.5 block truncate text-sm">
+                            {productName(locale, product)}
+                          </span>
                           <span className="block text-xs text-[#5c5668]">
                             <Price ngn={product.price} />
                           </span>

@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
-import { colourName as localColour, productCopy } from "@/i18n/catalog";
+import { colourName as localColour, productCopy, productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -72,7 +72,7 @@ export function ProductDetail({ product }: { product: Product }) {
     if (!requireSize() || !size) return;
     add({ slug: product.slug, colour: colour.name, size }, quantity);
     notifyAddedToBag(
-      product.name,
+      productName(locale, product),
       t("product.colourSize", { colour: localColour(locale, colour.name), size }),
       quantity,
     );
@@ -85,10 +85,10 @@ export function ProductDetail({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-4 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-20">
+    <div className="mx-auto grid max-w-[2400px] gap-8 px-4 pt-4 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 xl:grid-cols-[minmax(0,1.25fr)_minmax(480px,1fr)] xl:gap-20">
       {/* Gallery: thumbnails down the side on desktop, under the photo on phones */}
       <div className="flex flex-col gap-3 lg:flex-row-reverse">
-        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)]">
+        <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)] xl:max-h-[min(1100px,calc(100vh+200px))]">
           <AnimatePresence mode="wait" initial={false}>
             <motion.div
               key={mainImage}
@@ -103,7 +103,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 alt={`${product.name} in ${colour.name}`}
                 fill
                 priority
-                sizes="(min-width: 1024px) 760px, 100vw"
+                sizes="(min-width: 1280px) 55vw, (min-width: 1024px) 760px, 100vw"
                 className={isCutout(mainImage) ? "object-contain p-10" : "object-cover object-top"}
               />
             </motion.div>
@@ -146,10 +146,10 @@ export function ProductDetail({ product }: { product: Product }) {
       </div>
 
       {/* Details: stays in view beside the photo */}
-      <div className="lg:sticky lg:top-[110px] lg:self-start">
+      <div className="w-full lg:sticky lg:top-[110px] lg:max-w-[560px] lg:self-start">
         <p className="text-sm text-[#5c5668]">{t(`category.${product.category}`)}</p>
         <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3b3546] uppercase">
-          {product.name}
+          {productName(locale, product)}
         </h1>
         <p className="mt-1.5 flex items-center gap-3 text-xl text-[#3b3546]">
           <Price ngn={product.price} />

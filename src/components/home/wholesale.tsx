@@ -17,7 +17,7 @@ const TILES = [
 export function Wholesale() {
   return (
     <section aria-label="Wholesale">
-      <Reveal className="mx-auto max-w-[1600px] px-4 md:px-14">
+      <Reveal className="mx-auto max-w-[2400px] px-4 md:px-14">
         <h2 className="font-display text-[clamp(1.5rem,8vw,2.9rem)] leading-none font-extrabold uppercase">
           <T k="nav.wholesale" />
         </h2>

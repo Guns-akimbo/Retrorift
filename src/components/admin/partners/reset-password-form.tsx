@@ -40,7 +40,7 @@ export function ResetPasswordForm() {
         <span className="grid size-12 place-items-center rounded-full bg-[#e8f8ee] text-[#1f7a3a]">
           <CircleCheck className="size-6" />
         </span>
-        <h1 className="font-display mt-5 text-[22px] font-bold">Password updated</h1>
+        <h1 className="font-display mt-5 text-[20px] font-bold">Password updated</h1>
         <p className="mt-2 text-[14px] text-[#5c5668]">Sign in with your new password.</p>
         <Link
           href="/admin/login"
@@ -54,7 +54,7 @@ export function ResetPasswordForm() {
 
   return (
     <>
-      <h1 className="font-display mt-10 text-[22px] font-bold">Set a new password</h1>
+      <h1 className="font-display mt-10 text-[20px] font-bold">Set a new password</h1>
       <p className="mt-1 text-[14px] text-[#5c5668]">
         Choose something you haven&apos;t used here before.
       </p>

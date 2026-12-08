@@ -11,7 +11,7 @@ export function AdminHeader({
   return (
     <header className="flex flex-wrap items-end justify-between gap-4 px-4 pt-6 md:px-8 md:pt-9">
       <div className="min-w-0">
-        <h1 className="font-display text-[22px] leading-tight font-bold text-[#16121f] md:text-[28px]">
+        <h1 className="font-display text-[20px] leading-tight font-bold text-[#16121f] md:text-[26px]">
           {title}
         </h1>
         {description && <p className="mt-1 text-sm text-[#5c5668]">{description}</p>}

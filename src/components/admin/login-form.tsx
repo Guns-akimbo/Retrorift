@@ -73,7 +73,7 @@ export function LoginForm() {
 
   return (
     <>
-      <h1 className="font-display mt-10 text-[28px] font-bold">Welcome back</h1>
+      <h1 className="font-display mt-10 text-[26px] font-bold">Welcome back</h1>
       <p className="mt-1 text-[14px] text-[#5c5668]">Sign in to the Retrorift back office.</p>
 
       <div className="mt-6 rounded-xl border border-dashed border-[#c3b0fa] bg-[#faf8ff] p-3">

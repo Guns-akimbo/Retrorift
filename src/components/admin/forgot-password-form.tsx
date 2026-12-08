@@ -34,7 +34,7 @@ export function ForgotPasswordForm() {
           <span className="text-brand grid size-12 place-items-center rounded-full bg-[#f1ebff]">
             <MailCheck className="size-6" />
           </span>
-          <h1 className="font-display mt-5 text-[22px] font-bold">Check your inbox</h1>
+          <h1 className="font-display mt-5 text-[20px] font-bold">Check your inbox</h1>
           <p className="mt-2 text-[14px] text-[#5c5668]">
             If <span className="font-medium text-[#16121f]">{email}</span> has an account,
             we&apos;ve sent a link to set a new password. It expires in 30 minutes.
@@ -55,7 +55,7 @@ export function ForgotPasswordForm() {
         </div>
       ) : (
         <>
-          <h1 className="font-display mt-6 text-[22px] font-bold">Reset your password</h1>
+          <h1 className="font-display mt-6 text-[20px] font-bold">Reset your password</h1>
           <p className="mt-1 text-[14px] text-[#5c5668]">
             Enter your work email and we&apos;ll send you a reset link.
           </p>

@@ -80,7 +80,7 @@ function ShopMenu({ open, onClose, t }: { open: boolean; onClose: () => void; t:
           transition={{ duration: 0.18 }}
           className="absolute inset-x-0 top-full hidden border-t border-[#ede9f3] bg-white shadow-[0_24px_40px_-24px_rgba(18,18,20,0.25)] xl:block"
         >
-          <div className="mx-auto flex max-w-[1600px] justify-between gap-10 p-10">
+          <div className="mx-auto flex max-w-[2400px] justify-between gap-10 p-10">
             <div className="flex gap-[clamp(3rem,10vw,193px)]">
               {MENU_COLUMNS.map((column) => (
                 <div key={column.title}>
@@ -194,7 +194,7 @@ export function Header() {
         )}
         onMouseLeave={closeShopSoon}
       >
-        <div className="mx-auto flex h-16 max-w-[1600px] items-center justify-between gap-6 px-4 md:h-[77px] md:px-8 xl:px-[60px]">
+        <div className="mx-auto flex h-16 max-w-[2400px] items-center justify-between gap-6 px-4 md:h-[77px] md:px-[60px]">
           <Link href="/" aria-label={t("nav.home")} className="shrink-0">
             <Image
               src="/brand/logo.png"

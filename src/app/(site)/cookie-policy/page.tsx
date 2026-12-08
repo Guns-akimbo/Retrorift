@@ -1,7 +1,10 @@
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
 import { PolicyPage } from "@/components/pages/policy-page";
+import { ByLocale } from "@/components/ui/by-locale";
 import { COOKIES } from "@/data/policies";
+import { COOKIES_FR } from "@/i18n/content/policies.fr";
+import { COOKIES_ES } from "@/i18n/content/policies.es";
 
 export const metadata: Metadata = pageMetadata({
   title: "Cookie Policy",
@@ -10,5 +13,11 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function Page() {
-  return <PolicyPage {...COOKIES} />;
+  return (
+    <ByLocale
+      en={<PolicyPage {...COOKIES} />}
+      fr={<PolicyPage {...COOKIES_FR} locale="fr" />}
+      es={<PolicyPage {...COOKIES_ES} locale="es" />}
+    />
+  );
 }

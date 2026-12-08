@@ -35,7 +35,7 @@ export function WholesaleOrderBar() {
           transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
           className="fixed inset-x-0 bottom-0 z-40 border-t border-[#ede9f3] bg-white/95 backdrop-blur"
         >
-          <div className="mx-auto flex max-w-[1600px] items-center justify-between gap-4 px-4 py-3 md:px-[60px]">
+          <div className="mx-auto flex max-w-[2400px] items-center justify-between gap-4 px-4 py-3 md:px-[60px]">
             <div className="min-w-0">
               <p className="text-xs text-[#9b95ab]">{t("ws.yourOrder")}</p>
               <p className="truncate text-sm font-medium">

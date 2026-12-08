@@ -139,7 +139,7 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
     <form onSubmit={submit} noValidate className="px-4 pt-6 md:px-8 md:pt-8">
       <BackLink />
       <div className="mt-4 flex flex-wrap items-center gap-3">
-        <h1 className="font-display text-[22px] leading-tight font-bold md:text-[28px]">
+        <h1 className="font-display text-[20px] leading-tight font-bold md:text-[26px]">
           {isNew ? "New collection" : initial.label}
         </h1>
         {!isNew && (

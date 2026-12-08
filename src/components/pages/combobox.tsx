@@ -20,6 +20,8 @@ export function Combobox({
   placeholder = "Select",
   invalid,
   describedBy,
+  labelOf = (option) => option,
+  searchPlaceholder,
 }: {
   id: string;
   value: string;
@@ -28,6 +30,9 @@ export function Combobox({
   placeholder?: string;
   invalid?: boolean;
   describedBy?: string;
+  /** Text shown for an option (e.g. a translated country name); the value stays the same */
+  labelOf?: (option: string) => string;
+  searchPlaceholder?: string;
 }) {
   const [open, setOpen] = useState(false);
   const [query, setQuery] = useState("");
@@ -41,12 +46,11 @@ export function Combobox({
     const q = query.trim().toLowerCase();
     if (!q) return options;
     // Names starting with the query first, then ones containing it
-    const starts = options.filter((o) => o.toLowerCase().startsWith(q));
-    const contains = options.filter(
-      (o) => !o.toLowerCase().startsWith(q) && o.toLowerCase().includes(q),
-    );
+    const text = (o: string) => labelOf(o).toLowerCase();
+    const starts = options.filter((o) => text(o).startsWith(q));
+    const contains = options.filter((o) => !text(o).startsWith(q) && text(o).includes(q));
     return [...starts, ...contains];
-  }, [options, query]);
+  }, [options, query, labelOf]);
 
   useEffect(() => {
     if (!open) return;
@@ -120,9 +124,11 @@ export function Combobox({
           aria-invalid={invalid}
           aria-describedby={describedBy}
           autoComplete="off"
-          value={open ? query : value}
+          value={open ? query : value ? labelOf(value) : ""}
           placeholder={
-            open ? `Search ${placeholder.toLowerCase().replace(/^select /, "")}…` : placeholder
+            open
+              ? (searchPlaceholder ?? `Search ${placeholder.toLowerCase().replace(/^select /, "")}…`)
+              : placeholder
           }
           onChange={(event) => {
             setQuery(event.target.value);
@@ -178,7 +184,7 @@ export function Combobox({
                     option === value && "font-medium text-[#3f2b85]",
                   )}
                 >
-                  {option}
+                  {labelOf(option)}
                   {option === value && <Check className="text-brand size-4" />}
                 </li>
               ))

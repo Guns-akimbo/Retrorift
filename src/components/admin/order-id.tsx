@@ -14,7 +14,7 @@ export function OrderId({
     <span
       className={cn(
         "inline-flex items-center rounded-md border border-[#e7e2ef] bg-[#f7f5fa] font-mono tracking-tight text-[#3b3546] tabular-nums",
-        size === "sm" ? "h-6 px-1.5 text-[12px]" : "h-9 px-2.5 text-[17px] md:text-[20px]",
+        size === "sm" ? "h-6 px-1.5 text-[12px]" : "h-9 px-2.5 text-[17px] md:text-[18px]",
         className,
       )}
     >

@@ -26,7 +26,7 @@ export default function TrackOrderPage() {
   return (
     <div className="mx-auto flex max-w-[508px] flex-col items-center px-4 pt-20 pb-28 md:pt-[125px] md:pb-[250px]">
       <Image src="/brand/logo.png" alt="Retrorift" width={164} height={32} className="h-8 w-auto" />
-      <h1 className="mt-6 text-[22px]">{t("track.formTitle")}</h1>
+      <h1 className="mt-6 text-[20px]">{t("track.formTitle")}</h1>
       <form
         noValidate
         suppressHydrationWarning

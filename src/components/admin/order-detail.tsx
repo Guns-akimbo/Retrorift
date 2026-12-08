@@ -124,7 +124,7 @@ export function OrderDetail({
           <div className="min-w-0">
             <div className="flex flex-wrap items-center gap-3">
               <h1 className="flex items-center gap-2">
-                <span className="font-display text-[20px] font-bold md:text-[22px]">Order</span>
+                <span className="font-display text-[18px] font-bold md:text-[20px]">Order</span>
                 <OrderId value={order.orderNumber} size="lg" />
               </h1>
               <StatusPill status={order.status} />

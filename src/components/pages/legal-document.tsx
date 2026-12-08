@@ -38,18 +38,21 @@ function Rich({ text }: { text: string }) {
 export function LegalDocument({
   title,
   lastUpdated,
+  lastUpdatedLabel = "Last updated",
   blocks,
   slots = {},
 }: {
   title: string;
   lastUpdated: string;
+  /** "Last updated" in the page's language. */
+  lastUpdatedLabel?: string;
   blocks: DocBlock[];
   slots?: Record<string, React.ReactNode>;
 }) {
   return (
     <>
-      <PatternHero title={title} intro={`Last updated: ${lastUpdated}`} />
-      <article className="mx-auto max-w-[1600px] px-4 py-14 text-base leading-relaxed text-[#16121f] md:px-[60px] md:py-20 md:text-lg">
+      <PatternHero title={title} intro={`${lastUpdatedLabel}: ${lastUpdated}`} />
+      <article className="mx-auto max-w-[2400px] px-4 py-14 text-base leading-relaxed text-[#16121f] md:px-[60px] md:py-20 md:text-lg">
         <div className="max-w-[1100px] space-y-3">
           {blocks.map((block, i) => {
             switch (block.type) {

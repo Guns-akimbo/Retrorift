@@ -5,6 +5,8 @@ import { Archive, Droplets, Flame, Layers, RotateCcw, Wind } from "lucide-react"
 import { PageTitle } from "@/components/pages/page-heroes";
 import { ButtonLink } from "@/components/ui/button-link";
 import { Reveal } from "@/components/ui/reveal";
+import { ByLocale } from "@/components/ui/by-locale";
+import { PRODUCT_CARE_COPY, type ProductCareCopy } from "@/i18n/content/product-care";
 
 export const metadata: Metadata = pageMetadata({
   title: "Product Care",
@@ -13,86 +15,48 @@ export const metadata: Metadata = pageMetadata({
   path: "/product-care",
 });
 
+// Words for each tip, in each language, are in src/i18n/content/product-care.ts (same order).
 const TIPS = [
-  {
-    title: "Sort Your Colours",
-    text: "Separate lights, darks and colours.",
-    image: "/images/pages/care-sort.jpg",
-    alt: "Folded tees, hoodies and shorts sorted by colour",
-    icon: Layers,
-  },
-  {
-    title: "Turn Inside Out",
-    text: "Protect prints, graphics and fabric surfaces before washing.",
-    image: "/images/pages/care-inside-out.jpg",
-    alt: "Hands turning a printed burgundy sweatshirt inside out",
-    icon: RotateCcw,
-  },
-  {
-    title: "Wash With Care",
-    text: "Use the recommended wash cycle and avoid excessive detergent.",
-    image: "/images/pages/care-wash.jpg",
-    alt: "A washing machine with folded clothes and detergent on top",
-    icon: Droplets,
-  },
-  {
-    title: "Air Dry When Possible",
-    text: "Reduce heat exposure and help preserve your clothes' shape.",
-    image: "/images/pages/care-air-dry.jpg",
-    alt: "Clothes hanging on a wooden rail in a bright room",
-    icon: Wind,
-  },
-  {
-    title: "Iron With Caution",
-    text: "Check the care label and avoid ironing directly over prints.",
-    image: "/images/pages/care-iron.jpg",
-    alt: "Steam rising from an iron on a patterned ironing board",
-    icon: Flame,
-  },
-  {
-    title: "Store Them Properly",
-    text: "Fold or hang your pieces neatly and keep them in a clean, dry space.",
-    image: "/images/pages/care-store.jpg",
-    alt: "Folded sweatshirts stacked on a wooden shelf",
-    icon: Archive,
-  },
+  { image: "/images/pages/care-sort.jpg", icon: Layers },
+  { image: "/images/pages/care-inside-out.jpg", icon: RotateCcw },
+  { image: "/images/pages/care-wash.jpg", icon: Droplets },
+  { image: "/images/pages/care-air-dry.jpg", icon: Wind },
+  { image: "/images/pages/care-iron.jpg", icon: Flame },
+  { image: "/images/pages/care-store.jpg", icon: Archive },
 ];
 
-export default function ProductCarePage() {
+function ProductCare({ c }: { c: ProductCareCopy }) {
   return (
     <div className="bg-mist">
-      <PageTitle lead="Make it" accent="last." intro="Good clothes deserve good care." />
+      <PageTitle lead={c.lead} accent={c.accent} intro={c.intro} />
 
       <figure>
         <div className="relative aspect-[4/3] md:aspect-[1440/720]">
           <Image
             src="/images/pages/care-hero.jpg"
-            alt="A white sweatshirt on a hanger being steamed"
+            alt={c.heroAlt}
             fill
             priority
             sizes="100vw"
             className="object-cover object-top"
           />
         </div>
-        <figcaption className="px-4 pt-5 text-center text-sm">
-          A little care goes a long way. Learn how to keep your favourite pieces looking fresh,
-          feeling good and lasting longer.
-        </figcaption>
+        <figcaption className="px-4 pt-5 text-center text-sm">{c.caption}</figcaption>
       </figure>
 
-      <section className="mx-auto max-w-[1600px] px-4 py-16 md:px-[60px] md:py-[100px]">
+      <section className="mx-auto max-w-[2400px] px-4 py-16 md:px-[60px] md:py-[100px]">
         <Reveal>
           <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
-            Quick care tips
+            {c.tipsTitle}
           </h2>
         </Reveal>
         <div className="mt-8 grid gap-x-4 gap-y-10 sm:grid-cols-2 md:mt-10 md:gap-y-14">
           {TIPS.map((tip, i) => (
-            <Reveal key={tip.title} delay={(i % 2) * 0.08}>
+            <Reveal key={tip.image} delay={(i % 2) * 0.08}>
               <div className="group relative aspect-[680/587] overflow-hidden">
                 <Image
                   src={tip.image}
-                  alt={tip.alt}
+                  alt={c.tips[i].alt}
                   fill
                   sizes="(min-width: 640px) 50vw, 100vw"
                   className="object-cover transition-transform duration-700 group-hover:scale-[1.04]"
@@ -103,8 +67,8 @@ export default function ProductCarePage() {
                   <tip.icon className="size-5" strokeWidth={1.75} />
                 </span>
                 <div>
-                  <h3 className="font-semibold">{tip.title}</h3>
-                  <p className="mt-0.5 text-sm">{tip.text}</p>
+                  <h3 className="font-semibold">{c.tips[i].title}</h3>
+                  <p className="mt-0.5 text-sm">{c.tips[i].text}</p>
                 </div>
               </div>
             </Reveal>
@@ -113,12 +77,9 @@ export default function ProductCarePage() {
 
         <Reveal className="mt-16 md:mt-24">
           <h2 className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold uppercase">
-            Read the label.
+            {c.labelTitle}
           </h2>
-          <p className="mt-2 max-w-[600px] text-base md:text-lg">
-            Every garment is different. Always check the care label for specific washing, drying and
-            ironing instructions.
-          </p>
+          <p className="mt-2 max-w-[600px] text-base md:text-lg">{c.labelText}</p>
         </Reveal>
       </section>
 
@@ -127,7 +88,7 @@ export default function ProductCarePage() {
         <div className="relative aspect-[4/3] md:absolute md:inset-y-0 md:right-0 md:aspect-auto md:w-[58%]">
           <Image
             src="/images/pages/care-banner.jpg"
-            alt="A model in a black tee and denim shorts sitting against a grey wall"
+            alt={c.bannerAlt}
             fill
             sizes="(min-width: 768px) 58vw, 100vw"
             className="object-cover object-[60%_50%]"
@@ -138,21 +99,28 @@ export default function ProductCarePage() {
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-1/2 bg-[url('/brand/pattern-band.png')] bg-[length:900px_auto] opacity-15"
         />
-        <Reveal className="relative mx-auto max-w-[1600px] px-4 py-16 md:px-[160px] md:py-[150px]">
+        <Reveal className="relative mx-auto max-w-[2400px] px-4 py-16 md:px-[160px] md:py-[150px]">
           <div className="max-w-[460px] text-white">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-bold">
-              Wear it. Love it. Keep it fresh.
+              {c.bannerTitle}
             </h2>
-            <p className="mt-4 text-base leading-relaxed">
-              Taking care of your clothes is part of owning your style. From how you wash and dry
-              them to how you store them, every little detail makes a difference.
-            </p>
+            <p className="mt-4 text-base leading-relaxed">{c.bannerText}</p>
             <ButtonLink href="/shop" className="mt-6 w-full rounded-lg">
-              Discover our collections
+              {c.cta}
             </ButtonLink>
           </div>
         </Reveal>
       </section>
     </div>
+  );
+}
+
+export default function ProductCarePage() {
+  return (
+    <ByLocale
+      en={<ProductCare c={PRODUCT_CARE_COPY.en} />}
+      fr={<ProductCare c={PRODUCT_CARE_COPY.fr} />}
+      es={<ProductCare c={PRODUCT_CARE_COPY.es} />}
+    />
   );
 }

@@ -9,6 +9,7 @@ export const PERMISSIONS = {
   "orders:update": ["admin"],
   "products:manage": ["admin"],
   "collections:manage": ["admin"],
+  "blog:manage": ["admin"],
   "partners:manage": ["admin"],
   "settings:store": ["admin"],
   "deliveries:view-own": ["partner"],

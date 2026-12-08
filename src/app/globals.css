@@ -46,6 +46,12 @@
 html {
   font-size: 15px;
 }
+/* Laptops and desktops read closer to the screen: one step smaller again */
+@media (min-width: 1024px) {
+  html {
+    font-size: 14px;
+  }
+}
 /* Phones: form fields stay at 16px so iOS doesn't zoom in when one is tapped */
 @media (max-width: 767px) {
   input,

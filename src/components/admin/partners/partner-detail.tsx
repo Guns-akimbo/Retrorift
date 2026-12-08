@@ -129,7 +129,7 @@ export function PartnerDetail({ id }: { id: string }) {
             <Avatar name={partner.name} className="size-14 text-base" />
             <div className="min-w-0">
               <div className="flex flex-wrap items-center gap-2">
-                <h1 className="font-display text-[22px] leading-tight font-bold md:text-[22px]">
+                <h1 className="font-display text-[20px] leading-tight font-bold md:text-[20px]">
                   {partner.name}
                 </h1>
                 <PartnerBadge partner={partner} />

@@ -1,8 +1,9 @@
-import { EnglishOnlyNote } from "@/components/ui/english-only-note";
+import type { ReactNode } from "react";
 import Image from "@/components/ui/img";
 import { Reveal } from "@/components/ui/reveal";
 
-// The three page-top styles used across the Figma pages.
+// The three page-top styles used across the Figma pages. Text props take plain strings or
+// translated nodes (e.g. <ByLocale/>).
 
 /** Big two-tone title on light lilac, e.g. "OUR STORY", "MAKE IT LAST.", "The Blog". */
 export function PageTitle({
@@ -11,21 +12,20 @@ export function PageTitle({
   intro,
   uppercase = true,
 }: {
-  lead: string;
-  accent: string;
-  intro?: string;
+  lead: ReactNode;
+  accent: ReactNode;
+  intro?: ReactNode;
   uppercase?: boolean;
 }) {
   return (
     <div className="bg-mist">
-      <Reveal className="mx-auto max-w-[1600px] px-4 pt-10 pb-8 md:px-[96px] md:pt-[62px] md:pb-9">
+      <Reveal className="mx-auto max-w-[2400px] px-4 pt-10 pb-8 md:px-[96px] md:pt-[62px] md:pb-9">
         <h1
           className={`font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-none font-extrabold ${uppercase ? "uppercase" : ""}`}
         >
           {lead} <span className="text-gradient">{accent}</span>
         </h1>
         {intro && <p className="mt-3 max-w-[600px] text-base md:text-xl">{intro}</p>}
-        <EnglishOnlyNote className="mt-4 bg-white" />
       </Reveal>
     </div>
   );
@@ -38,8 +38,8 @@ export function PhotoHero({
   image,
   alt,
 }: {
-  title: string;
-  intro: string;
+  title: ReactNode;
+  intro: ReactNode;
   image: string;
   alt: string;
 }) {
@@ -51,8 +51,7 @@ export function PhotoHero({
         <h1 className="font-display text-[clamp(2rem,4.5vw,2.75rem)] leading-tight font-bold">
           {title}
         </h1>
-        <p className="mt-3 text-lg leading-snug md:text-[20px]">{intro}</p>
-        <EnglishOnlyNote className="mt-4" />
+        <p className="mt-3 text-lg leading-snug md:text-[18px]">{intro}</p>
       </Reveal>
     </section>
   );
@@ -64,8 +63,8 @@ export function PatternHero({
   intro,
   tall = false,
 }: {
-  title: string;
-  intro?: string;
+  title: ReactNode;
+  intro?: ReactNode;
   tall?: boolean;
 }) {
   return (
@@ -85,7 +84,6 @@ export function PatternHero({
           {title}
         </h1>
         {intro && <p className="mx-auto mt-3 max-w-[620px] text-base md:text-lg">{intro}</p>}
-        <EnglishOnlyNote className="mt-4" />
       </Reveal>
     </section>
   );

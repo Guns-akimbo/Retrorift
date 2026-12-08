@@ -1,12 +1,15 @@
+import type { ReactNode } from "react";
 import type { Metadata } from "next";
 import { pageMetadata } from "@/lib/seo";
-import Image from "@/components/ui/img";
-import { PageTitle } from "@/components/pages/page-heroes";
 import { FramedPhoto } from "@/components/pages/framed-photo";
 import { PostCard } from "@/components/pages/post-card";
-import { ButtonLink } from "@/components/ui/button-link";
+import { BlogIndexLive } from "@/components/pages/live-blog";
+import { BlogLead } from "@/components/pages/post-article";
 import { Reveal } from "@/components/ui/reveal";
+import { ByLocale } from "@/components/ui/by-locale";
 import { POSTS } from "@/data/blog";
+import { BLOG_UI, localizePost } from "@/i18n/content/blog";
+import type { Locale } from "@/i18n/locales";
 
 export const metadata: Metadata = pageMetadata({
   title: "The Blog",
@@ -16,58 +19,67 @@ export const metadata: Metadata = pageMetadata({
 });
 
 export default function BlogPage() {
+  // Posts saved in the admin take over this list in the browser once the page loads.
   // The design features the wardrobe article; the rest go in the grid below it.
   const [lead, ...rest] = POSTS;
 
+  // Each language's copy is rendered on the server; ByLocale shows English first, then swaps.
+  const inEach = (render: (locale: Locale) => ReactNode) => (
+    <ByLocale en={render("en")} fr={render("fr")} es={render("es")} />
+  );
+
   return (
     <div className="bg-mist pb-20 md:pb-[120px]">
-      <PageTitle
-        lead="The"
-        accent="Blog"
-        intro="Good clothes deserve good care."
-        uppercase={false}
-      />
+      <div className="bg-mist">
+        <Reveal className="mx-auto max-w-[2400px] px-4 pt-10 pb-8 md:px-[96px] md:pt-[62px] md:pb-9">
+          {inEach((locale) => (
+            <>
+              <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-none font-extrabold">
+                {BLOG_UI[locale].titleLead}{" "}
+                <span className="text-gradient">{BLOG_UI[locale].titleAccent}</span>
+              </h1>
+              <p className="mt-3 max-w-[600px] text-base md:text-xl">{BLOG_UI[locale].intro}</p>
+            </>
+          ))}
+        </Reveal>
+      </div>
 
-      <FramedPhoto
-        src="/images/pages/blog-hero.jpg"
-        alt="A model standing still while two people walk past in motion blur"
-        priority
-      />
-      <p className="text-muted px-4 pt-4 text-center text-xs">
-        A little care goes a long way. Learn how to keep your favourite pieces looking fresh,
-        feeling good, and lasting longer.
-      </p>
+      {inEach((locale) => (
+        <>
+          <FramedPhoto src="/images/pages/blog-hero.jpg" alt={BLOG_UI[locale].heroAlt} priority />
+          <p className="text-muted px-4 pt-4 text-center text-xs">{BLOG_UI[locale].heroCaption}</p>
+        </>
+      ))}
 
-      <div className="mx-auto max-w-[1600px] px-4 md:px-[60px]">
-        <Reveal className="relative mt-16 grid items-center md:mt-[120px] md:grid-cols-[800px_1fr]">
-          <div className="relative aspect-[4/5] md:aspect-[800/700]">
-            <Image
-              src="/images/pages/blog-featured.jpg"
-              alt="A model in a brown tank top and sunglasses outside a shop"
-              fill
-              sizes="(min-width: 768px) 800px, 100vw"
-              className="object-cover object-top"
-            />
-          </div>
-          <div className="relative -mt-16 mr-4 ml-4 border border-[#c7b5f8] p-3 md:mt-0 md:mr-0 md:-ml-[60px]">
-            <div className="bg-white p-6 md:p-12">
-              <h2 className="font-display text-2xl leading-snug font-bold">{lead.title}</h2>
-              <p className="mt-4 text-sm leading-relaxed">{lead.excerpt}</p>
-              <ButtonLink href={`/blog/${lead.slug}`} className="mt-8 w-full rounded-lg">
-                Read More
-              </ButtonLink>
+      <BlogIndexLive
+        fallback={
+          <div className="mx-auto max-w-[2400px] px-4 md:px-[60px]">
+            <Reveal className="relative mt-16 grid items-center md:mt-[120px] md:grid-cols-[800px_1fr]">
+              {inEach((locale) => {
+                const copy = localizePost(lead, locale);
+                return (
+                  <BlogLead
+                    href={`/blog/${lead.slug}`}
+                    title={copy.title}
+                    excerpt={copy.excerpt}
+                    image="/images/pages/blog-featured.jpg"
+                    imageAlt={BLOG_UI[locale].featuredAlt}
+                    readMore={BLOG_UI[locale].readMore}
+                  />
+                );
+              })}
+            </Reveal>
+
+            <div className="mt-16 grid gap-x-4 gap-y-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-3">
+              {rest.map((post, i) => (
+                <Reveal key={post.slug} delay={(i % 3) * 0.08}>
+                  <PostCard post={post} />
+                </Reveal>
+              ))}
             </div>
           </div>
-        </Reveal>
-
-        <div className="mt-16 grid gap-x-4 gap-y-12 sm:grid-cols-2 md:mt-24 lg:grid-cols-3">
-          {rest.map((post, i) => (
-            <Reveal key={post.slug} delay={(i % 3) * 0.08}>
-              <PostCard post={post} />
-            </Reveal>
-          ))}
-        </div>
-      </div>
+        }
+      />
     </div>
   );
 }

@@ -1,30 +1,35 @@
 "use client";
 
-import { useEffect, useRef, useState } from "react";
+import { useEffect, useRef, useState, type ReactNode } from "react";
 import { useForm } from "react-hook-form";
 import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { CheckCircle2, X } from "lucide-react";
 import { Field, fieldStyles } from "@/components/pages/field";
 import { buttonStyles } from "@/components/ui/button-link";
+import { useT } from "@/i18n/use-t";
+import type { MessageKey } from "@/i18n/messages/en";
 
+// Error messages are message keys, translated when shown so they follow a language switch.
 const schema = z.object({
   orderNumber: z
     .string()
     .trim()
-    .regex(/^[A-Za-z0-9-]{4,20}$/, "Enter the order number from your confirmation email"),
-  email: z.email("Enter the email you ordered with"),
+    .regex(/^[A-Za-z0-9-]{4,20}$/, "return.errorOrder" satisfies MessageKey),
+  email: z.email("return.errorEmail" satisfies MessageKey),
 });
 type Values = z.infer<typeof schema>;
 
 // "Start a return" button that opens the Figma return form in a native <dialog>.
+// `label` takes a string or a translated node; it defaults to the translated "Start a return".
 export function ReturnStarter({
-  label = "Start a return",
+  label,
   className = "mt-6 h-[50px] w-full rounded-lg sm:w-[280px]",
 }: {
-  label?: string;
+  label?: ReactNode;
   className?: string;
 }) {
+  const { t } = useT();
   const dialog = useRef<HTMLDialogElement>(null);
   const [done, setDone] = useState(false);
   const {
@@ -57,7 +62,7 @@ export function ReturnStarter({
         onClick={() => dialog.current?.showModal()}
         className={buttonStyles("brand", className)}
       >
-        {label}
+        {label ?? t("return.start")}
       </button>
 
       <dialog
@@ -69,7 +74,7 @@ export function ReturnStarter({
         <div className="relative px-6 py-10 md:px-[62px] md:py-14">
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("return.close")}
             onClick={() => dialog.current?.close()}
             className="absolute top-5 right-5 p-2 text-[#9b95ab] hover:text-[#16121f]"
           >
@@ -80,9 +85,9 @@ export function ReturnStarter({
             <div className="flex flex-col items-start gap-3">
               <CheckCircle2 className="text-brand size-8" />
               <h2 id="return-title" className="font-display text-2xl font-bold">
-                We&apos;ve got your request
+                {t("return.doneTitle")}
               </h2>
-              <p>We&apos;ll email you the next steps and your return label shortly.</p>
+              <p>{t("return.doneBody")}</p>
             </div>
           ) : (
             <>
@@ -90,7 +95,7 @@ export function ReturnStarter({
                 id="return-title"
                 className="font-display max-w-[520px] pr-8 text-xl leading-snug font-bold md:text-2xl"
               >
-                Please Fill In Your Information to Return Your Items
+                {t("return.title")}
               </h2>
               <form
                 onSubmit={handleSubmit(onSubmit)}
@@ -98,7 +103,11 @@ export function ReturnStarter({
                 suppressHydrationWarning
                 className="mt-10 space-y-5"
               >
-                <Field id="return-order" label="Order Number" error={errors.orderNumber?.message}>
+                <Field
+                  id="return-order"
+                  label={t("return.orderLabel")}
+                  error={errors.orderNumber?.message && t(errors.orderNumber.message as MessageKey)}
+                >
                   <input
                     id="return-order"
                     placeholder="345678"
@@ -108,12 +117,16 @@ export function ReturnStarter({
                     className={fieldStyles}
                   />
                 </Field>
-                <Field id="return-email" label="Email" error={errors.email?.message}>
+                <Field
+                  id="return-email"
+                  label={t("return.emailLabel")}
+                  error={errors.email?.message && t(errors.email.message as MessageKey)}
+                >
                   <input
                     id="return-email"
                     type="email"
                     autoComplete="email"
-                    placeholder="you@example.com"
+                    placeholder={t("return.emailPlaceholder")}
                     aria-invalid={!!errors.email}
                     aria-describedby={errors.email ? "return-email-error" : undefined}
                     {...register("email")}
@@ -128,7 +141,7 @@ export function ReturnStarter({
                     "mt-4 h-[46px] w-full rounded-lg text-base disabled:opacity-70",
                   )}
                 >
-                  {isSubmitting ? "Checking…" : "Proceed"}
+                  {isSubmitting ? t("return.checking") : t("return.proceed")}
                 </button>
               </form>
             </>

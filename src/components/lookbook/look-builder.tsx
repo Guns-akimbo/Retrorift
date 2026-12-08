@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -50,7 +51,7 @@ export function LookBuilder() {
   const openBag = useBag((state) => state.open);
   const [mode, setMode] = useState<"generate" | "build">("generate");
   const [gender, setGender] = useState<Gender>("female");
-  const { t } = useT();
+  const { t, locale } = useT();
   const [picker, setPicker] = useState<Slot | null>(null);
   const options = useMemo<Record<Slot, Product[]>>(
     () =>
@@ -96,7 +97,7 @@ export function LookBuilder() {
       add({ slug: product.slug, colour: product.colours[colour].name, size });
     });
     toast.success(t("look.added"), {
-      description: `${look.top.product.name} + ${look.bottom.product.name}`,
+      description: `${productName(locale, look.top.product)} + ${productName(locale, look.bottom.product)}`,
       action: { label: t("toast.viewBag"), onClick: openBag },
     });
   };
@@ -216,7 +217,7 @@ export function LookBuilder() {
                           href={`/product/${product.slug}`}
                           className="block truncate text-base hover:underline"
                         >
-                          {product.name}
+                          {productName(locale, product)}
                         </Link>
                       </div>
                       {mode === "generate" ? (
@@ -281,7 +282,9 @@ export function LookBuilder() {
                     )}
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <label className="relative">
-                        <span className="sr-only">{t("look.sizeFor", { name: product.name })}</span>
+                        <span className="sr-only">
+                          {t("look.sizeFor", { name: productName(locale, product) })}
+                        </span>
                         <select
                           value={size}
                           onChange={(e) => update(slot, { size: e.target.value as Size })}
@@ -339,7 +342,7 @@ export function LookBuilder() {
 function OutfitView({ top, bottom }: { top: Piece; bottom: Piece }) {
   const topColour = top.product.colours[top.colour];
   const bottomColour = bottom.product.colours[bottom.colour];
-  const { t } = useT();
+  const { t, locale } = useT();
   const stacked = Boolean(topColour.cutout && bottomColour.cutout);
   const key = (piece: Piece) => `${piece.product.slug}-${piece.colour}`;
 
@@ -359,7 +362,7 @@ function OutfitView({ top, bottom }: { top: Piece; bottom: Piece }) {
             >
               <Image
                 src={bottomColour.cutout!}
-                alt={bottom.product.name}
+                alt={productName(locale, bottom.product)}
                 fill
                 sizes="(min-width: 768px) 22vw, 45vw"
                 className="object-contain object-top drop-shadow-[0_18px_24px_rgba(63,43,133,0.25)]"
@@ -375,7 +378,7 @@ function OutfitView({ top, bottom }: { top: Piece; bottom: Piece }) {
             >
               <Image
                 src={topColour.cutout!}
-                alt={top.product.name}
+                alt={productName(locale, top.product)}
                 fill
                 sizes="(min-width: 768px) 28vw, 60vw"
                 className="object-contain object-bottom drop-shadow-[0_18px_24px_rgba(63,43,133,0.25)]"
@@ -403,7 +406,7 @@ function OutfitView({ top, bottom }: { top: Piece; bottom: Piece }) {
                 >
                   <Image
                     src={colour.image}
-                    alt={piece.product.name}
+                    alt={productName(locale, piece.product)}
                     fill
                     sizes="(min-width: 768px) 40vw, 86vw"
                     className={

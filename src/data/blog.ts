@@ -191,11 +191,14 @@ export const POSTS: Post[] = [
   },
 ];
 
-export const formatPostDate = (iso: string) =>
-  new Date(`${iso}T12:00:00`).toLocaleDateString("en-GB", {
+const DATE_LOCALES = { en: "en-GB", fr: "fr-FR", es: "es-ES" } as const;
+
+/** "1 November 2026", "1 novembre 2026", "1 de noviembre de 2026". */
+export const formatPostDate = (iso: string, locale: keyof typeof DATE_LOCALES = "en") =>
+  new Intl.DateTimeFormat(DATE_LOCALES[locale], {
     day: "numeric",
     month: "long",
     year: "numeric",
-  });
+  }).format(new Date(`${iso}T12:00:00`));
 
 export const getPost = (slug: string) => POSTS.find((post) => post.slug === slug);

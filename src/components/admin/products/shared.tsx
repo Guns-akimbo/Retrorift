@@ -33,7 +33,7 @@ export function Thumb({ src, size = 44 }: { src?: string; size?: number }) {
           fill
           sizes={`${size}px`}
           className="object-cover"
-          unoptimized={src.startsWith("blob:")}
+          unoptimized={!src.startsWith("/")}
         />
       )}
     </span>

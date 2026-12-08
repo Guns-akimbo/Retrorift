@@ -37,7 +37,7 @@ export function Newsletter() {
           "radial-gradient(circle at 12% 78%, #5f22f0 0, transparent 28%), radial-gradient(circle at 90% 12%, #5f22f0 0, transparent 26%), radial-gradient(circle at 50% 40%, #8a5ff5 0, transparent 45%)",
       }}
     >
-      <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-4 py-14 md:grid-cols-2 md:gap-14 md:px-[69px] md:py-[150px]">
+      <div className="mx-auto grid max-w-[2400px] items-center gap-8 px-4 py-14 md:grid-cols-2 md:gap-14 md:px-[69px] md:py-[150px]">
         <h2 className="font-display max-w-[609px] text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1.2] font-bold">
           {t("newsletter.title")}
         </h2>

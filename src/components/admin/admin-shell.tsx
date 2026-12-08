@@ -11,6 +11,7 @@ import {
   LayoutGrid,
   LogOut,
   Menu,
+  Newspaper,
   PackageCheck,
   Settings,
   Shirt,
@@ -56,6 +57,10 @@ const NAV: { group: string; items: NavItem[] }[] = [
         icon: LayoutGrid,
       },
     ],
+  },
+  {
+    group: "Content",
+    items: [{ label: "Blog", href: "/admin/blog", permission: "blog:manage", icon: Newspaper }],
   },
   {
     group: "Delivery",

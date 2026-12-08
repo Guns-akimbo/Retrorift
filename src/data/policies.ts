@@ -4,9 +4,14 @@ import { POLICY, STORE } from "@/data/site";
 // Copy for the pages that have no Figma design. Legal pages are drafts: a lawyer must review
 // them before launch. Numbers come from POLICY in site.ts so they change in one place.
 
-type Page = { title: string; intro: string; draft?: boolean; sections: PolicySection[] };
+export type PolicyDoc = {
+  title: string;
+  intro: string;
+  draft?: boolean;
+  sections: PolicySection[];
+};
 
-export const WARRANTY: Page = {
+export const WARRANTY: PolicyDoc = {
   title: "Warranty",
   intro: "We stand behind how our pieces are made.",
   sections: [
@@ -44,7 +49,7 @@ export const WARRANTY: Page = {
   ],
 };
 
-export const COOKIES: Page = {
+export const COOKIES: PolicyDoc = {
   title: "Cookie Policy",
   intro: "What cookies we use and how you can control them.",
   draft: true,

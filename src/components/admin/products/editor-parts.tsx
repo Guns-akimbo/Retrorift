@@ -51,7 +51,7 @@ export function EditorTop({
       </Link>
       <div className="mt-3 flex flex-wrap items-end justify-between gap-3">
         <div className="min-w-0">
-          <h1 className="font-display truncate text-[22px] font-bold md:text-[28px]">{title}</h1>
+          <h1 className="font-display truncate text-[20px] font-bold md:text-[26px]">{title}</h1>
           {subtitle && <p className="mt-1 text-sm text-[#5c5668]">{subtitle}</p>}
         </div>
         {actions && <div className="flex flex-wrap gap-2">{actions}</div>}

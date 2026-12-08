@@ -1,7 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
-import { colourName } from "@/i18n/catalog";
+import { colourName, productName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -63,7 +63,7 @@ export function QuickAddSheet({
           />
           <motion.div
             role="dialog"
-            aria-label={t("product.quickAddAria", { name: product.name })}
+            aria-label={t("product.quickAddAria", { name: productName(locale, product) })}
             variants={{ open: { y: 0 }, closed: { y: "100%" } }}
             transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
             className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white px-5 pt-5 pb-6"
@@ -79,7 +79,7 @@ export function QuickAddSheet({
                 />
               </div>
               <div className="min-w-0 flex-1">
-                <p className="font-medium">{product.name}</p>
+                <p className="font-medium">{productName(locale, product)}</p>
                 <p className="mt-0.5">
                   <Price ngn={product.price} />
                 </p>
@@ -161,7 +161,7 @@ export function QuickAddSheet({
               <QuantityStepper
                 value={quantity}
                 onChange={setQuantity}
-                label={t("bag.quantityOf", { name: product.name })}
+                label={t("bag.quantityOf", { name: productName(locale, product) })}
                 className="h-12 w-[104px] shrink-0 rounded-lg border-[#cdc7d9] text-sm"
               />
               <button
@@ -171,7 +171,7 @@ export function QuickAddSheet({
                   if (!size) return;
                   add({ slug: product.slug, colour: colour.name, size }, quantity);
                   notifyAddedToBag(
-                    product.name,
+                    productName(locale, product),
                     t("product.colourSize", { colour: colour.name, size }),
                     quantity,
                   );

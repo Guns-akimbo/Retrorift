@@ -34,14 +34,14 @@ export function Hero() {
     <section aria-labelledby="home-title" className="overflow-hidden">
       {/* One heading for search engines and screen readers; the styled lines below are visual */}
       <h1 id="home-title" className="sr-only">
-        Retrorift: Lagos streetwear. Dress like you mean it.
+        <T k="home.srTitle" />
       </h1>
       {/* Desktop and tablet */}
-      <div className="relative mx-auto hidden aspect-[1440/1236] max-w-[1600px] md:block">
+      <div className="relative mx-auto hidden aspect-[1440/1236] max-w-[2400px] md:block">
         <motion.p
           aria-hidden
           {...rise(0)}
-          className="font-display absolute top-[2.6%] left-[5.56%] z-20 text-[min(4.5vw,65px)] leading-[1.07] font-extrabold tracking-[-0.01em] uppercase"
+          className="font-display absolute top-[2.6%] left-[5.56%] z-20 text-[min(4.5vw,108px)] leading-[1.07] font-extrabold tracking-[-0.01em] uppercase"
         >
           {headline}
         </motion.p>
@@ -69,7 +69,7 @@ export function Hero() {
             alt="Three models in matching cream hoodies and trousers"
             fill
             priority
-            sizes="(min-width: 1440px) 1488px, 104vw"
+            sizes="104vw"
             className="object-cover"
           />
         </motion.div>
@@ -78,7 +78,7 @@ export function Hero() {
           {...rise(0.55)}
           className="absolute top-[75.7%] left-[11.46%] z-20 flex h-[16.3%] w-[39.5%] items-center bg-white px-[3.6%]"
         >
-          <p className="max-w-[464px] text-[min(1.25vw,18px)] leading-[1.6]">{copy}</p>
+          <p className="max-w-[min(32vw,720px)] text-[min(1.25vw,28px)] leading-[1.6]">{copy}</p>
         </motion.div>
       </div>
 

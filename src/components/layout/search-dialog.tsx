@@ -7,7 +7,7 @@ import { useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight, Search, X } from "lucide-react";
 import { PRODUCTS, productImage, type Product } from "@/data/catalog";
-import { colourName, productCopy } from "@/i18n/catalog";
+import { colourName, productCopy, productName } from "@/i18n/catalog";
 import { translate, useT } from "@/i18n/use-t";
 import type { Locale } from "@/i18n/locales";
 import type { MessageKey } from "@/i18n/messages/en";
@@ -30,6 +30,7 @@ function haystack(product: Product, locale: Locale) {
   return fold(
     [
       product.name,
+      productName(locale, product),
       product.description,
       copy.description,
       ...copy.details,
@@ -59,7 +60,7 @@ export function searchProducts(query: string, locale: Locale) {
 }
 
 function ResultCard({ product, onPick }: { product: Product; onPick: () => void }) {
-  const { t } = useT();
+  const { t, locale } = useT();
   return (
     <Link
       href={`/product/${product.slug}`}
@@ -76,7 +77,7 @@ function ResultCard({ product, onPick }: { product: Product; onPick: () => void 
         />
       </span>
       <span className="min-w-0 flex-1">
-        <span className="block truncate text-sm font-medium">{product.name}</span>
+        <span className="block truncate text-sm font-medium">{productName(locale, product)}</span>
         <span className="block text-xs text-[#9b95ab]">
           {t(`type.${product.type}` as MessageKey)}
         </span>

@@ -19,7 +19,7 @@ export function PageSkeleton() {
     <div
       role="status"
       aria-label="Loading"
-      className="mx-auto max-w-[1600px] px-4 pt-8 pb-20 md:px-[60px] md:pt-10"
+      className="mx-auto max-w-[2400px] px-4 pt-8 pb-20 md:px-[60px] md:pt-10"
     >
       <div className="skeleton h-9 w-56" />
       <div className="skeleton mt-3 h-4 w-80 max-w-full" />
@@ -38,7 +38,7 @@ export function ProductDetailSkeleton() {
     <div
       role="status"
       aria-label="Loading"
-      className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-8 md:px-[60px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-20"
+      className="mx-auto grid max-w-[2400px] gap-8 px-4 pt-8 md:px-[60px] lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-20"
     >
       <div className="skeleton aspect-[4/5] !rounded-none" />
       <div>

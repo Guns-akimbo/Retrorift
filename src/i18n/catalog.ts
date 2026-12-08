@@ -25,6 +25,10 @@ const COLOURS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Grey: "Gris",
     Navy: "Marine",
     Olive: "Olive",
+    "Monochrome Maze": "Labyrinthe monochrome",
+    "Red Patchwork": "Patchwork rouge",
+    "Mudcloth Brown": "Bogolan marron",
+    "Sunset Patchwork": "Patchwork coucher de soleil",
   },
   es: {
     Purple: "Morado",
@@ -44,6 +48,10 @@ const COLOURS: Record<Exclude<Locale, "en">, Record<string, string>> = {
     Grey: "Gris",
     Navy: "Azul marino",
     Olive: "Oliva",
+    "Monochrome Maze": "Laberinto monocromo",
+    "Red Patchwork": "Patchwork rojo",
+    "Mudcloth Brown": "Bogolán marrón",
+    "Sunset Patchwork": "Patchwork atardecer",
   },
 };
 
@@ -133,6 +141,16 @@ const PRODUCTS: Record<Exclude<Locale, "en">, Record<string, ProductCopy>> = {
     "cuffed-joggers": {
       description: "Un jogging ample avec taille à cordon et chevilles resserrées.",
       details: ["Jambe ample", "Bas élastiqués", "Taille à cordon", "Poches latérales"],
+    },
+    "cross-camo-pant": {
+      description:
+        "Un pantalon large à jambe droite, aux imprimés audacieux et à poche cargo contrastée. Un best-seller en boutique.",
+      details: [
+        "Jambe droite décontractée",
+        "Poche cargo contrastée",
+        "Taille élastiquée à cordon",
+        "Mélangez les motifs dans une même commande",
+      ],
     },
   },
   es: {
@@ -231,8 +249,64 @@ const PRODUCTS: Record<Exclude<Locale, "en">, Record<string, ProductCopy>> = {
       description: "Joggers amplios con cintura de cordón y tobillos ajustados.",
       details: ["Pierna ancha", "Puños elásticos", "Cintura con cordón", "Bolsillos laterales"],
     },
+    "cross-camo-pant": {
+      description:
+        "Un pantalón ancho de pierna recta con estampados llamativos y bolsillo cargo en contraste. Un éxito de ventas en tiendas.",
+      details: [
+        "Pierna recta holgada",
+        "Bolsillo cargo en contraste",
+        "Cintura elástica con cordón",
+        "Mezcla diseños en un mismo pedido",
+      ],
+    },
   },
 };
+
+// Product names. Kept short and shop-like; the English name stays the product's identity in orders.
+const NAMES: Record<Exclude<Locale, "en">, Record<string, string>> = {
+  fr: {
+    "wide-leg-sweatpants": "Jogging jambe large",
+    "heavyweight-hoodie": "Hoodie épais",
+    "everyday-tracksuit-set": "Survêtement du quotidien",
+    "rift-tracksuit-pink": "Survêtement logo Rift",
+    "fleece-joggers": "Jogging molleton",
+    "lounge-shorts": "Short détente",
+    "boxy-tee": "T-shirt carré",
+    "checkerboard-crochet-set": "Ensemble crochet damier",
+    "maze-knit-turtleneck": "Col roulé maille labyrinthe",
+    "cream-crew-sweater": "Pull col rond crème",
+    "denim-jorts": "Bermuda en jean",
+    "oversized-sweatshirt": "Sweat oversize",
+    "crop-tank": "T-shirt court",
+    "classic-crew-sweatshirt": "Sweat col rond classique",
+    "cropped-tee": "T-shirt court carré",
+    "cuffed-joggers": "Jogging resserré",
+    "cross-camo-pant": "Pantalon Cross Camo",
+  },
+  es: {
+    "wide-leg-sweatpants": "Pantalón de chándal ancho",
+    "heavyweight-hoodie": "Sudadera con capucha gruesa",
+    "everyday-tracksuit-set": "Chándal de diario",
+    "rift-tracksuit-pink": "Chándal con logo Rift",
+    "fleece-joggers": "Joggers de felpa",
+    "lounge-shorts": "Shorts de estar por casa",
+    "boxy-tee": "Camiseta boxy",
+    "checkerboard-crochet-set": "Conjunto de ganchillo a cuadros",
+    "maze-knit-turtleneck": "Cuello alto de punto laberinto",
+    "cream-crew-sweater": "Jersey crema de cuello redondo",
+    "denim-jorts": "Bermudas vaqueras",
+    "oversized-sweatshirt": "Sudadera oversize",
+    "crop-tank": "Camiseta corta",
+    "classic-crew-sweatshirt": "Sudadera clásica de cuello redondo",
+    "cropped-tee": "Camiseta corta boxy",
+    "cuffed-joggers": "Joggers con puños",
+    "cross-camo-pant": "Pantalón Cross Camo",
+  },
+};
+
+/** A product's name in the shopper's language. */
+export const productName = (locale: Locale, product: { slug: string; name: string }) =>
+  locale === "en" ? product.name : (NAMES[locale][product.slug] ?? product.name);
 
 /** A colour name in the shopper's language (the English name stays the key in the bag). */
 export const colourName = (locale: Locale, name: string) =>
