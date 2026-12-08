@@ -104,46 +104,51 @@ export function LookBuilder() {
 
   return (
     <section aria-labelledby="look-title">
-      <h2 id="look-title" className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold">
-        {t("look.title")}
-      </h2>
-      <p className="mt-1 text-lg md:text-xl">{t("look.moods")}</p>
-      <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">{t("look.moodsBody")}</p>
+      {/* Desktop: title on the left, the two modes on the same line to the right */}
+      <div className="lg:flex lg:items-end lg:justify-between lg:gap-10">
+        <div>
+          <h2 id="look-title" className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold">
+            {t("look.title")}
+          </h2>
+          <p className="mt-1 text-lg md:text-xl">{t("look.moods")}</p>
+          <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">{t("look.moodsBody")}</p>
+        </div>
 
-      <div
-        role="tablist"
-        aria-label={t("look.howTo")}
-        className="mt-6 grid max-w-[640px] grid-cols-2 gap-3 md:gap-5"
-      >
-        {(
-          [
-            ["generate", t("look.generateTab")],
-            ["build", t("look.buildTab")],
-          ] as const
-        ).map(([id, label]) => (
-          <button
-            key={id}
-            role="tab"
-            type="button"
-            aria-selected={mode === id}
-            onClick={() => setMode(id)}
-            className={cn(
-              "h-12 rounded-lg border text-base transition-colors md:h-14",
-              mode === id
-                ? "bg-brand border-brand text-white"
-                : "border-[#16121f] hover:bg-[#f6f2ff]",
-            )}
-          >
-            {label}
-          </button>
-        ))}
+        <div
+          role="tablist"
+          aria-label={t("look.howTo")}
+          className="mt-6 grid max-w-[640px] grid-cols-2 gap-3 md:gap-5 lg:mt-0 lg:w-[420px] lg:shrink-0 lg:gap-3"
+        >
+          {(
+            [
+              ["generate", t("look.generateTab")],
+              ["build", t("look.buildTab")],
+            ] as const
+          ).map(([id, label]) => (
+            <button
+              key={id}
+              role="tab"
+              type="button"
+              aria-selected={mode === id}
+              onClick={() => setMode(id)}
+              className={cn(
+                "h-12 rounded-lg border text-base transition-colors md:h-14 lg:h-11 lg:text-sm",
+                mode === id
+                  ? "bg-brand border-brand text-white"
+                  : "border-[#16121f] hover:bg-[#f6f2ff]",
+              )}
+            >
+              {label}
+            </button>
+          ))}
+        </div>
       </div>
 
-      <div className="mt-6 grid gap-8 md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12">
+      <div className="mt-6 grid gap-8 md:mt-10 md:grid-cols-[minmax(0,1fr)_minmax(0,1fr)] md:gap-12 lg:mt-8 lg:grid-cols-[minmax(0,480px)_minmax(0,1fr)] lg:gap-14 xl:grid-cols-[minmax(0,520px)_minmax(0,720px)]">
         <OutfitView top={look.top} bottom={look.bottom} />
 
         <div className="min-w-0">
-          <h3 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
+          <h3 className="font-display text-[clamp(1.5rem,2.2vw,2rem)] font-bold">
             {mode === "generate" ? t("look.generateTitle") : t("look.buildTitle")}
           </h3>
 
