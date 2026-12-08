@@ -13,7 +13,7 @@ import { ArrowLeft } from "lucide-react";
 export function BackLink({ href, label }: { href: string; label: string }) {
   const router = useRouter();
   return (
-    <div className="mx-auto max-w-[1200px] px-4 pt-4 md:px-[60px] md:pt-6">
+    <div className="mx-auto max-w-[1600px] px-4 pt-4 md:px-[60px] md:pt-6">
       <Link
         href={href}
         onClick={(event) => {

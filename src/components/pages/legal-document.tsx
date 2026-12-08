@@ -49,7 +49,7 @@ export function LegalDocument({
   return (
     <>
       <PatternHero title={title} intro={`Last updated: ${lastUpdated}`} />
-      <article className="mx-auto max-w-[1440px] px-4 py-14 text-base leading-relaxed text-[#16121f] md:px-[60px] md:py-20 md:text-lg">
+      <article className="mx-auto max-w-[1600px] px-4 py-14 text-base leading-relaxed text-[#16121f] md:px-[60px] md:py-20 md:text-lg">
         <div className="max-w-[1100px] space-y-3">
           {blocks.map((block, i) => {
             switch (block.type) {

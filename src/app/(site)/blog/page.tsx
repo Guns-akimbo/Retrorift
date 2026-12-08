@@ -38,7 +38,7 @@ export default function BlogPage() {
         feeling good, and lasting longer.
       </p>
 
-      <div className="mx-auto max-w-[1440px] px-4 md:px-[60px]">
+      <div className="mx-auto max-w-[1600px] px-4 md:px-[60px]">
         <Reveal className="relative mt-16 grid items-center md:mt-[120px] md:grid-cols-[800px_1fr]">
           <div className="relative aspect-[4/5] md:aspect-[800/700]">
             <Image

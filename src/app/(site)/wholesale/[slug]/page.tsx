@@ -36,7 +36,7 @@ export default async function WholesaleProductPage({ params }: Params) {
     <>
       <BackLink href="/wholesale#products" label="Back to wholesale" />
       <WholesaleBuilder key={product.slug} product={product} />
-      <section className="mx-auto max-w-[1440px] px-4 pt-10 pb-28 md:px-[60px] md:pt-16">
+      <section className="mx-auto max-w-[1600px] px-4 pt-10 pb-28 md:px-[60px] md:pt-16">
         <Reveal>
           <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
             <T k="home.alsoLike" />

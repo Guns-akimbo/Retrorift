@@ -18,7 +18,7 @@ export function PageTitle({
 }) {
   return (
     <div className="bg-mist">
-      <Reveal className="mx-auto max-w-[1440px] px-4 pt-10 pb-8 md:px-[96px] md:pt-[62px] md:pb-9">
+      <Reveal className="mx-auto max-w-[1600px] px-4 pt-10 pb-8 md:px-[96px] md:pt-[62px] md:pb-9">
         <h1
           className={`font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-none font-extrabold ${uppercase ? "uppercase" : ""}`}
         >

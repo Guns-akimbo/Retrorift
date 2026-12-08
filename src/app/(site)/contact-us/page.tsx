@@ -44,7 +44,7 @@ export default function ContactPage() {
         image="/images/pages/contact-hero.jpg"
         alt="A smiling customer support agent wearing a headset at her desk"
       />
-      <div className="mx-auto grid max-w-[1440px] gap-12 px-4 py-16 md:grid-cols-2 md:gap-[100px] md:px-[60px] md:py-[128px]">
+      <div className="mx-auto grid max-w-[1600px] gap-12 px-4 py-16 md:grid-cols-2 md:gap-[100px] md:px-[60px] md:py-[128px]">
         <Reveal className="space-y-6 md:max-w-[506px]">
           <InfoCard icon={MapPin} label="Store Location">
             <a

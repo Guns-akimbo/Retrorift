@@ -91,7 +91,7 @@ export default async function BlogPostPage({ params }: Params) {
           ]),
         ]}
       />
-      <header className="mx-auto max-w-[1440px] px-4 pt-10 pb-8 md:px-[60px]">
+      <header className="mx-auto max-w-[1600px] px-4 pt-10 pb-8 md:px-[60px]">
         <Link href="/blog" className="text-muted hover:text-brand text-sm">
           ← The Blog
         </Link>
@@ -113,7 +113,7 @@ export default async function BlogPostPage({ params }: Params) {
         )}
       </figure>
 
-      <article className="mx-auto max-w-[1440px] px-4 pt-6 md:px-[60px]">
+      <article className="mx-auto max-w-[1600px] px-4 pt-6 md:px-[60px]">
         <div className="max-w-[1240px] text-base text-[#2b2b30]">
           {post.body.map((block, i) => (
             <BodyBlock key={i} block={block} />
@@ -129,7 +129,7 @@ export default async function BlogPostPage({ params }: Params) {
         </div>
       </article>
 
-      <section className="mx-auto mt-20 max-w-[1440px] px-4 md:px-[60px]">
+      <section className="mx-auto mt-20 max-w-[1600px] px-4 md:px-[60px]">
         <Reveal>
           <h2 className="font-display text-2xl font-bold">Read Our Next Article</h2>
         </Reveal>

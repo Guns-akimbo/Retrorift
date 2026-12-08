@@ -35,7 +35,7 @@ export default function ShippingPage() {
     <>
       <PatternHero title="SHIPPING, DELIVERIES & PICK UPS" tall />
 
-      <div className="mx-auto max-w-[1440px] space-y-14 px-4 py-14 md:px-[60px] md:py-[62px]">
+      <div className="mx-auto max-w-[1600px] space-y-14 px-4 py-14 md:px-[60px] md:py-[62px]">
         <section className="space-y-10 md:space-y-[53px]">
           <h2 className={`${sectionTitle} text-2xl md:text-[30px]`}>
             Processing Times &amp; Order Policy

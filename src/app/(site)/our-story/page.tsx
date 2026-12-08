@@ -18,7 +18,7 @@ const FOUNDERS = [
   { name: "Blessing Blessing", role: "CEO", image: "/images/pages/founder-2.png" },
 ];
 
-const container = "mx-auto max-w-[1440px] px-4 md:px-[60px]";
+const container = "mx-auto max-w-[1600px] px-4 md:px-[60px]";
 
 function Photo({ src, alt, className }: { src: string; alt: string; className: string }) {
   return (
@@ -177,7 +177,7 @@ export default function OurStoryPage() {
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-1/2 bg-[url('/brand/pattern-band.png')] bg-[length:900px_auto] opacity-20"
         />
-        <div className="relative mx-auto grid max-w-[1440px] items-center md:grid-cols-2">
+        <div className="relative mx-auto grid max-w-[1600px] items-center md:grid-cols-2">
           <Reveal className="px-4 py-16 md:py-0 md:pr-10 md:pl-[100px]">
             <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.5rem)] leading-tight font-bold">
               Not just another fit.

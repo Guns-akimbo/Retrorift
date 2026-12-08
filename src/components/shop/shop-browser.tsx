@@ -189,7 +189,7 @@ export function ShopBrowser({
   );
 
   return (
-    <div className="mx-auto max-w-[1440px] px-4 pt-4 pb-20 md:px-[60px] md:pt-8 md:pb-24">
+    <div className="mx-auto max-w-[1600px] px-4 pt-4 pb-20 md:px-[60px] md:pt-8 md:pb-24">
       <div className="flex items-baseline gap-3">
         <Heading className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
           {title}

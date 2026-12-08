@@ -24,7 +24,7 @@ export default function LimitedEditionPage() {
   return (
     <>
       <section className="relative overflow-hidden bg-[#eaebee]">
-        <div className="relative mx-auto max-w-[1440px] md:aspect-[1440/722] md:max-h-[722px]">
+        <div className="relative mx-auto max-w-[1600px] md:aspect-[1440/722] md:max-h-[722px]">
           <Reveal className="relative z-10 px-4 pt-10 md:absolute md:top-[84px] md:left-[60px] md:p-0">
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,4rem)] leading-[1.05] font-bold uppercase">
               <T k="limited.our" />{" "}

@@ -19,7 +19,7 @@ export default function CollectionsPage() {
   return (
     <>
       <section className="bg-[#e6e6e6]">
-        <div className="mx-auto grid max-w-[1440px] items-center gap-6 px-4 pt-10 md:grid-cols-[1fr_1.1fr] md:px-[133px] md:pt-0">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-6 px-4 pt-10 md:grid-cols-[1fr_1.1fr] md:px-[133px] md:pt-0">
           <Reveal className="py-6 md:py-0">
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-tight font-bold">
               <T k="col.exploreOur" />
@@ -51,7 +51,7 @@ export default function CollectionsPage() {
         </div>
       </section>
 
-      <div className="mx-auto max-w-[1440px] space-y-20 px-4 py-16 md:px-[60px] md:py-24">
+      <div className="mx-auto max-w-[1600px] space-y-20 px-4 py-16 md:px-[60px] md:py-24">
         {COLLECTIONS.map((collection) => {
           const items = sortProducts(
             PRODUCTS.filter((product) => product.collection === collection.id),

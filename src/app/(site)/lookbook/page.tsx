@@ -26,7 +26,7 @@ export default function LookbookPage() {
     <>
       <TryOnHero />
 
-      <div className="mx-auto max-w-[1440px] space-y-16 px-4 pt-10 pb-16 md:space-y-20 md:px-[60px] md:pt-12 md:pb-20">
+      <div className="mx-auto max-w-[1600px] space-y-16 px-4 pt-10 pb-16 md:space-y-20 md:px-[60px] md:pt-12 md:pb-20">
         <section aria-labelledby="gallery-title">
           <Reveal>
             <h2

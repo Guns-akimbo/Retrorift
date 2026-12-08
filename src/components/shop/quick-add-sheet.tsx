@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { colourName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -28,7 +29,7 @@ export function QuickAddSheet({
 }) {
   const add = useBag((state) => state.add);
   const [colourIndex, setColourIndex] = useState(initialColour);
-  const { t } = useT();
+  const { t, locale } = useT();
   const [size, setSize] = useState<Size | null>(null);
   const [quantity, setQuantity] = useState(1);
   const colour = product.colours[colourIndex] ?? product.colours[0];
@@ -103,14 +104,15 @@ export function QuickAddSheet({
             {product.colours.length > 1 && (
               <fieldset className="mt-5">
                 <legend className="text-sm text-[#5c5668]">
-                  {t("product.colour")} <span className="text-[#9b95ab]">— {colour.name}</span>
+                  {t("product.colour")}{" "}
+                  <span className="text-[#9b95ab]">— {colourName(locale, colour.name)}</span>
                 </legend>
                 <div className="mt-2 flex gap-2">
                   {product.colours.map((option, i) => (
                     <button
                       key={option.name}
                       type="button"
-                      aria-label={option.name}
+                      aria-label={colourName(locale, option.name)}
                       aria-pressed={i === colourIndex}
                       onClick={() => setColourIndex(i)}
                       className={cn(

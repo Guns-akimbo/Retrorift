@@ -44,9 +44,9 @@ export function CurrencySwitcher({
         type="button"
         aria-haspopup="listbox"
         aria-expanded={open}
-        aria-label={`Currency: ${CURRENCIES[code].label}`}
+        aria-label={`${t("prefs.currency")}: ${t(`currency.${code}`)}`}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-9 items-center gap-1 rounded-full px-2.5 text-sm font-medium hover:bg-black/5"
+        className="flex h-9 items-center gap-1 rounded-full px-2.5 text-sm font-medium hover:bg-[#f4f0fb]"
       >
         <span aria-hidden>{CURRENCIES[code].symbol}</span>
         {code}
@@ -77,7 +77,7 @@ export function CurrencySwitcher({
                     {CURRENCIES[c].symbol}
                   </span>
                   <span className="flex-1">
-                    {c} <span className="text-[#9b95ab]">· {CURRENCIES[c].label}</span>
+                    {c} <span className="text-[#9b95ab]">· {t(`currency.${c}`)}</span>
                   </span>
                   {c === code && <Check className="text-brand size-4" />}
                 </button>

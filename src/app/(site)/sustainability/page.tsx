@@ -17,14 +17,14 @@ export const metadata: Metadata = pageMetadata({
 // brand, so it says "At Retrorift" here.
 
 const grey = "bg-[#eaebee]"; // the design's 80% white over grey #989AAB
-const container = "mx-auto max-w-[1440px] px-4 md:px-[100px]";
+const container = "mx-auto max-w-[1600px] px-4 md:px-[100px]";
 
 export default function SustainabilityPage() {
   return (
     <>
       <PatternHero title="Sustainability at Retrorift" tall />
 
-      <Reveal className="mx-auto max-w-[1440px] space-y-3 px-4 py-14 text-lg leading-snug md:px-[58px] md:py-[77px] md:text-2xl">
+      <Reveal className="mx-auto max-w-[1600px] space-y-3 px-4 py-14 text-lg leading-snug md:px-[58px] md:py-[77px] md:text-2xl">
         <p>
           We acknowledge that the fashion and textile industry is not inherently sustainable. In
           fact, the idea of a &ldquo;sustainable fashion brand&rdquo; can seem contradictory.
@@ -50,7 +50,7 @@ export default function SustainabilityPage() {
       </Reveal>
 
       <section className={grey}>
-        <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 md:grid-cols-[766fr_614fr] md:px-[30px] md:py-[68px]">
+        <div className="mx-auto grid max-w-[1600px] items-center gap-8 px-4 py-14 md:grid-cols-[766fr_614fr] md:px-[30px] md:py-[68px]">
           <Reveal>
             <Image
               src="/images/pages/sus-pillars-wheel.png"

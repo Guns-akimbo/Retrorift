@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { colourName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -19,7 +20,7 @@ import { buttonStyles } from "@/components/ui/button-link";
 const DRAWER_EASE = { duration: 0.45, ease: [0.65, 0, 0.35, 1] } as const;
 export function BagDrawer() {
   const { lines, isOpen, close, setQuantity, remove } = useBag();
-  const { t } = useT();
+  const { t, locale } = useT();
   const pathname = usePathname();
   const items = resolveLines(lines);
   const count = bagCount(lines);
@@ -111,7 +112,7 @@ export function BagDrawer() {
                           <Price ngn={item.product.price} />
                         </p>
                         <p className="mt-3">{t("bag.size", { size: item.size })}</p>
-                        <p>{t("bag.colour", { colour: item.colour })}</p>
+                        <p>{t("bag.colour", { colour: colourName(locale, item.colour) })}</p>
                         <div className="mt-2.5 flex items-end justify-between gap-3">
                           <QuantityStepper
                             value={item.quantity}

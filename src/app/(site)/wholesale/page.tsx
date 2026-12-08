@@ -38,7 +38,7 @@ export default function WholesalePage() {
   return (
     <>
       <section className="relative overflow-hidden bg-[#cfcfcf]">
-        <div className="mx-auto grid max-w-[1440px] items-center md:grid-cols-[1fr_1.15fr]">
+        <div className="mx-auto grid max-w-[1600px] items-center md:grid-cols-[1fr_1.15fr]">
           <Reveal className="relative z-10 px-4 pt-10 pb-4 md:py-16 md:pl-[90px]">
             <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.875rem)] leading-[1.1] font-bold">
               <T k="wsl.titleLead" />{" "}
@@ -70,7 +70,7 @@ export default function WholesalePage() {
       </section>
 
       <div className="border-b border-[#ede9f3]">
-        <ul className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 md:grid-cols-4 md:px-[60px]">
+        <ul className="mx-auto grid max-w-[1600px] grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 md:grid-cols-4 md:px-[60px]">
           {perks.map((perk, i) => (
             <li key={i} className="flex items-center gap-3">
               <span className="bg-lilac text-brand grid size-10 shrink-0 place-items-center rounded-full">
@@ -85,7 +85,7 @@ export default function WholesalePage() {
         </ul>
       </div>
 
-      <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-28 md:px-[60px] md:pt-14">
+      <div className="mx-auto max-w-[1600px] px-4 pt-10 pb-28 md:px-[60px] md:pt-14">
         <WholesaleBrowser />
         <p className="mt-16 text-center text-sm text-[#5c5668]">
           <T k="wsl.footnote" vars={{ a: TIERS[1].min, b: TIERS[2].min }} />

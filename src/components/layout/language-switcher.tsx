@@ -44,7 +44,7 @@ export function LanguageSwitcher({
         aria-expanded={open}
         aria-label={`${t("prefs.language")}: ${LOCALE_LABELS[locale].name}`}
         onClick={() => setOpen((v) => !v)}
-        className="flex h-9 items-center gap-1 rounded-full px-2.5 text-sm font-medium hover:bg-black/5"
+        className="flex h-9 items-center gap-1 rounded-full px-2.5 text-sm font-medium hover:bg-[#f4f0fb]"
       >
         <Globe className="size-4" strokeWidth={1.75} aria-hidden />
         {LOCALE_LABELS[locale].short}

@@ -65,7 +65,7 @@ export function TryOnHero() {
       onMouseLeave={() => setHovered(false)}
       className="relative overflow-clip bg-[#eaebee]"
     >
-      <div className="relative mx-auto h-[500px] max-w-[1440px] sm:h-[640px] md:h-[630px]">
+      <div className="relative mx-auto h-[500px] max-w-[1600px] sm:h-[640px] md:h-[630px]">
         <div className="relative z-20 px-4 pt-8 md:absolute md:top-[71px] md:left-[81px] md:max-w-[434px] md:p-0">
           <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight font-bold">
             <span className="text-gradient">{t("tryon.titleAccent")}</span> {t("tryon.titleRest")}

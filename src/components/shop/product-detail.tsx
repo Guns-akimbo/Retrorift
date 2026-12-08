@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { colourName as localColour, productCopy } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -35,7 +36,8 @@ const TAB_KEYS = {
 
 export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
-  const { t } = useT();
+  const { t, locale } = useT();
+  const copy = productCopy(locale, product);
   const add = useBag((state) => state.add);
   const [colourName, setColourName] = useState(product.colours[0].name);
   const [size, setSize] = useState<Size | null>(null);
@@ -71,7 +73,7 @@ export function ProductDetail({ product }: { product: Product }) {
     add({ slug: product.slug, colour: colour.name, size }, quantity);
     notifyAddedToBag(
       product.name,
-      t("product.colourSize", { colour: colour.name, size }),
+      t("product.colourSize", { colour: localColour(locale, colour.name), size }),
       quantity,
     );
   };
@@ -83,7 +85,7 @@ export function ProductDetail({ product }: { product: Product }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-4 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_400px] lg:gap-14">
+    <div className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-4 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_420px] lg:gap-14 xl:grid-cols-[minmax(0,1fr)_480px] xl:gap-20">
       {/* Gallery: thumbnails down the side on desktop, under the photo on phones */}
       <div className="flex flex-col gap-3 lg:flex-row-reverse">
         <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)]">
@@ -101,7 +103,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 alt={`${product.name} in ${colour.name}`}
                 fill
                 priority
-                sizes="(min-width: 1024px) 560px, 100vw"
+                sizes="(min-width: 1024px) 760px, 100vw"
                 className={isCutout(mainImage) ? "object-contain p-10" : "object-cover object-top"}
               />
             </motion.div>
@@ -160,14 +162,15 @@ export function ProductDetail({ product }: { product: Product }) {
 
         <fieldset className="mt-6">
           <legend className="text-sm text-[#5c5668]">
-            {t("product.colour")} <span className="text-[#9b95ab]">— {colour.name}</span>
+            {t("product.colour")}{" "}
+            <span className="text-[#9b95ab]">— {localColour(locale, colour.name)}</span>
           </legend>
           <div className="mt-2 flex gap-2">
             {product.colours.map((option) => (
               <button
                 key={option.name}
                 type="button"
-                aria-label={option.name}
+                aria-label={localColour(locale, option.name)}
                 aria-pressed={option.name === colour.name}
                 onClick={() => {
                   setColourName(option.name);
@@ -293,9 +296,9 @@ export function ProductDetail({ product }: { product: Product }) {
           <div role="tabpanel" className="pt-5 text-base leading-relaxed text-[#3b3546]">
             {tab === "Product Details" && (
               <>
-                <p>{product.description}</p>
+                <p>{copy.description}</p>
                 <ul className="mt-4 space-y-1.5">
-                  {product.details.map((detail) => (
+                  {copy.details.map((detail) => (
                     <li key={detail} className="flex gap-2">
                       <Check className="text-brand mt-1 size-4 shrink-0" /> {detail}
                     </li>

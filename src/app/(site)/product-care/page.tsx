@@ -80,7 +80,7 @@ export default function ProductCarePage() {
         </figcaption>
       </figure>
 
-      <section className="mx-auto max-w-[1440px] px-4 py-16 md:px-[60px] md:py-[100px]">
+      <section className="mx-auto max-w-[1600px] px-4 py-16 md:px-[60px] md:py-[100px]">
         <Reveal>
           <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
             Quick care tips
@@ -138,7 +138,7 @@ export default function ProductCarePage() {
           aria-hidden
           className="absolute inset-x-0 bottom-0 h-1/2 bg-[url('/brand/pattern-band.png')] bg-[length:900px_auto] opacity-15"
         />
-        <Reveal className="relative mx-auto max-w-[1440px] px-4 py-16 md:px-[160px] md:py-[150px]">
+        <Reveal className="relative mx-auto max-w-[1600px] px-4 py-16 md:px-[160px] md:py-[150px]">
           <div className="max-w-[460px] text-white">
             <h2 className="font-display text-[clamp(1.75rem,3vw,2.5rem)] leading-tight font-bold">
               Wear it. Love it. Keep it fresh.

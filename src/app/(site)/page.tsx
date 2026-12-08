@@ -13,7 +13,7 @@ import { Reveal } from "@/components/ui/reveal";
 import { DECEMBER_COLLECTION, NEW_DROPS } from "@/data/home";
 
 // Section spacing follows the 1440 px Figma frame; phones use tighter gaps.
-const container = "mx-auto max-w-[1440px] px-4 md:px-[60px]";
+const container = "mx-auto max-w-[1600px] px-4 md:px-[60px]";
 
 export const metadata: Metadata = {
   ...pageMetadata({
@@ -80,7 +80,7 @@ export default function Home() {
 
       <section
         aria-label="One pair, endless plans"
-        className="mx-auto mt-16 max-w-[1440px] px-4 md:mt-[148px] md:px-[66px]"
+        className="mx-auto mt-16 max-w-[1600px] px-4 md:mt-[148px] md:px-[66px]"
       >
         <OnePairBanner />
       </section>

@@ -25,7 +25,7 @@ export default function StoreLocatorPage() {
         image="/images/pages/store-hero.jpg"
         alt="Inside the Retrorift store: rails of hoodies and sweatshirts"
       />
-      <div className="mx-auto max-w-[1440px] px-4 py-16 md:px-[60px] md:py-[100px]">
+      <div className="mx-auto max-w-[1600px] px-4 py-16 md:px-[60px] md:py-[100px]">
         <Reveal>
           <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.25rem)] font-bold">
             {STORE.name}

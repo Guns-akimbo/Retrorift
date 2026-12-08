@@ -128,7 +128,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
   };
 
   return (
-    <div className="mx-auto grid max-w-[1200px] gap-8 px-4 pt-4 pb-10 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-12">
+    <div className="mx-auto grid max-w-[1600px] gap-8 px-4 pt-4 pb-10 md:px-[60px] md:pt-5 lg:grid-cols-[minmax(0,1fr)_460px] lg:gap-12 xl:grid-cols-[minmax(0,1fr)_520px] xl:gap-20">
       {/* Gallery */}
       <div className="flex min-w-0 flex-col gap-3 lg:flex-row-reverse lg:self-start">
         <div className="relative aspect-[4/5] flex-1 overflow-hidden bg-[#f4efe9] lg:max-h-[calc(100vh-140px)]">

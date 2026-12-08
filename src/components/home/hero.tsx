@@ -37,7 +37,7 @@ export function Hero() {
         Retrorift: Lagos streetwear. Dress like you mean it.
       </h1>
       {/* Desktop and tablet */}
-      <div className="relative mx-auto hidden aspect-[1440/1236] max-w-[1440px] md:block">
+      <div className="relative mx-auto hidden aspect-[1440/1236] max-w-[1600px] md:block">
         <motion.p
           aria-hidden
           {...rise(0)}

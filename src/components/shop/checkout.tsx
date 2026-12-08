@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { colourName } from "@/i18n/catalog";
 import type { MessageKey } from "@/i18n/messages/en";
 
 import Image from "@/components/ui/img";
@@ -116,7 +117,7 @@ const SIZE_ORDER = ["S", "M", "L", "XL", "2XL"];
 export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesale" }) {
   const isWholesale = variant === "wholesale";
   const { format: money, isNaira } = useMoney();
-  const { t } = useT();
+  const { t, locale } = useT();
   const router = useRouter();
   const hydrated = useHydrated();
   const lines = useBag((state) => state.lines);
@@ -181,7 +182,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         name: item.product.name,
         badge: item.quantity,
         hexes: [item.colourInfo.hex],
-        meta: t("product.colourSize", { colour: item.colour, size: item.size }),
+        meta: t("product.colourSize", { colour: colourName(locale, item.colour), size: item.size }),
         price: item.product.price * item.quantity,
       }));
 
@@ -305,7 +306,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
   };
 
   return (
-    <div className="mx-auto grid max-w-[1440px] gap-12 px-4 pt-8 pb-20 md:px-[60px] md:pt-10 md:pb-[120px] lg:grid-cols-[582fr_585fr] lg:gap-[153px]">
+    <div className="mx-auto grid max-w-[1600px] gap-12 px-4 pt-8 pb-20 md:px-[60px] md:pt-10 md:pb-[120px] lg:grid-cols-[582fr_585fr] lg:gap-[153px]">
       {/* Left: details then payment */}
       <div>
         <ol aria-label={t("checkout.steps")} className="mb-8 flex items-center gap-3 text-sm">

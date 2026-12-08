@@ -18,7 +18,7 @@ export function Footer() {
         aria-hidden
         className="absolute inset-x-0 bottom-0 h-24 bg-[url('/brand/pattern-band.png')] bg-[length:1486px_auto] bg-top opacity-[0.06]"
       />
-      <div className="relative mx-auto grid max-w-[1440px] grid-cols-2 gap-x-6 gap-y-10 px-4 pt-14 pb-16 sm:grid-cols-3 md:grid-cols-5 md:px-[60px] md:pb-20">
+      <div className="relative mx-auto grid max-w-[1600px] grid-cols-2 gap-x-6 gap-y-10 px-4 pt-14 pb-16 sm:grid-cols-3 md:grid-cols-5 md:px-[60px] md:pb-20">
         {FOOTER_COLUMNS.map((column) => (
           <div key={column.title}>
             <h2 className="font-display mb-5 text-sm font-bold tracking-wide uppercase">

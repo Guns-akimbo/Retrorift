@@ -28,7 +28,7 @@ export function PolicyPage({
   return (
     <>
       <PatternHero title={title} intro={intro} />
-      <div className="mx-auto max-w-[1440px] px-4 py-14 md:px-[90px] md:py-20">
+      <div className="mx-auto max-w-[1600px] px-4 py-14 md:px-[90px] md:py-20">
         <div className="grid gap-12 lg:grid-cols-[220px_1fr] lg:gap-20">
           <nav aria-label="On this page" className="hidden lg:block">
             <div className="sticky top-28">

@@ -1,6 +1,7 @@
 "use client";
 
 import { useT } from "@/i18n/use-t";
+import { colourName } from "@/i18n/catalog";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -25,7 +26,7 @@ export function ProductCard({
   sizes?: string;
 }) {
   const add = useBag((state) => state.add);
-  const { t } = useT();
+  const { t, locale } = useT();
   const [colourIndex, setColourIndex] = useState(0);
   const [justAdded, setJustAdded] = useState<Size | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -35,7 +36,7 @@ export function ProductCard({
 
   const quickAdd = (size: Size) => {
     add({ slug: product.slug, colour: colour.name, size });
-    notifyAddedToBag(product.name, t("product.colourSize", { colour: colour.name, size }));
+    notifyAddedToBag(product.name, t("product.colourSize", { colour: colourName(locale, colour.name), size }));
     setJustAdded(size);
     setTimeout(() => setJustAdded(null), 1500);
   };
@@ -75,7 +76,7 @@ export function ProductCard({
               ) : (
                 <>
                   {t("product.quickAdd")}
-                  {product.colours.length > 1 && ` · ${colour.name}`}
+                  {product.colours.length > 1 && ` · ${colourName(locale, colour.name)}`}
                 </>
               )}
             </p>
@@ -135,8 +136,8 @@ export function ProductCard({
               <button
                 key={option.name}
                 type="button"
-                title={option.name}
-                aria-label={t("product.showColour", { colour: option.name })}
+                title={colourName(locale, option.name)}
+                aria-label={t("product.showColour", { colour: colourName(locale, option.name) })}
                 aria-pressed={i === colourIndex}
                 onClick={() => setColourIndex(i)}
                 onMouseEnter={() => setColourIndex(i)}
