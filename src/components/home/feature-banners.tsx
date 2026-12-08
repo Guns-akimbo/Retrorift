@@ -1,3 +1,4 @@
+import { T } from "@/components/ui/t";
 import Image from "@/components/ui/img";
 import { Reveal } from "@/components/ui/reveal";
 import { ButtonLink } from "@/components/ui/button-link";
@@ -19,7 +20,7 @@ export function CollectionBanner() {
         href="/shop"
         className="absolute bottom-6 left-6 min-w-[240px] md:bottom-10 md:left-16 md:min-w-[283px]"
       >
-        Explore Collections
+        <T k="home.exploreCollections" />
       </ButtonLink>
     </div>
   );
@@ -37,7 +38,7 @@ export function HoodieBanner() {
           className="object-cover object-[60%_50%] transition-transform duration-[1.2s] ease-out group-hover:scale-[1.03]"
         />
         <h2 className="font-display absolute top-6 left-5 text-[clamp(1.75rem,3.4vw,3rem)] font-bold md:top-[13%] md:left-[5.8%]">
-          Hoodie or Sweatshirt?
+          <T k="home.hoodieOr" />
         </h2>
       </div>
     </Reveal>
@@ -60,9 +61,11 @@ export function OnePairBanner() {
         </div>
         <div className="order-first px-5 pt-5 pb-3 md:absolute md:top-[3.7%] md:left-[4%] md:p-0">
           <h2 className="font-display text-[clamp(1.25rem,2.2vw,2rem)] font-bold">
-            One pair, endless plans.
+            <T k="home.onePair" />
           </h2>
-          <p className="mt-1 text-xs md:text-sm">Where would you wear yours?</p>
+          <p className="mt-1 text-xs md:text-sm">
+            <T k="home.whereWear" />
+          </p>
         </div>
       </div>
     </Reveal>

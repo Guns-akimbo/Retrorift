@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/ui/t";
+
 import Link from "next/link";
 import { useRouter } from "next/navigation";
 import { ArrowLeft } from "lucide-react";
@@ -29,7 +31,13 @@ export function BackLink({ href, label }: { href: string; label: string }) {
         <span className="grid size-8 place-items-center rounded-full bg-[#f4f0fb] transition-colors group-hover:bg-[#e5dcfd]">
           <ArrowLeft className="size-4" />
         </span>
-        {label}
+        {label === "Back to shop" ? (
+          <T k="back.shop" />
+        ) : label === "Back to wholesale" ? (
+          <T k="back.wholesale" />
+        ) : (
+          label
+        )}
       </Link>
     </div>
   );

@@ -1,22 +1,26 @@
 import { toast } from "sonner";
 import { useBag } from "@/store/bag";
+import { tNow } from "@/i18n/use-t";
 
 /** Confirms an item went into the bag, with a shortcut to open it. */
 export function notifyAddedToBag(name: string, detail: string, quantity = 1) {
-  toast.success(`${quantity > 1 ? `${quantity} × ` : ""}${name} added to your bag`, {
-    description: detail,
-    action: { label: "View bag", onClick: () => useBag.getState().open() },
-  });
+  toast.success(
+    quantity > 1 ? tNow("toast.addedMany", { quantity, name }) : tNow("toast.added", { name }),
+    {
+      description: detail,
+      action: { label: tNow("toast.viewBag"), onClick: () => useBag.getState().open() },
+    },
+  );
 }
 
 /** Copies text and confirms it with a toast. */
 export async function copyWithToast(text: string, label: string) {
   try {
     await navigator.clipboard.writeText(text);
-    toast.success(`${label} copied`, { description: text });
+    toast.success(tNow("toast.copied", { label }), { description: text });
   } catch {
-    toast.error(`Couldn't copy the ${label.toLowerCase()}`, {
-      description: "Select it and copy it manually.",
+    toast.error(tNow("toast.copyFailed", { label: label.toLowerCase() }), {
+      description: tNow("toast.copyManually"),
     });
   }
 }

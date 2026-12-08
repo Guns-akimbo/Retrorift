@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/ui/t";
 import { pageMetadata } from "@/lib/seo";
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -21,19 +22,20 @@ export default function CollectionsPage() {
         <div className="mx-auto grid max-w-[1440px] items-center gap-6 px-4 pt-10 md:grid-cols-[1fr_1.1fr] md:px-[133px] md:pt-0">
           <Reveal className="py-6 md:py-0">
             <h1 className="font-display text-[clamp(2.25rem,4.4vw,3.5rem)] leading-tight font-bold">
-              Explore Our
+              <T k="col.exploreOur" />
               <br />
-              <span className="text-gradient">Collections</span>
+              <span className="text-gradient">
+                <T k="nav.collections" />
+              </span>
             </h1>
             <p className="mt-3 max-w-[540px] text-lg leading-snug md:text-xl">
-              From statement knits to everyday fleece, each collection is built around one idea and
-              made to be worn together.
+              <T k="col.body" />
             </p>
             <Link
               href="/shop"
               className="bg-brand mt-6 inline-flex h-12 items-center rounded-lg px-8 text-white transition-colors hover:bg-[#6a3ee6]"
             >
-              Shop all products
+              <T k="nav.shopAll" />
             </Link>
           </Reveal>
           <div className="relative aspect-[1456/1080] w-full">
@@ -60,9 +62,11 @@ export default function CollectionsPage() {
               <Reveal className="flex flex-wrap items-end justify-between gap-4">
                 <div>
                   <h2 className="font-display text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
-                    {collection.label}
+                    <T k={`collection.${collection.id}`} />
                   </h2>
-                  <p className="mt-1 text-[#5c5668]">{collection.blurb}</p>
+                  <p className="mt-1 text-[#5c5668]">
+                    <T k={`collectionBlurb.${collection.id}`} />
+                  </p>
                 </div>
               </Reveal>
               <div className="mt-6 grid grid-cols-2 gap-x-2 gap-y-10 sm:grid-cols-3">
@@ -79,7 +83,7 @@ export default function CollectionsPage() {
                   href={`/shop?collection=${collection.id}`}
                   className="rounded-full border border-[#16121f] px-6 py-2 text-sm transition-colors hover:bg-[#16121f] hover:text-white"
                 >
-                  View More ({items.length})
+                  <T k="col.viewMore" vars={{ count: items.length }} />
                 </Link>
               </div>
             </section>

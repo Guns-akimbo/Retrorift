@@ -1,10 +1,12 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import { useEffect, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Search, X } from "lucide-react";
-import { PRODUCT_TYPES, formatNaira, type Product } from "@/data/catalog";
+import { PRODUCT_TYPES, type Product, type ProductType } from "@/data/catalog";
 import { Price } from "@/components/ui/price";
 import { cn } from "@/lib/utils";
 
@@ -30,6 +32,7 @@ export function PiecePicker({
   onClose: () => void;
 }) {
   const [query, setQuery] = useState("");
+  const { t } = useT();
   const [type, setType] = useState<string | null>(null);
   const inputRef = useRef<HTMLInputElement>(null);
 
@@ -83,7 +86,7 @@ export function PiecePicker({
         >
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("common.close")}
             onClick={onClose}
             className="absolute inset-0 bg-[#16121f]/40"
           />
@@ -102,7 +105,7 @@ export function PiecePicker({
               <button
                 type="button"
                 onClick={onClose}
-                aria-label="Close"
+                aria-label={t("common.close")}
                 className="grid size-9 place-items-center rounded-full hover:bg-[#f4f0fb]"
               >
                 <X className="size-5" />
@@ -117,13 +120,13 @@ export function PiecePicker({
                   type="search"
                   value={query}
                   onChange={(e) => setQuery(e.target.value)}
-                  placeholder="Search by name or colour"
+                  placeholder={t("picker.search")}
                   className="focus:border-brand focus:ring-brand/15 h-11 w-full rounded-lg border border-[#cdc7d9] pr-3 pl-10 text-base focus:ring-4 focus:outline-none"
                 />
               </label>
               <div className="-mx-1 mt-3 flex [scrollbar-width:none] gap-2 overflow-x-auto px-1 pb-1">
                 <button type="button" onClick={() => setType(null)} className={chip(type === null)}>
-                  All
+                  {t("shop.all")}
                 </button>
                 {types.map((id) => (
                   <button
@@ -133,19 +136,19 @@ export function PiecePicker({
                     onClick={() => setType(type === id ? null : id)}
                     className={chip(type === id)}
                   >
-                    {PRODUCT_TYPES.find((t) => t.id === id)?.label ?? id}
+                    {PRODUCT_TYPES.some((o) => o.id === id) ? t(`type.${id as ProductType}`) : id}
                   </button>
                 ))}
               </div>
               <p className="mt-2 text-xs text-[#9b95ab]" aria-live="polite">
-                {results.length} {results.length === 1 ? "piece" : "pieces"}
+                {t(results.length === 1 ? "picker.pieceOne" : "picker.pieces", {
+                  count: results.length,
+                })}
               </p>
             </div>
             <div className="mt-2 overflow-y-auto px-5 pb-6">
               {results.length === 0 ? (
-                <p className="py-12 text-center text-sm text-[#5c5668]">
-                  Nothing matches that search.
-                </p>
+                <p className="py-12 text-center text-sm text-[#5c5668]">{t("picker.none")}</p>
               ) : (
                 <ul className="grid grid-cols-3 gap-3 sm:grid-cols-4">
                   {results.map((product) => {

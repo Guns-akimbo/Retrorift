@@ -1,9 +1,11 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { Check, Copy, Home, MapPin, Package, PackageCheck, Truck } from "lucide-react";
-import { formatNaira } from "@/data/catalog";
+
 import { Price } from "@/components/ui/price";
 import { STAGES, findOrder, formatOrderDate, orderProgress, useOrders } from "@/store/orders";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -16,11 +18,12 @@ import { cn } from "@/lib/utils";
 const STAGE_ICONS = [Package, PackageCheck, Truck, Home];
 
 function CopyButton({ text, label }: { text: string; label: string }) {
+  const { t } = useT();
   return (
     <button
       type="button"
       onClick={() => copyWithToast(text, label)}
-      aria-label={`Copy ${label.toLowerCase()}`}
+      aria-label={t("track.copy", { label: label.toLowerCase() })}
       className="rounded-md p-1 text-[#9b95ab] transition-colors hover:bg-[#f4f0fb] hover:text-[#3f2b85]"
     >
       <Copy className="size-3.5" />
@@ -32,6 +35,7 @@ export function OrderTracking({ code }: { code: string }) {
   const hydrated = useHydrated();
   const orders = useOrders((state) => state.orders);
   const order = findOrder(orders, code);
+  const { t } = useT();
 
   if (!hydrated) return <div className="min-h-[60vh]" />;
 
@@ -41,13 +45,10 @@ export function OrderTracking({ code }: { code: string }) {
         <span className="bg-lilac text-brand grid size-14 place-items-center rounded-full">
           <Package className="size-7" />
         </span>
-        <h1 className="text-2xl">No order found for &ldquo;{code}&rdquo;</h1>
-        <p className="text-muted max-w-md">
-          Check the tracking number in your confirmation email and try again. Orders placed on
-          another device won&apos;t show here until the order system goes live.
-        </p>
+        <h1 className="text-2xl">{t("track.noOrder", { code })}</h1>
+        <p className="text-muted max-w-md">{t("track.noOrderBody")}</p>
         <Link href="/track-order" className="bg-brand mt-2 rounded-lg px-8 py-3 text-white">
-          Try another number
+          {t("track.tryAnother")}
         </Link>
       </div>
     );
@@ -59,19 +60,19 @@ export function OrderTracking({ code }: { code: string }) {
   const isDelivered = current === STAGES.length - 1;
   const details = [
     {
-      label: "Order Number",
+      label: t("track.orderNumber"),
       value: `#${order.orderNumber}`,
       copy: order.orderNumber,
-      copyLabel: "Order number",
+      copyLabel: t("track.orderNumber"),
     },
     {
-      label: "Tracking Number",
+      label: t("track.trackingNumber"),
       value: order.trackingNumber,
       copy: order.trackingNumber,
-      copyLabel: "Tracking number",
+      copyLabel: t("track.trackingNumber"),
     },
-    { label: "Order Placed", value: formatOrderDate(new Date(order.placedAt)) },
-    { label: "Estimated Delivery", value: formatOrderDate(delivered) },
+    { label: t("stage.placed"), value: formatOrderDate(new Date(order.placedAt)) },
+    { label: t("track.estimatedDelivery"), value: formatOrderDate(delivered) },
   ];
 
   return (
@@ -86,18 +87,20 @@ export function OrderTracking({ code }: { code: string }) {
           <div className="relative flex flex-wrap items-start justify-between gap-4">
             <div>
               <p className="text-sm text-white/75">
-                {order.kind === "wholesale" ? "Wholesale order tracking" : "Order Tracking"}
+                {order.kind === "wholesale" ? t("track.wholesaleTitle") : t("track.title")}
               </p>
               <h1 className="font-display mt-1 text-2xl font-bold md:text-3xl">
-                {isDelivered ? "Delivered" : `Arriving by ${formatOrderDate(delivered)}`}
+                {isDelivered
+                  ? t("stage.delivered")
+                  : t("track.arrivingBy", { date: formatOrderDate(delivered) })}
               </h1>
               <p className="mt-2 text-sm text-white/80">
-                {itemCount} {itemCount === 1 ? "item" : "items"} · Placed{" "}
-                {formatOrderDate(new Date(order.placedAt))}
+                {t(itemCount === 1 ? "checkout.itemOne" : "checkout.items", { count: itemCount })} ·{" "}
+                {t("track.placedOn", { date: formatOrderDate(new Date(order.placedAt)) })}
               </p>
             </div>
             <span className="rounded-full bg-white px-3.5 py-1.5 text-sm font-medium text-[#3f2b85]">
-              {STAGES[current].label}
+              {t(`stage.${STAGES[current].id}`)}
             </span>
           </div>
         </section>
@@ -119,7 +122,7 @@ export function OrderTracking({ code }: { code: string }) {
 
         {/* Progress */}
         <section className="rounded-2xl bg-white p-5 md:p-8">
-          <h2 className="font-display text-lg font-bold text-[#3f2b85]">Delivery progress</h2>
+          <h2 className="font-display text-lg font-bold text-[#3f2b85]">{t("track.progress")}</h2>
 
           {/* Desktop: horizontal */}
           <ol className="mt-8 hidden grid-cols-4 md:grid">
@@ -147,10 +150,10 @@ export function OrderTracking({ code }: { code: string }) {
                     <Icon className="size-5" />
                   </span>
                   <span className={cn("mt-3 text-sm font-medium", !done && "text-[#9b95ab]")}>
-                    {stage.label}
+                    {t(`stage.${stage.id}`)}
                   </span>
                   <span className="mt-0.5 text-xs text-[#9b95ab]">
-                    {done ? "" : "Est. "}
+                    {done ? "" : `${t("track.estShort")} `}
                     {formatOrderDate(stageDate(stage.afterHours))}
                   </span>
                 </li>
@@ -189,10 +192,10 @@ export function OrderTracking({ code }: { code: string }) {
                   </span>
                   <div className="pt-1.5">
                     <p className={cn("text-sm font-medium", !done && "text-[#9b95ab]")}>
-                      {stage.label}
+                      {t(`stage.${stage.id}`)}
                     </p>
                     <p className="text-xs text-[#9b95ab]">
-                      {done ? "" : "Estimated "}
+                      {done ? "" : `${t("track.est")} `}
                       {formatOrderDate(stageDate(stage.afterHours))}
                     </p>
                   </div>
@@ -206,17 +209,17 @@ export function OrderTracking({ code }: { code: string }) {
           {/* Items */}
           <section className="overflow-hidden rounded-2xl bg-white">
             <h2 className="font-display px-5 pt-5 text-lg font-bold text-[#3f2b85] md:px-6 md:pt-6">
-              Items Ordered
+              {t("track.items")}
             </h2>
 
             {/* Desktop table */}
             <table className="mt-4 hidden w-full text-left text-sm md:table">
               <thead className="bg-[#f4f0fb] text-xs tracking-wide text-[#3f2b85] uppercase">
                 <tr>
-                  <th className="px-6 py-3 font-medium">Product</th>
-                  <th className="px-4 py-3 font-medium">Size</th>
-                  <th className="px-4 py-3 font-medium">Quantity</th>
-                  <th className="px-6 py-3 text-right font-medium">Price</th>
+                  <th className="px-6 py-3 font-medium">{t("shop.product")}</th>
+                  <th className="px-4 py-3 font-medium">{t("product.size")}</th>
+                  <th className="px-4 py-3 font-medium">{t("qty.label")}</th>
+                  <th className="px-6 py-3 text-right font-medium">{t("track.price")}</th>
                 </tr>
               </thead>
               <tbody className="divide-y divide-[#f0eef5]">
@@ -288,7 +291,11 @@ export function OrderTracking({ code }: { code: string }) {
                         className="size-3 shrink-0 rounded-full ring-1 ring-black/10"
                         style={{ backgroundColor: line.colourHex }}
                       />
-                      {line.colour} · Size {line.size} · Qty {line.quantity}
+                      {t("track.lineMeta", {
+                        colour: line.colour,
+                        size: line.size,
+                        qty: line.quantity,
+                      })}
                     </p>
                   </div>
                   <p className="shrink-0 text-sm font-medium">
@@ -302,31 +309,33 @@ export function OrderTracking({ code }: { code: string }) {
           {/* Summary + address */}
           <div className="space-y-5">
             <section className="rounded-2xl bg-white p-5 md:p-6">
-              <h2 className="font-display text-lg font-bold text-[#3f2b85]">Payment summary</h2>
+              <h2 className="font-display text-lg font-bold text-[#3f2b85]">
+                {t("track.paymentSummary")}
+              </h2>
               <dl className="mt-4 space-y-2.5 text-sm">
                 <div className="flex justify-between">
-                  <dt className="text-[#5c5668]">Subtotal</dt>
+                  <dt className="text-[#5c5668]">{t("summary.subtotal")}</dt>
                   <dd>
                     <Price ngn={order.subtotal + (order.promo?.amount ?? 0)} />
                   </dd>
                 </div>
                 {order.promo && (
                   <div className="flex justify-between text-green-700">
-                    <dt>Discount ({order.promo.code})</dt>
+                    <dt>{t("checkout.discount", { code: order.promo.code })}</dt>
                     <dd>
                       −<Price ngn={order.promo.amount} />
                     </dd>
                   </div>
                 )}
                 <div className="flex justify-between">
-                  <dt className="text-[#5c5668]">Shipping</dt>
+                  <dt className="text-[#5c5668]">{t("checkout.shipping")}</dt>
                   <dd>
                     <Price ngn={order.shipping} />
                   </dd>
                 </div>
               </dl>
               <div className="mt-4 flex items-baseline justify-between border-t border-[#f0eef5] pt-4">
-                <span className="font-medium">Total</span>
+                <span className="font-medium">{t("summary.total")}</span>
                 <span className="font-display text-2xl font-bold text-[#3f2b85]">
                   <Price ngn={order.total} />
                 </span>
@@ -335,7 +344,7 @@ export function OrderTracking({ code }: { code: string }) {
 
             <section className="rounded-2xl bg-white p-5 md:p-6">
               <h2 className="font-display flex items-center gap-2 text-lg font-bold text-[#3f2b85]">
-                <MapPin className="size-5" /> Delivering to
+                <MapPin className="size-5" /> {t("track.deliveringTo")}
               </h2>
               <address className="mt-3 text-sm leading-relaxed not-italic">
                 <span className="font-medium">{order.customer.name}</span>
@@ -350,11 +359,11 @@ export function OrderTracking({ code }: { code: string }) {
             </section>
 
             <p className="px-1 text-xs text-[#9b95ab]">
-              Questions about this order?{" "}
+              {t("track.questions")}{" "}
               <Link href="/contact-us" className="text-brand underline underline-offset-4">
-                Contact us
+                {t("nav.contactUs")}
               </Link>{" "}
-              with your order number.
+              {t("track.withNumber")}
             </p>
           </div>
         </div>

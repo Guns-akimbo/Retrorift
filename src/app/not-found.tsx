@@ -1,3 +1,4 @@
+import { T } from "@/components/ui/t";
 import type { Metadata } from "next";
 import Link from "next/link";
 import { Header } from "@/components/layout/header";
@@ -13,23 +14,23 @@ export default function NotFound() {
         <div className="max-w-[480px]">
           <p className="font-display text-brand text-6xl font-bold">404</p>
           <h1 className="font-display mt-3 text-2xl font-bold md:text-3xl">
-            This page doesn&apos;t exist
+            <T k="notFound.title" />
           </h1>
           <p className="mt-2 text-[#5c5668]">
-            It may have moved, or the link may be wrong. Try the shop or head back home.
+            <T k="notFound.body" />
           </p>
           <div className="mt-6 flex flex-col justify-center gap-2 sm:flex-row">
             <Link
               href="/shop"
               className="bg-brand inline-flex h-11 items-center justify-center rounded-lg px-6 text-white hover:bg-[#6a3ee6]"
             >
-              Shop all products
+              <T k="nav.shopAll" />
             </Link>
             <Link
               href="/"
               className="inline-flex h-11 items-center justify-center rounded-lg border border-[#16121f] px-6"
             >
-              Go home
+              <T k="error.home" />
             </Link>
           </div>
         </div>

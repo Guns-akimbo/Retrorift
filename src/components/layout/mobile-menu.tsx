@@ -1,6 +1,9 @@
 "use client";
 
 import { CurrencySwitcher } from "@/components/layout/currency-switcher";
+import { LanguageSwitcher } from "@/components/layout/language-switcher";
+import { useT } from "@/i18n/use-t";
+import type { MessageKey } from "@/i18n/messages/en";
 
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -10,16 +13,16 @@ import { ArrowRight, X } from "lucide-react";
 import { CATEGORIES, COLLECTIONS } from "@/data/catalog";
 
 // Direct links (no sub-menus), so no chevrons
-const MORE_LINKS = [
-  { label: "Our Story", href: "/our-story" },
-  { label: "Lookbook", href: "/lookbook" },
-  { label: "Limited Edition", href: "/limited-edition" },
-  { label: "Wholesale", href: "/wholesale" },
+const MORE_LINKS: { label: MessageKey; href: string }[] = [
+  { label: "nav.ourStory", href: "/our-story" },
+  { label: "nav.lookbook", href: "/lookbook" },
+  { label: "nav.limitedEdition", href: "/limited-edition" },
+  { label: "nav.wholesale", href: "/wholesale" },
 ];
-const HELP_LINKS = [
-  { label: "Track order", href: "/track-order" },
-  { label: "Contact us", href: "/contact-us" },
-  { label: "FAQ", href: "/faq" },
+const HELP_LINKS: { label: MessageKey; href: string }[] = [
+  { label: "nav.trackOrder", href: "/track-order" },
+  { label: "nav.contactUs", href: "/contact-us" },
+  { label: "nav.faq", href: "/faq" },
 ];
 
 const EASE = [0.65, 0, 0.35, 1] as const;
@@ -36,6 +39,7 @@ const item = {
 
 /** Phone menu: shop-first, with photo tiles for categories and collections. */
 export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => void }) {
+  const { t } = useT();
   useEffect(() => {
     if (!open) return;
     document.body.style.overflow = "hidden";
@@ -64,13 +68,13 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             onClick={onClose}
           />
           <motion.nav
-            aria-label="Mobile"
+            aria-label={t("nav.mobile")}
             variants={{ open: { x: 0 }, closed: { x: "100%" } }}
             transition={{ duration: 0.45, ease: EASE }}
             className="absolute inset-y-0 right-0 flex w-[92%] max-w-[420px] flex-col bg-white"
           >
             <div className="flex items-center justify-between border-b border-[#ede9f3] px-5 py-4">
-              <Link href="/" onClick={onClose} aria-label="Retrorift home">
+              <Link href="/" onClick={onClose} aria-label={t("nav.home")}>
                 <Image
                   src="/brand/logo.png"
                   alt="Retrorift"
@@ -79,7 +83,12 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   className="h-6 w-auto"
                 />
               </Link>
-              <button type="button" aria-label="Close menu" onClick={onClose} className="-mr-1 p-1">
+              <button
+                type="button"
+                aria-label={t("nav.closeMenu")}
+                onClick={onClose}
+                className="-mr-1 p-1"
+              >
                 <X className="size-6" strokeWidth={1.5} />
               </button>
             </div>
@@ -91,7 +100,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   onClick={onClose}
                   className="bg-ink flex h-12 items-center justify-between rounded-full pr-2 pl-5 text-sm font-medium text-white"
                 >
-                  Shop all products
+                  {t("nav.shopAll")}
                   <span className="grid size-8 place-items-center rounded-full bg-white/15">
                     <ArrowRight className="size-4" />
                   </span>
@@ -103,7 +112,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 variants={item}
                 className="mt-7 text-xs font-medium tracking-wider text-[#9b95ab] uppercase"
               >
-                Shop by category
+                {t("nav.shopByCategory")}
               </motion.p>
               <motion.div custom={2} variants={item} className="mt-3 grid grid-cols-3 gap-2">
                 {CATEGORIES.map((category) => (
@@ -121,7 +130,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                       className="object-cover object-top transition-transform duration-500 group-active:scale-105"
                     />
                     <span className="absolute inset-x-0 bottom-0 bg-gradient-to-t from-black/60 to-transparent px-2.5 pt-6 pb-2 text-sm font-medium text-white">
-                      {category.label}
+                      {t(`category.${category.id}`)}
                     </span>
                   </Link>
                 ))}
@@ -133,14 +142,14 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                 className="mt-7 flex items-baseline justify-between"
               >
                 <p className="text-xs font-medium tracking-wider text-[#9b95ab] uppercase">
-                  Collections
+                  {t("nav.collections")}
                 </p>
                 <Link
                   href="/collections"
                   onClick={onClose}
                   className="text-brand text-xs font-medium"
                 >
-                  See all
+                  {t("common.seeAll")}
                 </Link>
               </motion.div>
               <motion.div
@@ -165,8 +174,12 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                       />
                     </div>
                     <div className="p-3">
-                      <p className="font-display text-sm font-bold">{collection.label}</p>
-                      <p className="mt-0.5 text-xs text-[#5c5668]">{collection.blurb}</p>
+                      <p className="font-display text-sm font-bold">
+                        {t(`collection.${collection.id}`)}
+                      </p>
+                      <p className="mt-0.5 text-xs text-[#5c5668]">
+                        {t(`collectionBlurb.${collection.id}`)}
+                      </p>
                     </div>
                   </Link>
                 ))}
@@ -184,7 +197,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                       onClick={onClose}
                       className="font-display active:text-brand block py-4 text-lg font-bold uppercase"
                     >
-                      {link.label}
+                      {t(link.label)}
                     </Link>
                   </li>
                 ))}
@@ -192,8 +205,12 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
             </div>
 
             <div className="flex items-center justify-between border-t border-[#ede9f3] px-3 py-2">
-              <span className="px-2 text-sm text-[#5c5668]">Currency</span>
-              <CurrencySwitcher />
+              <span className="px-2 text-sm text-[#5c5668]">{t("prefs.language")}</span>
+              <LanguageSwitcher placement="top" />
+            </div>
+            <div className="flex items-center justify-between border-t border-[#ede9f3] px-3 py-2">
+              <span className="px-2 text-sm text-[#5c5668]">{t("prefs.currency")}</span>
+              <CurrencySwitcher placement="top" />
             </div>
             <div className="flex gap-5 border-t border-[#ede9f3] px-5 py-4 text-sm text-[#5c5668]">
               {HELP_LINKS.map((link) => (
@@ -203,7 +220,7 @@ export function MobileMenu({ open, onClose }: { open: boolean; onClose: () => vo
                   onClick={onClose}
                   className="hover:text-brand"
                 >
-                  {link.label}
+                  {t(link.label)}
                 </Link>
               ))}
             </div>

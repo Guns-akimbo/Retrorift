@@ -1,7 +1,16 @@
+"use client";
+
 import Link from "next/link";
 import { FOOTER_COLUMNS } from "@/data/site";
+import { useT } from "@/i18n/use-t";
+import type { MessageKey } from "@/i18n/messages/en";
+
+// Footer copy is looked up by its English wording; brand names (Instagram…) stay as they are
+const key = (label: string) => `footer.${label}` as MessageKey;
 
 export function Footer() {
+  const { t } = useT();
+  const label = (text: string) => (t(key(text)) === key(text) ? text : t(key(text)));
   return (
     <footer className="relative overflow-hidden bg-[linear-gradient(160deg,#16121f_0%,#221a3a_55%,#3f2b85_120%)] text-white">
       {/* Faint brand pattern along the bottom edge, as in the design */}
@@ -13,7 +22,7 @@ export function Footer() {
         {FOOTER_COLUMNS.map((column) => (
           <div key={column.title}>
             <h2 className="font-display mb-5 text-sm font-bold tracking-wide uppercase">
-              {column.title}
+              {label(column.title)}
             </h2>
             <ul className="space-y-3">
               {column.links.map((link) => (
@@ -26,7 +35,7 @@ export function Footer() {
                     })}
                     className="text-sm text-white/90 transition-colors hover:text-[#b9a1f8]"
                   >
-                    {link.label}
+                    {label(link.label)}
                   </Link>
                 </li>
               ))}

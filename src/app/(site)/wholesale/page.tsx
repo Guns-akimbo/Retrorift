@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/ui/t";
 import { pageMetadata } from "@/lib/seo";
 import Image from "@/components/ui/img";
 import { BadgePercent, Layers, PackageCheck, Truck } from "lucide-react";
@@ -18,14 +19,20 @@ const lowestMoq = Math.min(...WHOLESALE_PRODUCTS.map((p) => p.moq));
 // Figma "Wholesale" (135:656): rail hero, then the wholesale product grid.
 export default function WholesalePage() {
   const perks = [
-    { icon: PackageCheck, title: `From ${lowestMoq} pieces`, text: "Low minimums per product" },
-    { icon: Layers, title: "Mix designs", text: "Split one order across designs and sizes" },
+    {
+      icon: PackageCheck,
+      title: <T k="wsl.fromPieces" vars={{ count: lowestMoq }} />,
+      text: <T k="wsl.lowMin" />,
+    },
+    { icon: Layers, title: <T k="wsl.mix" />, text: <T k="wsl.mixBody" /> },
     {
       icon: BadgePercent,
-      title: `Up to ${Math.round(TIERS[TIERS.length - 1].discount * 100)}% off`,
-      text: `Volume pricing from ${TIERS[1].min} pieces`,
+      title: (
+        <T k="wsl.upTo" vars={{ percent: Math.round(TIERS[TIERS.length - 1].discount * 100) }} />
+      ),
+      text: <T k="wsl.volume" vars={{ count: TIERS[1].min }} />,
     },
-    { icon: Truck, title: "Nationwide delivery", text: "Bulk shipping across Nigeria" },
+    { icon: Truck, title: <T k="wsl.nationwide" />, text: <T k="wsl.nationwideBody" /> },
   ];
 
   return (
@@ -34,18 +41,19 @@ export default function WholesalePage() {
         <div className="mx-auto grid max-w-[1440px] items-center md:grid-cols-[1fr_1.15fr]">
           <Reveal className="relative z-10 px-4 pt-10 pb-4 md:py-16 md:pl-[90px]">
             <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.875rem)] leading-[1.1] font-bold">
-              The collections you love, now <span className="text-gradient">wholesale</span>
+              <T k="wsl.titleLead" />{" "}
+              <span className="text-gradient">
+                <T k="wsl.titleAccent" />
+              </span>
             </h1>
             <p className="mt-4 hidden max-w-[440px] text-lg leading-snug md:block">
-              Explore our wholesale collection and access a wide range of fashion styles at
-              competitive prices. Quality pieces, attractive pricing, and a simpler way to buy in
-              bulk.
+              <T k="wsl.body" />
             </p>
             <a
               href="#products"
               className="bg-brand mt-5 inline-flex h-11 items-center rounded-lg px-7 text-white transition-colors hover:bg-[#6a3ee6] md:mt-6"
             >
-              Browse wholesale
+              <T k="checkout.browseWholesale" />
             </a>
           </Reveal>
           <div className="relative aspect-[1672/941] md:aspect-auto md:h-full md:min-h-[480px]">
@@ -63,8 +71,8 @@ export default function WholesalePage() {
 
       <div className="border-b border-[#ede9f3]">
         <ul className="mx-auto grid max-w-[1440px] grid-cols-2 gap-x-4 gap-y-5 px-4 py-6 md:grid-cols-4 md:px-[60px]">
-          {perks.map((perk) => (
-            <li key={perk.title} className="flex items-center gap-3">
+          {perks.map((perk, i) => (
+            <li key={i} className="flex items-center gap-3">
               <span className="bg-lilac text-brand grid size-10 shrink-0 place-items-center rounded-full">
                 <perk.icon className="size-5" />
               </span>
@@ -80,8 +88,7 @@ export default function WholesalePage() {
       <div className="mx-auto max-w-[1440px] px-4 pt-10 pb-28 md:px-[60px] md:pt-14">
         <WholesaleBrowser />
         <p className="mt-16 text-center text-sm text-[#5c5668]">
-          Prices are per piece and drop automatically at {TIERS[1].min} and {TIERS[2].min} pieces
-          per product. Buying for a large store? Contact us for custom terms.
+          <T k="wsl.footnote" vars={{ a: TIERS[1].min, b: TIERS[2].min }} />
         </p>
       </div>
     </>

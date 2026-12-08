@@ -7,7 +7,6 @@ import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Copy, X } from "lucide-react";
 import { z } from "zod";
-import { WELCOME_OFFER } from "@/data/promo";
 import { useLeads } from "@/store/leads";
 import { useBag } from "@/store/bag";
 import { useOrders } from "@/store/orders";
@@ -15,6 +14,7 @@ import { useFocusTrap } from "@/hooks/use-focus-trap";
 import { useHydrated } from "@/hooks/use-hydrated";
 import { copyWithToast } from "@/lib/notify";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/use-t";
 
 // When to ask. CONFIRM: timings are a starting point to tune with real traffic.
 const DELAY_MS = 12_000;
@@ -31,6 +31,7 @@ const emailSchema = z.email();
  */
 export function WelcomeOffer() {
   const hydrated = useHydrated();
+  const { t } = useT();
   const pathname = usePathname();
   const bagOpen = useBag((s) => s.isOpen);
   const { email: signedUp, popupDismissedAt, subscribe, dismissPopup } = useLeads();
@@ -101,7 +102,7 @@ export function WelcomeOffer() {
   const submit = (e: React.FormEvent) => {
     e.preventDefault();
     if (!emailSchema.safeParse(value.trim()).success) {
-      setError("Enter a valid email address.");
+      setError(t("form.invalidEmail"));
       return;
     }
     setError("");
@@ -120,7 +121,7 @@ export function WelcomeOffer() {
         >
           <button
             type="button"
-            aria-label="Close"
+            aria-label={t("common.close")}
             tabIndex={-1}
             onClick={close}
             className="absolute inset-0 bg-[#16121f]/45"
@@ -149,7 +150,7 @@ export function WelcomeOffer() {
             <button
               type="button"
               onClick={close}
-              aria-label="Close"
+              aria-label={t("common.close")}
               className="absolute top-3 right-3 z-10 grid size-10 place-items-center rounded-full bg-white/90 text-[#5c5668] transition-colors hover:text-[#16121f] sm:top-6 sm:right-6 sm:bg-transparent"
             >
               <X className="size-6" />
@@ -162,50 +163,49 @@ export function WelcomeOffer() {
                     id="welcome-title"
                     className="font-display text-brand text-[clamp(2rem,4vw,3rem)] leading-none font-bold"
                   >
-                    You&apos;re in!
+                    {t("welcome.youreIn")}
                   </h2>
-                  <p className="mt-3 text-lg">
-                    Here&apos;s {WELCOME_OFFER.label} your first order.
-                  </p>
+                  <p className="mt-3 text-lg">{t("welcome.heresOffer")}</p>
                   <button
                     type="button"
-                    onClick={() => copyWithToast(code, "Discount code")}
+                    onClick={() => copyWithToast(code, t("welcome.discountCode"))}
                     className="group mt-6 flex w-full items-center justify-between rounded-lg border-2 border-dashed border-[#c3b0fa] bg-[#f6f2ff] px-5 py-4 text-left"
                   >
                     <span>
-                      <span className="block text-xs text-[#5c5668]">Your code</span>
+                      <span className="block text-xs text-[#5c5668]">{t("welcome.yourCode")}</span>
                       <span className="text-2xl font-bold tracking-[0.12em] text-[#3f2b85] tabular-nums">
                         {code}
                       </span>
                     </span>
                     <span className="text-brand flex items-center gap-1.5 text-sm font-medium">
-                      <Copy className="size-4" /> Copy
+                      <Copy className="size-4" /> {t("common.copy")}
                     </span>
                   </button>
                   <p className="mt-3 flex items-center gap-1.5 text-sm text-[#5c5668]">
-                    <Check className="size-4 text-green-700" /> We&apos;ll add it for you at
-                    checkout.
+                    <Check className="size-4 text-green-700" /> {t("welcome.addedAtCheckout")}
                   </p>
                   <Link
                     href="/shop"
                     onClick={() => setOpen(false)}
                     className="bg-brand mt-6 flex h-14 w-full items-center justify-center rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6]"
                   >
-                    Start shopping
+                    {t("welcome.startShopping")}
                   </Link>
                 </div>
               ) : (
                 <>
                   <h2 id="welcome-title" className="font-display leading-[1.05] font-bold">
                     <span className="text-brand block text-[clamp(2.25rem,4.4vw,3.5rem)]">
-                      {WELCOME_OFFER.label}
+                      {t("welcome.tenOff")}
                     </span>
-                    <span className="block text-[clamp(1.75rem,3.6vw,3rem)]">your first order</span>
+                    <span className="block text-[clamp(1.75rem,3.6vw,3rem)]">
+                      {t("welcome.firstOrder")}
+                    </span>
                   </h2>
-                  <p className="mt-3 text-lg sm:mt-5 sm:text-xl">Enter your email to enjoy!</p>
+                  <p className="mt-3 text-lg sm:mt-5 sm:text-xl">{t("welcome.enterEmail")}</p>
                   <form onSubmit={submit} noValidate className="mt-5 sm:mt-[30px]">
                     <label htmlFor="welcome-email" className="block text-sm text-[#3b3546]">
-                      Email
+                      {t("form.email")}
                     </label>
                     <input
                       ref={inputRef}
@@ -232,7 +232,7 @@ export function WelcomeOffer() {
                       type="submit"
                       className="bg-brand mt-6 h-14 w-full rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6]"
                     >
-                      Subscribe
+                      {t("common.subscribe")}
                     </button>
                   </form>
                   <button
@@ -240,7 +240,7 @@ export function WelcomeOffer() {
                     onClick={close}
                     className="mx-auto mt-3 block text-sm text-[#9b95ab] underline-offset-4 hover:text-[#5c5668] hover:underline"
                   >
-                    No thanks
+                    {t("welcome.noThanks")}
                   </button>
                 </>
               )}

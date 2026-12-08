@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/ui/t";
+
 import { useEffect, useId, useMemo, useRef, useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, ChevronDown, Search } from "lucide-react";
@@ -156,7 +158,9 @@ export function Combobox({
             className="absolute inset-x-0 top-full z-30 mt-1.5 max-h-64 overflow-y-auto rounded-xl border border-[#ede9f3] bg-white p-1.5 shadow-[0_16px_40px_-12px_rgba(18,18,20,0.25)]"
           >
             {filtered.length === 0 ? (
-              <li className="px-3 py-2.5 text-sm text-[#9b95ab]">No match for “{query}”</li>
+              <li className="px-3 py-2.5 text-sm text-[#9b95ab]">
+                <T k="combobox.noMatch" vars={{ query }} />
+              </li>
             ) : (
               filtered.map((option, i) => (
                 <li

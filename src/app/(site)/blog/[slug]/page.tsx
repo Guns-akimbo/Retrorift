@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { EnglishOnlyNote } from "@/components/ui/english-only-note";
 import { pageMetadata, absoluteUrl, SITE } from "@/lib/seo";
 import { JsonLd } from "@/components/seo/json-ld";
 import { breadcrumbSchema } from "@/lib/schema";
@@ -100,6 +101,7 @@ export default async function BlogPostPage({ params }: Params) {
         <h1 className="font-display mt-2 max-w-[920px] text-[clamp(1.75rem,3.4vw,2.75rem)] leading-tight font-bold">
           {post.title}
         </h1>
+        <EnglishOnlyNote className="mt-4 bg-white" />
       </header>
 
       <figure>

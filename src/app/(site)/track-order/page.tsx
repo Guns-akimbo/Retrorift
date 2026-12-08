@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import { useRouter } from "next/navigation";
 import { useForm } from "react-hook-form";
@@ -14,6 +16,7 @@ const schema = z.object({
 
 export default function TrackOrderPage() {
   const router = useRouter();
+  const { t } = useT();
   const {
     register,
     handleSubmit,
@@ -23,7 +26,7 @@ export default function TrackOrderPage() {
   return (
     <div className="mx-auto flex max-w-[508px] flex-col items-center px-4 pt-20 pb-28 md:pt-[125px] md:pb-[250px]">
       <Image src="/brand/logo.png" alt="Retrorift" width={164} height={32} className="h-8 w-auto" />
-      <h1 className="mt-6 text-[22px]">Track Your Order</h1>
+      <h1 className="mt-6 text-[22px]">{t("track.formTitle")}</h1>
       <form
         noValidate
         suppressHydrationWarning
@@ -32,11 +35,15 @@ export default function TrackOrderPage() {
         )}
         className="mt-6 w-full space-y-6"
       >
-        <Field id="track-code" label="Tracking Number" error={errors.code?.message}>
+        <Field
+          id="track-code"
+          label={t("track.trackingNumber")}
+          error={errors.code ? t("track.formError") : undefined}
+        >
           <input
             id="track-code"
             autoComplete="off"
-            placeholder="Enter your tracking number"
+            placeholder={t("track.formPlaceholder")}
             aria-invalid={!!errors.code}
             aria-describedby={errors.code ? "track-code-error" : undefined}
             {...register("code")}
@@ -47,9 +54,9 @@ export default function TrackOrderPage() {
           type="submit"
           className="bg-brand h-14 w-full rounded-lg text-xl text-white transition-colors hover:bg-[#6a3ee6]"
         >
-          Submit
+          {t("track.submit")}
         </button>
-        <p className="text-muted text-center text-sm">You can also use your order number.</p>
+        <p className="text-muted text-center text-sm">{t("track.orHint")}</p>
       </form>
     </div>
   );

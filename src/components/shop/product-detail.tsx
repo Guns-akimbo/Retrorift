@@ -1,12 +1,14 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useState } from "react";
 import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Plus } from "lucide-react";
-import { CATEGORIES, SIZES, formatNaira, isSoldOut, type Product, type Size } from "@/data/catalog";
+import { SIZES, isSoldOut, type Product, type Size } from "@/data/catalog";
 import { Price } from "@/components/ui/price";
 import { POLICY } from "@/data/site";
 import { useBag } from "@/store/bag";
@@ -25,9 +27,15 @@ const SIZE_GUIDE = [
 ];
 
 const TABS = ["Product Details", "Size Guide", "Shipping & Returns"] as const;
+const TAB_KEYS = {
+  "Product Details": "product.tabDetails",
+  "Size Guide": "product.tabSizeGuide",
+  "Shipping & Returns": "product.tabShipping",
+} as const;
 
 export function ProductDetail({ product }: { product: Product }) {
   const router = useRouter();
+  const { t } = useT();
   const add = useBag((state) => state.add);
   const [colourName, setColourName] = useState(product.colours[0].name);
   const [size, setSize] = useState<Size | null>(null);
@@ -61,7 +69,11 @@ export function ProductDetail({ product }: { product: Product }) {
   const addToBag = () => {
     if (!requireSize() || !size) return;
     add({ slug: product.slug, colour: colour.name, size }, quantity);
-    notifyAddedToBag(product.name, `${colour.name} · Size ${size}`, quantity);
+    notifyAddedToBag(
+      product.name,
+      t("product.colourSize", { colour: colour.name, size }),
+      quantity,
+    );
   };
 
   const buyNow = () => {
@@ -133,9 +145,7 @@ export function ProductDetail({ product }: { product: Product }) {
 
       {/* Details: stays in view beside the photo */}
       <div className="lg:sticky lg:top-[110px] lg:self-start">
-        <p className="text-sm text-[#5c5668]">
-          {CATEGORIES.find((c) => c.id === product.category)?.label}
-        </p>
+        <p className="text-sm text-[#5c5668]">{t(`category.${product.category}`)}</p>
         <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3b3546] uppercase">
           {product.name}
         </h1>
@@ -143,14 +153,14 @@ export function ProductDetail({ product }: { product: Product }) {
           <Price ngn={product.price} />
           {soldOut && (
             <span className="rounded-full bg-[#16121f] px-2.5 py-0.5 text-xs font-medium text-white">
-              Sold out
+              {t("product.soldOut")}
             </span>
           )}
         </p>
 
         <fieldset className="mt-6">
           <legend className="text-sm text-[#5c5668]">
-            Colour <span className="text-[#9b95ab]">— {colour.name}</span>
+            {t("product.colour")} <span className="text-[#9b95ab]">— {colour.name}</span>
           </legend>
           <div className="mt-2 flex gap-2">
             {product.colours.map((option) => (
@@ -180,7 +190,7 @@ export function ProductDetail({ product }: { product: Product }) {
         </fieldset>
 
         <fieldset id="size-picker" className="mt-5">
-          <legend className="text-sm text-[#5c5668]">Size</legend>
+          <legend className="text-sm text-[#5c5668]">{t("product.size")}</legend>
           <div className="mt-2 grid grid-cols-5 gap-2">
             {SIZES.map((option) => {
               const available = product.inStock.includes(option);
@@ -191,7 +201,11 @@ export function ProductDetail({ product }: { product: Product }) {
                   type="button"
                   disabled={!available}
                   aria-pressed={selected}
-                  aria-label={available ? `Size ${option}` : `Size ${option}, sold out`}
+                  aria-label={
+                    available
+                      ? t("product.sizeAria", { size: option })
+                      : t("product.sizeSoldOut", { size: option })
+                  }
                   onClick={() => {
                     setSize(option);
                     setSizeError(false);
@@ -218,7 +232,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 exit={{ opacity: 0 }}
                 className="mt-2 text-sm text-red-600"
               >
-                Choose a size first.
+                {t("product.chooseSizeFirst")}
               </motion.p>
             )}
           </AnimatePresence>
@@ -239,7 +253,7 @@ export function ProductDetail({ product }: { product: Product }) {
                 onClick={addToBag}
                 className="flex h-11 flex-1 items-center justify-center gap-2 rounded-lg border border-[#16121f] text-sm font-medium transition-colors hover:bg-[#16121f] hover:text-white"
               >
-                Add to cart <Plus className="size-4" />
+                {t("product.addToCart")} <Plus className="size-4" />
               </button>
             </div>
             <button
@@ -247,7 +261,7 @@ export function ProductDetail({ product }: { product: Product }) {
               onClick={buyNow}
               className="bg-brand mt-2 h-11 w-full rounded-lg text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6]"
             >
-              Buy it now
+              {t("product.buyNow")}
             </button>
           </>
         )}
@@ -255,7 +269,7 @@ export function ProductDetail({ product }: { product: Product }) {
         <div className="mt-8">
           <div
             role="tablist"
-            aria-label="Product information"
+            aria-label={t("product.info")}
             className="flex gap-6 border-b border-[#e7e2ef] text-sm"
           >
             {TABS.map((name) => (
@@ -272,7 +286,7 @@ export function ProductDetail({ product }: { product: Product }) {
                     : "border-transparent hover:text-[#16121f]",
                 )}
               >
-                {name}
+                {t(TAB_KEYS[name])}
               </button>
             ))}
           </div>
@@ -291,16 +305,15 @@ export function ProductDetail({ product }: { product: Product }) {
             )}
             {tab === "Size Guide" && (
               <>
-                <p className="text-sm">
-                  Body measurements in centimetres. Our fits run oversized; size down for a closer
-                  fit.
-                </p>
+                <p className="text-sm">{t("product.sizeGuideIntro")}</p>
                 <table className="mt-4 w-full text-left text-sm">
                   <thead className="bg-[#e9eaee]">
                     <tr>
-                      {["Size", "Chest", "Waist", "Hip"].map((h) => (
+                      {(
+                        ["product.size", "product.chest", "product.waist", "product.hip"] as const
+                      ).map((h) => (
                         <th key={h} className="px-3 py-2 font-medium">
-                          {h}
+                          {t(h)}
                         </th>
                       ))}
                     </tr>
@@ -320,26 +333,21 @@ export function ProductDetail({ product }: { product: Product }) {
             )}
             {tab === "Shipping & Returns" && (
               <ul className="space-y-2">
-                <li>
-                  Same-day or next-day delivery within Lagos; 3–5 working days elsewhere in Nigeria.
-                </li>
-                <li>In-stock orders take 3–5 working days to process before dispatch.</li>
-                <li>
-                  Change of mind? Return or exchange unworn items within {POLICY.returnWindowDays}{" "}
-                  days of delivery.
-                </li>
+                <li>{t("product.shipping1")}</li>
+                <li>{t("product.shipping2")}</li>
+                <li>{t("product.shipping3", { days: POLICY.returnWindowDays })}</li>
                 <li className="flex gap-4 pt-1 text-sm">
                   <Link
                     href="/shipping-details"
                     className="text-brand underline underline-offset-4"
                   >
-                    Shipping details
+                    {t("product.shippingDetails")}
                   </Link>
                   <Link
                     href="/returns-exchanges"
                     className="text-brand underline underline-offset-4"
                   >
-                    Returns &amp; exchanges
+                    {t("product.returnsExchanges")}
                   </Link>
                 </li>
               </ul>

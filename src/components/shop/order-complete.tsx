@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Link from "next/link";
 import { useState } from "react";
 import { useSearchParams } from "next/navigation";
@@ -15,6 +17,7 @@ export function OrderComplete() {
   const hydrated = useHydrated();
   const orders = useOrders((state) => state.orders);
   const [copied, setCopied] = useState(false);
+  const { t } = useT();
   const order = findOrder(orders, params.get("order") ?? "");
 
   if (!hydrated) return <div className="min-h-[60vh]" />;
@@ -22,19 +25,17 @@ export function OrderComplete() {
   if (!order) {
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
-        <h1 className="text-2xl">We couldn&apos;t find that order</h1>
-        <p className="text-muted">
-          If you&apos;ve just paid, check your email for your tracking number.
-        </p>
+        <h1 className="text-2xl">{t("complete.notFound")}</h1>
+        <p className="text-muted">{t("complete.notFoundBody")}</p>
         <Link href="/track-order" className="bg-brand rounded-lg px-8 py-3 text-white">
-          Track an order
+          {t("complete.trackAnOrder")}
         </Link>
       </div>
     );
   }
 
   const copy = async () => {
-    await copyWithToast(order.trackingNumber, "Tracking number");
+    await copyWithToast(order.trackingNumber, t("track.trackingNumber"));
     setCopied(true);
     setTimeout(() => setCopied(false), 2000);
   };
@@ -50,16 +51,16 @@ export function OrderComplete() {
         <Check className="size-9" strokeWidth={3} />
       </motion.span>
       <h1 className="font-display mt-10 text-[clamp(1.75rem,2.6vw,2.25rem)] font-bold">
-        Thank you for your order!
+        {t("complete.thanks")}
       </h1>
       <p className="mt-3 text-xl leading-snug">
-        Your order has been received and is being processed.
+        {t("complete.received")}
         <br />
-        We&apos;ll email {order.customer.email} shortly.
+        {t("complete.willEmail", { email: order.customer.email })}
       </p>
 
       <div className="mt-11 w-full rounded bg-[#e9eaee] px-6 py-10">
-        <p className="text-2xl text-[#5c5668]">Tracking Number</p>
+        <p className="text-2xl text-[#5c5668]">{t("track.trackingNumber")}</p>
         <div className="mt-3 flex items-center justify-center gap-3">
           <p className="text-[clamp(1.4rem,3vw,2rem)] font-medium tracking-wide break-all">
             {order.trackingNumber}
@@ -67,15 +68,13 @@ export function OrderComplete() {
           <button
             type="button"
             onClick={copy}
-            aria-label="Copy tracking number"
+            aria-label={t("complete.copyTracking")}
             className="rounded p-2 text-[#5c5668] hover:bg-white"
           >
             {copied ? <Check className="size-5 text-green-600" /> : <Copy className="size-5" />}
           </button>
         </div>
-        <p className="mt-3 text-base text-[#5c5668]">
-          Save this number for the purpose of tracking your order
-        </p>
+        <p className="mt-3 text-base text-[#5c5668]">{t("complete.saveNumber")}</p>
       </div>
 
       <div className="mt-10 grid w-full gap-5 sm:grid-cols-2">
@@ -83,13 +82,13 @@ export function OrderComplete() {
           href={`/track-order/${order.trackingNumber}`}
           className="flex h-14 items-center justify-center rounded-lg border border-[#16121f] text-2xl transition-colors hover:bg-[#16121f] hover:text-white"
         >
-          View Order Details
+          {t("complete.viewDetails")}
         </Link>
         <Link
           href={order.kind === "wholesale" ? "/wholesale" : "/shop"}
           className="bg-brand flex h-14 items-center justify-center rounded-lg text-2xl text-white transition-colors hover:bg-[#6a3ee6]"
         >
-          Continue Shopping
+          {t("complete.continue")}
         </Link>
       </div>
     </div>

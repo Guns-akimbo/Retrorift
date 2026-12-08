@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import { useState } from "react";
 import { BellRing, Check } from "lucide-react";
 import { toast } from "sonner";
@@ -13,6 +15,7 @@ const email = z.email();
 /** Shown instead of Add to cart when every size is sold out. */
 export function RestockForm({ slug, name }: { slug: string; name: string }) {
   const hydrated = useHydrated();
+  const { t } = useT();
   const request = useRestock((state) => state.request);
   const saved = useRestock((state) => state.requests.find((r) => r.slug === slug));
   const [value, setValue] = useState("");
@@ -21,34 +24,32 @@ export function RestockForm({ slug, name }: { slug: string; name: string }) {
   const submit = (event: React.FormEvent) => {
     event.preventDefault();
     if (!email.safeParse(value.trim()).success) {
-      setError("Enter a valid email address.");
+      setError(t("form.invalidEmail"));
       return;
     }
     request(slug, value.trim());
     setError("");
-    toast.success("You're on the list", {
-      description: `We'll email ${value.trim()} when ${name} is back.`,
+    toast.success(t("restock.onList"), {
+      description: t("restock.willEmail", { email: value.trim(), name }),
     });
   };
 
   return (
     <div className="mt-5 rounded-2xl bg-[#f6f2ff] p-4">
       <p className="flex items-center gap-2 text-sm font-medium">
-        <BellRing className="text-brand size-4" /> Sold out in every size
+        <BellRing className="text-brand size-4" /> {t("restock.soldOutAll")}
       </p>
       {hydrated && saved ? (
         <p className="mt-2 flex items-start gap-2 text-sm text-[#3b3546]">
           <Check className="mt-0.5 size-4 shrink-0 text-green-700" />
-          We&apos;ll email {saved.email} as soon as it&apos;s back.
+          {t("restock.saved", { email: saved.email })}
         </p>
       ) : (
         <form onSubmit={submit} noValidate className="mt-3">
-          <p className="text-sm text-[#5c5668]">
-            Leave your email and we&apos;ll tell you when it&apos;s back.
-          </p>
+          <p className="text-sm text-[#5c5668]">{t("restock.prompt")}</p>
           <div className="mt-3 flex gap-2">
             <label htmlFor="restock-email" className="sr-only">
-              Email address
+              {t("restock.emailLabel")}
             </label>
             <input
               id="restock-email"
@@ -68,7 +69,7 @@ export function RestockForm({ slug, name }: { slug: string; name: string }) {
               type="submit"
               className="bg-brand h-11 shrink-0 rounded-lg px-4 text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6]"
             >
-              Notify me
+              {t("restock.notify")}
             </button>
           </div>
           {error && (

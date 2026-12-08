@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import { useCallback, useEffect, useRef, useState } from "react";
 import { AnimatePresence, motion, type PanInfo } from "motion/react";
@@ -17,6 +19,7 @@ const STEP_MS = 2600;
  */
 export function TryOnHero() {
   const [active, setActive] = useState(0);
+  const { t } = useT();
   const [direction, setDirection] = useState<1 | -1>(1);
   const [playing, setPlaying] = useState(true);
   const [hovered, setHovered] = useState(false);
@@ -57,7 +60,7 @@ export function TryOnHero() {
   return (
     <section
       aria-roledescription="carousel"
-      aria-label="Try on sweatshirt colours"
+      aria-label={t("tryon.aria")}
       onMouseEnter={() => setHovered(true)}
       onMouseLeave={() => setHovered(false)}
       className="relative overflow-clip bg-[#eaebee]"
@@ -65,13 +68,10 @@ export function TryOnHero() {
       <div className="relative mx-auto h-[500px] max-w-[1440px] sm:h-[640px] md:h-[630px]">
         <div className="relative z-20 px-4 pt-8 md:absolute md:top-[71px] md:left-[81px] md:max-w-[434px] md:p-0">
           <h1 className="font-display text-[clamp(1.75rem,3.2vw,2.5rem)] leading-tight font-bold">
-            <span className="text-gradient">Shop</span> the style
+            <span className="text-gradient">{t("tryon.titleAccent")}</span> {t("tryon.titleRest")}
           </h1>
           {/* CONFIRM: the Figma sentence stops at "and find"; the ending is a placeholder */}
-          <p className="mt-1 hidden text-xl leading-snug md:block">
-            Explore different ways to style our pieces, discover new outfit combinations, and find
-            your next look.
-          </p>
+          <p className="mt-1 hidden text-xl leading-snug md:block">{t("tryon.body")}</p>
         </div>
 
         {/* Model: swipe left or right on phones */}
@@ -162,7 +162,7 @@ export function TryOnHero() {
             <button
               type="button"
               onClick={() => userGo(active - 1, -1)}
-              aria-label="Previous colour"
+              aria-label={t("tryon.prev")}
               className="grid size-8 place-items-center rounded-full hover:bg-[#f4f0fb]"
             >
               <ChevronLeft className="size-4" />
@@ -171,7 +171,7 @@ export function TryOnHero() {
               <button
                 key={option.name}
                 type="button"
-                aria-label={`Try on ${option.name}`}
+                aria-label={t("tryon.tryOn", { colour: option.name })}
                 aria-pressed={i === active}
                 onClick={() => userGo(i, i >= active ? 1 : -1)}
                 className={cn(
@@ -188,7 +188,7 @@ export function TryOnHero() {
             <button
               type="button"
               onClick={() => userGo(active + 1, 1)}
-              aria-label="Next colour"
+              aria-label={t("tryon.next")}
               className="grid size-8 place-items-center rounded-full hover:bg-[#f4f0fb]"
             >
               <ChevronRight className="size-4" />
@@ -196,7 +196,7 @@ export function TryOnHero() {
             <button
               type="button"
               onClick={() => setPlaying((p) => !p)}
-              aria-label={playing ? "Pause the slider" : "Play the slider"}
+              aria-label={playing ? t("tryon.pause") : t("tryon.play")}
               className="grid size-8 place-items-center rounded-full hover:bg-[#f4f0fb]"
             >
               {playing ? <Pause className="size-3.5" /> : <Play className="size-3.5" />}

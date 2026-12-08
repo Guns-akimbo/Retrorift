@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/ui/t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { motion } from "motion/react";
@@ -17,11 +19,13 @@ export function Wholesale() {
     <section aria-label="Wholesale">
       <Reveal className="mx-auto max-w-[1440px] px-4 md:px-14">
         <h2 className="font-display text-[clamp(1.5rem,8vw,2.9rem)] leading-none font-extrabold uppercase">
-          Wholesale
+          <T k="nav.wholesale" />
         </h2>
         <p className="mt-3 max-w-[503px] text-sm leading-[1.4]">
-          <strong>Buying more? Enjoy more value.</strong> Reach out to us for our wholesale deals
-          and let&apos;s make your next bulk purchase worthwhile!
+          <strong>
+            <T k="home.wsStrong" />
+          </strong>{" "}
+          <T k="home.wsBody" />
         </p>
       </Reveal>
 

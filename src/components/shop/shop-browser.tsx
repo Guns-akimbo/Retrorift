@@ -1,5 +1,8 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+import type { MessageKey } from "@/i18n/messages/en";
+
 import { useMemo, useState } from "react";
 import { usePathname, useRouter, useSearchParams } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
@@ -15,6 +18,9 @@ import {
   sortProducts,
   type Product,
   type SortId,
+  type Category,
+  type CollectionId,
+  type ProductType,
 } from "@/data/catalog";
 import { ProductCard } from "@/components/shop/product-card";
 import { FilterPopover } from "@/components/shop/filter-popover";
@@ -22,6 +28,11 @@ import { cn } from "@/lib/utils";
 
 const PAGE_SIZE = 12;
 const list = (value: string | null) => (value ? value.split(",").filter(Boolean) : []);
+// Page titles passed in by pages, translated when known
+const TITLE_KEYS: Record<string, MessageKey> = {
+  "All Products": "nav.allProducts",
+  "Our Exclusive offers": "limited.exclusiveOffers",
+};
 const SIZE_OPTIONS = SIZES.map((size) => ({ id: size, label: size }));
 
 export function ShopBrowser({
@@ -39,6 +50,12 @@ export function ShopBrowser({
   const router = useRouter();
   const pathname = usePathname();
   const [sheetOpen, setSheetOpen] = useState(false);
+  const { t } = useT();
+  const typeOptions = PRODUCT_TYPES.map((o) => ({ id: o.id, label: t(`type.${o.id}`) }));
+  const collectionOptions = COLLECTIONS.map((c) => ({ id: c.id, label: t(`collection.${c.id}`) }));
+  const sortOptions = SORTS.map((o) => ({ id: o.id, label: t(`sort.${o.id}`) }));
+  const productCount = (n: number) =>
+    t(n === 1 ? "shop.productOne" : "shop.products", { count: n });
 
   const categories = list(params.get("category"));
   const types = list(params.get("type"));
@@ -83,27 +100,31 @@ export function ShopBrowser({
   const visible = results.slice((currentPage - 1) * PAGE_SIZE, currentPage * PAGE_SIZE);
 
   const title =
-    getCollection(collection ?? "")?.label ??
-    (categories.length === 1 ? CATEGORIES.find((c) => c.id === categories[0])?.label : null) ??
-    defaultTitle;
+    (getCollection(collection ?? "") ? t(`collection.${collection as CollectionId}`) : null) ??
+    (categories.length === 1 && CATEGORIES.some((c) => c.id === categories[0])
+      ? t(`category.${categories[0] as Category}`)
+      : null) ??
+    (TITLE_KEYS[defaultTitle] ? t(TITLE_KEYS[defaultTitle]) : defaultTitle);
 
   // Removable chips for everything except category (already visible as pills)
   const chips = [
     ...types.map((id) => ({
       key: `type-${id}`,
-      label: PRODUCT_TYPES.find((t) => t.id === id)?.label ?? id,
+      label: PRODUCT_TYPES.some((o) => o.id === id) ? t(`type.${id as ProductType}`) : id,
       remove: () => toggle("type", types, id),
     })),
     ...sizes.map((id) => ({
       key: `size-${id}`,
-      label: `Size ${id}`,
+      label: t("product.sizeAria", { size: id }),
       remove: () => toggle("size", sizes, id),
     })),
     ...(collection
       ? [
           {
             key: "collection",
-            label: getCollection(collection)?.label ?? collection,
+            label: getCollection(collection)
+              ? t(`collection.${collection as CollectionId}`)
+              : collection,
             remove: () => update({ collection: null }),
           },
         ]
@@ -127,7 +148,7 @@ export function ShopBrowser({
         onClick={() => update({ category: null })}
         className={pill(categories.length === 0)}
       >
-        All
+        {t("shop.all")}
       </button>
       {CATEGORIES.map((category) => (
         <button
@@ -137,7 +158,7 @@ export function ShopBrowser({
           onClick={() => toggle("category", categories, category.id)}
           className={pill(categories.includes(category.id))}
         >
-          {category.label}
+          {t(`category.${category.id}`)}
         </button>
       ))}
     </>
@@ -174,7 +195,7 @@ export function ShopBrowser({
           {title}
         </Heading>
         <p className="text-muted text-sm" aria-live="polite">
-          {results.length} {results.length === 1 ? "product" : "products"}
+          {productCount(results.length)}
         </p>
       </div>
 
@@ -188,7 +209,7 @@ export function ShopBrowser({
             className="flex h-9 shrink-0 items-center gap-1.5 rounded-full border border-[#16121f] px-3.5 text-sm"
           >
             <SlidersHorizontal className="size-4" />
-            Filters
+            {t("shop.filters")}
             {sheetCount > 0 && (
               <span className="grid size-5 place-items-center rounded-full bg-[#16121f] text-[11px] text-white">
                 {sheetCount}
@@ -203,30 +224,30 @@ export function ShopBrowser({
           <span aria-hidden className="mx-1 hidden h-6 w-px shrink-0 bg-[#ddd7e6] sm:block" />
           <div className="flex flex-1 items-center gap-2">
             <FilterPopover
-              label="Product"
-              options={PRODUCT_TYPES}
+              label={t("shop.product")}
+              options={typeOptions}
               selected={types}
               onToggle={(id) => toggle("type", types, id)}
             />
             <FilterPopover
-              label="Size"
+              label={t("product.size")}
               options={SIZE_OPTIONS}
               selected={sizes}
               onToggle={(id) => toggle("size", sizes, id)}
             />
             <FilterPopover
-              label="Collection"
-              options={COLLECTIONS}
+              label={t("shop.collection")}
+              options={collectionOptions}
               selected={collection ? [collection] : []}
               onToggle={(id) => update({ collection: collection === id ? null : id })}
               multiple={false}
             />
           </div>
           <FilterPopover
-            label="Sort"
-            options={SORTS}
+            label={t("shop.sort")}
+            options={sortOptions}
             selected={[sort]}
-            valueLabel={SORTS.find((s) => s.id === sort)?.label}
+            valueLabel={t(`sort.${sort}`)}
             onToggle={(id) => update({ sort: id === "best-selling" ? null : id })}
             multiple={false}
             align="right"
@@ -247,7 +268,7 @@ export function ShopBrowser({
                     key={chip.key}
                     type="button"
                     onClick={chip.remove}
-                    aria-label={`Remove filter: ${chip.label}`}
+                    aria-label={t("shop.removeFilter", { label: chip.label })}
                     className="bg-lilac flex h-8 items-center gap-1.5 rounded-full pr-2.5 pl-3.5 text-xs text-[#2c1a6b] transition-colors hover:bg-[#d9cbfb]"
                   >
                     {chip.label}
@@ -259,7 +280,7 @@ export function ShopBrowser({
                   onClick={clearAll}
                   className="text-brand ml-1 text-xs font-medium underline underline-offset-4"
                 >
-                  Clear all
+                  {t("shop.clearAll")}
                 </button>
               </div>
             </motion.div>
@@ -269,13 +290,13 @@ export function ShopBrowser({
 
       {visible.length === 0 ? (
         <div className="flex flex-col items-center gap-3 py-24 text-center">
-          <p className="text-lg">No products match those filters.</p>
+          <p className="text-lg">{t("shop.noMatch")}</p>
           <button
             type="button"
             onClick={clearAll}
             className="text-brand font-medium underline underline-offset-4"
           >
-            Clear filters
+            {t("shop.clearFilters")}
           </button>
         </div>
       ) : (
@@ -297,10 +318,13 @@ export function ShopBrowser({
       )}
 
       {pageCount > 1 && (
-        <nav aria-label="Pagination" className="mt-16 flex items-center justify-center gap-2">
+        <nav
+          aria-label={t("shop.pagination")}
+          className="mt-16 flex items-center justify-center gap-2"
+        >
           <button
             type="button"
-            aria-label="Previous page"
+            aria-label={t("shop.prevPage")}
             disabled={currentPage === 1}
             onClick={() => update({ page: String(currentPage - 1) })}
             className="grid size-10 place-items-center rounded-full border border-[#ddd7e6] disabled:opacity-40"
@@ -323,7 +347,7 @@ export function ShopBrowser({
           ))}
           <button
             type="button"
-            aria-label="Next page"
+            aria-label={t("shop.nextPage")}
             disabled={currentPage === pageCount}
             onClick={() => update({ page: String(currentPage + 1) })}
             className="grid size-10 place-items-center rounded-full border border-[#ddd7e6] disabled:opacity-40"
@@ -351,16 +375,16 @@ export function ShopBrowser({
             />
             <motion.div
               role="dialog"
-              aria-label="Filters"
+              aria-label={t("shop.filters")}
               variants={{ open: { y: 0 }, closed: { y: "100%" } }}
               transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
               className="absolute inset-x-0 bottom-0 flex max-h-[85vh] flex-col rounded-t-2xl bg-white"
             >
               <div className="flex items-center justify-between border-b border-[#ede9f3] px-5 py-4">
-                <h2 className="font-display text-lg font-bold">Filter &amp; sort</h2>
+                <h2 className="font-display text-lg font-bold">{t("shop.filterSort")}</h2>
                 <button
                   type="button"
-                  aria-label="Close filters"
+                  aria-label={t("shop.closeFilters")}
                   onClick={() => setSheetOpen(false)}
                   className="p-1"
                 >
@@ -369,26 +393,26 @@ export function ShopBrowser({
               </div>
               <div className="space-y-6 overflow-y-auto px-5 py-5">
                 {sheetGroup(
-                  "Sort by",
-                  SORTS,
+                  t("shop.sortBy"),
+                  sortOptions,
                   (id) => id === sort,
                   (id) => update({ sort: id === "best-selling" ? null : id }),
                 )}
                 {sheetGroup(
-                  "Product",
-                  PRODUCT_TYPES,
+                  t("shop.product"),
+                  typeOptions,
                   (id) => types.includes(id),
                   (id) => toggle("type", types, id),
                 )}
                 {sheetGroup(
-                  "Size",
+                  t("product.size"),
                   SIZE_OPTIONS,
                   (id) => sizes.includes(id),
                   (id) => toggle("size", sizes, id),
                 )}
                 {sheetGroup(
-                  "Collection",
-                  COLLECTIONS,
+                  t("shop.collection"),
+                  collectionOptions,
                   (id) => id === collection,
                   (id) => update({ collection: collection === id ? null : id }),
                 )}
@@ -399,14 +423,14 @@ export function ShopBrowser({
                   onClick={clearAll}
                   className="h-12 flex-1 rounded-lg border border-[#16121f] text-sm font-medium"
                 >
-                  Clear all
+                  {t("shop.clearAll")}
                 </button>
                 <button
                   type="button"
                   onClick={() => setSheetOpen(false)}
                   className="bg-brand h-12 flex-[2] rounded-lg text-sm font-medium text-white"
                 >
-                  Show {results.length} {results.length === 1 ? "product" : "products"}
+                  {t("shop.show", { products: productCount(results.length) })}
                 </button>
               </div>
             </motion.div>

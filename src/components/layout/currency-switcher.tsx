@@ -5,17 +5,22 @@ import { Check, ChevronDown } from "lucide-react";
 import { CURRENCIES, CURRENCY_CODES, RATES_AS_OF } from "@/data/currency";
 import { usePreferences } from "@/store/preferences";
 import { useMoney } from "@/hooks/use-money";
+import { useT } from "@/i18n/use-t";
 import { cn } from "@/lib/utils";
 
 /** Small menu to choose the display currency (prices are charged in naira). */
 export function CurrencySwitcher({
   align = "right",
+  placement = "bottom",
   className,
 }: {
   align?: "left" | "right";
+  /** "top" opens the menu upwards, e.g. at the bottom of the phone menu */
+  placement?: "bottom" | "top";
   className?: string;
 }) {
   const { code } = useMoney();
+  const { t } = useT();
   const setCurrency = usePreferences((s) => s.setCurrency);
   const [open, setOpen] = useState(false);
   const ref = useRef<HTMLDivElement>(null);
@@ -50,11 +55,12 @@ export function CurrencySwitcher({
       {open && (
         <div
           className={cn(
-            "absolute top-full z-50 mt-2 w-60 rounded-2xl border border-[#ede9f3] bg-white p-1.5 text-[#16121f] shadow-[0_16px_40px_-12px_rgba(22,18,31,0.3)]",
+            "absolute z-50 w-60 rounded-2xl border border-[#ede9f3] bg-white p-1.5 text-[#16121f] shadow-[0_16px_40px_-12px_rgba(22,18,31,0.3)]",
             align === "right" ? "right-0" : "left-0",
+            placement === "top" ? "bottom-full mb-2" : "top-full mt-2",
           )}
         >
-          <ul role="listbox" aria-label="Currency">
+          <ul role="listbox" aria-label={t("prefs.currency")}>
             {CURRENCY_CODES.map((c) => (
               <li key={c}>
                 <button
@@ -79,7 +85,7 @@ export function CurrencySwitcher({
             ))}
           </ul>
           <p className="border-t border-[#ede9f3] px-3 pt-2 pb-1 text-[11px] leading-snug text-[#9b95ab]">
-            You&apos;re charged in naira. Other currencies are a guide at rates from {RATES_AS_OF}.
+            {t("prefs.currencyNote", { date: RATES_AS_OF })}
           </p>
         </div>
       )}

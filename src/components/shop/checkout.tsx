@@ -1,5 +1,8 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+import type { MessageKey } from "@/i18n/messages/en";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useState } from "react";
@@ -113,6 +116,7 @@ const SIZE_ORDER = ["S", "M", "L", "XL", "2XL"];
 export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesale" }) {
   const isWholesale = variant === "wholesale";
   const { format: money, isNaira } = useMoney();
+  const { t } = useT();
   const router = useRouter();
   const hydrated = useHydrated();
   const lines = useBag((state) => state.lines);
@@ -165,9 +169,9 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
           name: line.product.name,
           badge: line.pieces,
           hexes: designs.map((d) => info(d)?.hex ?? "#ccc"),
-          meta: `${designs.length > 1 ? `${designs.length} designs` : designs[0]} · ${bySize
+          meta: `${designs.length > 1 ? t("ws.designs", { count: designs.length }) : designs[0]} · ${bySize
             .map(([size, n]) => `${size}×${n}`)
-            .join(" ")} · ${money(line.unit)}/pc`,
+            .join(" ")} · ${money(line.unit)}${t("ws.perPiece")}`,
           price: line.total,
         };
       })
@@ -177,7 +181,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         name: item.product.name,
         badge: item.quantity,
         hexes: [item.colourInfo.hex],
-        meta: `${item.colour} · Size ${item.size}`,
+        meta: t("product.colourSize", { colour: item.colour, size: item.size }),
         price: item.product.price * item.quantity,
       }));
 
@@ -221,24 +225,27 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
     return (
       <div className="flex min-h-[60vh] flex-col items-center justify-center gap-4 px-4 text-center">
         <ShoppingBag className="text-muted size-10" strokeWidth={1.25} />
-        <h1 className="text-2xl">
-          {isWholesale ? "Your wholesale order is empty" : "Your bag is empty"}
-        </h1>
+        <h1 className="text-2xl">{isWholesale ? t("checkout.emptyWholesale") : t("bag.empty")}</h1>
         <p className="text-muted">
-          {isWholesale
-            ? "Pick a product, enter your pieces per size, then come back to check out."
-            : "Add something you love, then come back to check out."}
+          {isWholesale ? t("checkout.emptyWholesaleBody") : t("checkout.emptyBody")}
         </p>
         <Link
           href={isWholesale ? "/wholesale" : "/shop"}
           className="bg-brand mt-2 rounded-lg px-8 py-3 text-white"
         >
-          {isWholesale ? "Browse wholesale" : "Shop all products"}
+          {isWholesale ? t("checkout.browseWholesale") : t("nav.shopAll")}
         </Link>
       </div>
     );
   }
 
+  // Validation messages and code errors are stored in English; show them in the shopper's language
+  const err = (key: keyof Values) =>
+    errors[key] ? t(`checkout.err.${key}` as MessageKey) : undefined;
+  const promoMessage = (reason: string) =>
+    reason === "This code is for your first order only."
+      ? t("checkout.codeFirstOnly")
+      : t("checkout.codeInvalid");
   const describe = (key: keyof Values) => (errors[key] ? `checkout-${key}-error` : undefined);
   const input = (key: keyof Values) => ({
     id: `checkout-${key}`,
@@ -301,24 +308,26 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
     <div className="mx-auto grid max-w-[1440px] gap-12 px-4 pt-8 pb-20 md:px-[60px] md:pt-10 md:pb-[120px] lg:grid-cols-[582fr_585fr] lg:gap-[153px]">
       {/* Left: details then payment */}
       <div>
-        <ol aria-label="Checkout steps" className="mb-8 flex items-center gap-3 text-sm">
-          {["Shipping", "Payment", "Done"].map((label, i) => {
-            const index = step === "details" ? 0 : 1;
-            return (
-              <li key={label} className="flex items-center gap-3">
-                <span
-                  className={cn(
-                    "grid size-6 place-items-center rounded-full text-xs",
-                    i <= index ? "bg-brand text-white" : "border border-[#cdc7d9] text-[#9b95ab]",
-                  )}
-                >
-                  {i + 1}
-                </span>
-                <span className={i <= index ? "text-[#16121f]" : "text-[#9b95ab]"}>{label}</span>
-                {i < 2 && <span className="h-px w-6 bg-[#cdc7d9]" />}
-              </li>
-            );
-          })}
+        <ol aria-label={t("checkout.steps")} className="mb-8 flex items-center gap-3 text-sm">
+          {[t("checkout.stepShipping"), t("checkout.stepPayment"), t("checkout.stepDone")].map(
+            (label, i) => {
+              const index = step === "details" ? 0 : 1;
+              return (
+                <li key={label} className="flex items-center gap-3">
+                  <span
+                    className={cn(
+                      "grid size-6 place-items-center rounded-full text-xs",
+                      i <= index ? "bg-brand text-white" : "border border-[#cdc7d9] text-[#9b95ab]",
+                    )}
+                  >
+                    {i + 1}
+                  </span>
+                  <span className={i <= index ? "text-[#16121f]" : "text-[#9b95ab]"}>{label}</span>
+                  {i < 2 && <span className="h-px w-6 bg-[#cdc7d9]" />}
+                </li>
+              );
+            },
+          )}
         </ol>
 
         <AnimatePresence mode="wait" initial={false}>
@@ -338,46 +347,46 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               className="space-y-5"
             >
               <div className="flex flex-wrap items-center gap-3">
-                <h1 className="text-[30px] text-[#3b3546]">Shipping Address</h1>
+                <h1 className="text-[30px] text-[#3b3546]">{t("checkout.shippingAddress")}</h1>
                 {isWholesale && (
                   <span className="bg-lilac rounded-full px-3 py-1 text-xs font-medium text-[#3f2b85]">
-                    Wholesale order
+                    {t("checkout.wholesaleOrder")}
                   </span>
                 )}
               </div>
               {isWholesale && (
                 <Field
                   id="checkout-business"
-                  label="Business name (optional)"
-                  error={errors.business?.message}
+                  label={t("checkout.business")}
+                  error={err("business")}
                 >
                   <input
                     {...input("business")}
                     autoComplete="organization"
-                    placeholder="Your store or company"
+                    placeholder={t("checkout.businessPlaceholder")}
                     className={fieldStyles}
                   />
                 </Field>
               )}
-              <Field id="checkout-name" label="Name" error={errors.name?.message}>
+              <Field id="checkout-name" label={t("checkout.name")} error={err("name")}>
                 <input
                   {...input("name")}
                   autoComplete="name"
-                  placeholder="Enter your full name"
+                  placeholder={t("checkout.namePlaceholder")}
                   className={fieldStyles}
                 />
               </Field>
               <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
-                <Field id="checkout-email" label="Email Address" error={errors.email?.message}>
+                <Field id="checkout-email" label={t("newsletter.emailLabel")} error={err("email")}>
                   <input
                     {...input("email")}
                     type="email"
                     autoComplete="email"
-                    placeholder="Enter your email address"
+                    placeholder={t("newsletter.placeholder")}
                     className={fieldStyles}
                   />
                 </Field>
-                <Field id="checkout-phone" label="Phone Number" error={errors.phone?.message}>
+                <Field id="checkout-phone" label={t("checkout.phone")} error={err("phone")}>
                   <input
                     {...input("phone")}
                     type="tel"
@@ -388,7 +397,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                 </Field>
               </div>
               <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
-                <Field id="checkout-country" label="Country" error={errors.country?.message}>
+                <Field id="checkout-country" label={t("checkout.country")} error={err("country")}>
                   <Controller
                     control={control}
                     name="country"
@@ -401,14 +410,14 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                           setValue("state", "");
                         }}
                         options={COUNTRIES}
-                        placeholder="Select country"
+                        placeholder={t("checkout.selectCountry")}
                         invalid={!!errors.country}
                         describedBy={describe("country")}
                       />
                     )}
                   />
                 </Field>
-                <Field id="checkout-state" label="State" error={errors.state?.message}>
+                <Field id="checkout-state" label={t("checkout.state")} error={err("state")}>
                   {country === "Nigeria" ? (
                     <Controller
                       control={control}
@@ -419,7 +428,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                           value={field.value}
                           onChange={(value) => field.onChange(value)}
                           options={NIGERIAN_STATES}
-                          placeholder="Select state"
+                          placeholder={t("checkout.selectState")}
                           invalid={!!errors.state}
                           describedBy={describe("state")}
                         />
@@ -428,35 +437,35 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                   ) : (
                     <input
                       {...input("state")}
-                      placeholder="State or region"
+                      placeholder={t("checkout.stateRegion")}
                       className={fieldStyles}
                     />
                   )}
                 </Field>
               </div>
               <div className="grid gap-5 sm:grid-cols-2 sm:gap-4">
-                <Field id="checkout-city" label="City" error={errors.city?.message}>
+                <Field id="checkout-city" label={t("checkout.city")} error={err("city")}>
                   <input
                     {...input("city")}
                     autoComplete="address-level2"
-                    placeholder="City"
+                    placeholder={t("checkout.city")}
                     className={fieldStyles}
                   />
                 </Field>
-                <Field id="checkout-zip" label="ZIP Code (optional)" error={errors.zip?.message}>
+                <Field id="checkout-zip" label={t("checkout.zip")} error={err("zip")}>
                   <input
                     {...input("zip")}
                     autoComplete="postal-code"
-                    placeholder="ZIP code"
+                    placeholder={t("checkout.zipPlaceholder")}
                     className={fieldStyles}
                   />
                 </Field>
               </div>
-              <Field id="checkout-address" label="Address" error={errors.address?.message}>
+              <Field id="checkout-address" label={t("checkout.address")} error={err("address")}>
                 <input
                   {...input("address")}
                   autoComplete="street-address"
-                  placeholder="Street name, house number, apartment or suite"
+                  placeholder={t("checkout.addressPlaceholder")}
                   className={fieldStyles}
                 />
               </Field>
@@ -464,7 +473,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                 type="submit"
                 className="bg-brand h-14 w-full rounded-lg text-xl text-white transition-colors hover:bg-[#6a3ee6]"
               >
-                Continue to payment
+                {t("checkout.continue")}
               </button>
             </motion.form>
           ) : (
@@ -475,7 +484,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               exit={{ opacity: 0, x: 12 }}
               className="space-y-6"
             >
-              <h1 className="text-[30px] text-[#3b3546]">Payment</h1>
+              <h1 className="text-[30px] text-[#3b3546]">{t("checkout.stepPayment")}</h1>
               {customer && (
                 <div className="flex items-start justify-between gap-4 rounded-lg border border-[#cdc7d9] p-5 text-sm leading-relaxed">
                   <div>
@@ -492,16 +501,16 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                     onClick={() => setStep("details")}
                     className="text-brand shrink-0 font-medium underline underline-offset-4"
                   >
-                    Edit
+                    {t("checkout.edit")}
                   </button>
                 </div>
               )}
 
               <fieldset className="space-y-3">
-                <legend className="mb-3 text-lg">Payment method</legend>
+                <legend className="mb-3 text-lg">{t("checkout.method")}</legend>
                 {[
-                  { id: "card", label: "Debit or credit card", icon: CreditCard },
-                  { id: "transfer", label: "Bank transfer", icon: Landmark },
+                  { id: "card", label: t("checkout.card"), icon: CreditCard },
+                  { id: "transfer", label: t("checkout.transfer"), icon: Landmark },
                 ].map((option) => (
                   <label
                     key={option.id}
@@ -524,8 +533,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               </fieldset>
 
               <p className="rounded-lg bg-[#fff6db] px-4 py-3 text-sm text-[#6b5200]">
-                Test mode: no money is taken. A payment provider (Paystack or Flutterwave) connects
-                here before launch.
+                {t("checkout.testMode")}
               </p>
 
               <button
@@ -536,11 +544,11 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               >
                 {paying ? (
                   <>
-                    <Loader2 className="size-5 animate-spin" /> Processing…
+                    <Loader2 className="size-5 animate-spin" /> {t("checkout.processing")}
                   </>
                 ) : (
                   <>
-                    <Lock className="size-5" /> Pay {formatNaira(total)}
+                    <Lock className="size-5" /> {t("checkout.pay", { amount: formatNaira(total) })}
                   </>
                 )}
               </button>
@@ -550,12 +558,16 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
       </div>
 
       {/* Right: order summary */}
-      <aside aria-label="Order summary" className="lg:sticky lg:top-28 lg:self-start">
+      <aside aria-label={t("checkout.summary")} className="lg:sticky lg:top-28 lg:self-start">
         <div className="rounded-2xl bg-[#f6f4fa] p-5 md:p-7">
           <div className="flex items-baseline justify-between">
-            <h2 className="font-display text-xl font-bold text-[#3f2b85]">Order Summary</h2>
+            <h2 className="font-display text-xl font-bold text-[#3f2b85]">
+              {t("checkout.summary")}
+            </h2>
             <span className="text-sm text-[#5c5668]">
-              {count} {isWholesale ? "pieces" : count === 1 ? "item" : "items"}
+              {isWholesale
+                ? t("ws.pieces", { count })
+                : t(count === 1 ? "checkout.itemOne" : "checkout.items", { count })}
             </span>
           </div>
 
@@ -609,7 +621,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                     type="button"
                     onClick={removePromo}
                     disabled={paying}
-                    aria-label={`Remove code ${appliedCode}`}
+                    aria-label={t("checkout.removeCode", { code: appliedCode })}
                     className="grid size-7 place-items-center rounded-full text-[#5c5668] hover:bg-white hover:text-[#16121f]"
                   >
                     <X className="size-4" />
@@ -618,7 +630,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
               ) : (
                 <form onSubmit={applyPromo} noValidate>
                   <label htmlFor="promo-code" className="text-sm text-[#5c5668]">
-                    Discount code
+                    {t("checkout.discountCode")}
                   </label>
                   <div className="mt-1.5 flex gap-2">
                     <input
@@ -628,7 +640,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                         setPromoInput(e.target.value);
                         setPromoError("");
                       }}
-                      placeholder="Enter code"
+                      placeholder={t("checkout.enterCode")}
                       autoCapitalize="characters"
                       aria-invalid={!!promoError}
                       aria-describedby={promoError ? "promo-error" : undefined}
@@ -641,12 +653,12 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
                       type="submit"
                       className="h-11 shrink-0 rounded-lg border border-[#16121f] px-4 text-sm transition-colors hover:bg-[#16121f] hover:text-white"
                     >
-                      Apply
+                      {t("checkout.apply")}
                     </button>
                   </div>
                   {promoError && (
                     <p id="promo-error" role="alert" className="mt-1.5 text-sm text-red-600">
-                      {promoError}
+                      {promoMessage(promoError)}
                     </p>
                   )}
                 </form>
@@ -656,14 +668,14 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
 
           <dl className="mt-5 space-y-2.5 border-t border-[#e4e0ee] pt-5 text-sm">
             <div className="flex justify-between">
-              <dt className="text-[#5c5668]">Subtotal</dt>
+              <dt className="text-[#5c5668]">{t("summary.subtotal")}</dt>
               <dd>
                 <Price ngn={subtotal} />
               </dd>
             </div>
             {discount > 0 && (
               <div className="flex justify-between text-green-700">
-                <dt>Volume discount</dt>
+                <dt>{t("checkout.volumeDiscount")}</dt>
                 <dd>
                   −<Price ngn={discount} />
                 </dd>
@@ -671,22 +683,22 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
             )}
             {promoAmount > 0 && (
               <div className="flex justify-between text-green-700">
-                <dt>Discount ({appliedCode})</dt>
+                <dt>{t("checkout.discount", { code: appliedCode ?? "" })}</dt>
                 <dd>
                   −<Price ngn={promoAmount} />
                 </dd>
               </div>
             )}
             <div className="flex justify-between">
-              <dt className="text-[#5c5668]">Shipping</dt>
+              <dt className="text-[#5c5668]">{t("checkout.shipping")}</dt>
               <dd>
                 {fee === null ? (
-                  <span className="text-[#9b95ab]">Select your state</span>
+                  <span className="text-[#9b95ab]">{t("checkout.selectYourState")}</span>
                 ) : (
                   <>
                     <span className="mr-1.5 text-xs text-[#9b95ab]">
                       {country !== "Nigeria"
-                        ? "International"
+                        ? t("checkout.international")
                         : state === "Lagos"
                           ? "Lagos"
                           : "Nigeria"}
@@ -698,7 +710,7 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
             </div>
           </dl>
           <div className="mt-5 flex items-baseline justify-between border-t border-[#e4e0ee] pt-5">
-            <span className="font-medium">Total</span>
+            <span className="font-medium">{t("summary.total")}</span>
             <span className="font-display text-2xl font-bold text-[#3f2b85]">
               <Price ngn={total} />
             </span>
@@ -706,12 +718,11 @@ export function Checkout({ variant = "retail" }: { variant?: "retail" | "wholesa
         </div>
         {!isNaira && (
           <p className="mt-3 rounded-xl bg-[#f4f0fb] px-3 py-2 text-center text-xs text-[#5c5668]">
-            You&apos;ll be charged {formatNaira(total)} in naira. Your bank converts it at its own
-            rate.
+            {t("checkout.chargedNaira", { amount: formatNaira(total) })}
           </p>
         )}
         <p className="mt-3 flex items-center justify-center gap-1.5 text-xs text-[#9b95ab]">
-          <Lock className="size-3.5" /> Secure checkout
+          <Lock className="size-3.5" /> {t("bag.checkout")}
         </p>
       </aside>
     </div>

@@ -1,11 +1,13 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useState } from "react";
 import { AnimatePresence, motion } from "motion/react";
 import { X } from "lucide-react";
-import { SIZES, formatNaira, type Product, type Size } from "@/data/catalog";
+import { SIZES, type Product, type Size } from "@/data/catalog";
 import { Price } from "@/components/ui/price";
 import { useBag } from "@/store/bag";
 import { QuantityStepper } from "@/components/shop/quantity-stepper";
@@ -26,6 +28,7 @@ export function QuickAddSheet({
 }) {
   const add = useBag((state) => state.add);
   const [colourIndex, setColourIndex] = useState(initialColour);
+  const { t } = useT();
   const [size, setSize] = useState<Size | null>(null);
   const [quantity, setQuantity] = useState(1);
   const colour = product.colours[colourIndex] ?? product.colours[0];
@@ -59,7 +62,7 @@ export function QuickAddSheet({
           />
           <motion.div
             role="dialog"
-            aria-label={`Quick add ${product.name}`}
+            aria-label={t("product.quickAddAria", { name: product.name })}
             variants={{ open: { y: 0 }, closed: { y: "100%" } }}
             transition={{ duration: 0.4, ease: [0.65, 0, 0.35, 1] }}
             className="absolute inset-x-0 bottom-0 rounded-t-2xl bg-white px-5 pt-5 pb-6"
@@ -84,12 +87,12 @@ export function QuickAddSheet({
                   onClick={onClose}
                   className="text-brand mt-2 inline-block text-sm underline underline-offset-4"
                 >
-                  View full details
+                  {t("product.viewDetails")}
                 </Link>
               </div>
               <button
                 type="button"
-                aria-label="Close"
+                aria-label={t("common.close")}
                 onClick={onClose}
                 className="-mt-1 -mr-1 self-start p-1"
               >
@@ -100,7 +103,7 @@ export function QuickAddSheet({
             {product.colours.length > 1 && (
               <fieldset className="mt-5">
                 <legend className="text-sm text-[#5c5668]">
-                  Colour <span className="text-[#9b95ab]">— {colour.name}</span>
+                  {t("product.colour")} <span className="text-[#9b95ab]">— {colour.name}</span>
                 </legend>
                 <div className="mt-2 flex gap-2">
                   {product.colours.map((option, i) => (
@@ -126,7 +129,7 @@ export function QuickAddSheet({
             )}
 
             <fieldset className="mt-4">
-              <legend className="text-sm text-[#5c5668]">Size</legend>
+              <legend className="text-sm text-[#5c5668]">{t("product.size")}</legend>
               <div className="mt-2 grid grid-cols-5 gap-2">
                 {SIZES.map((option) => {
                   const available = product.inStock.includes(option);
@@ -156,7 +159,7 @@ export function QuickAddSheet({
               <QuantityStepper
                 value={quantity}
                 onChange={setQuantity}
-                label={`Quantity of ${product.name}`}
+                label={t("bag.quantityOf", { name: product.name })}
                 className="h-12 w-[104px] shrink-0 rounded-lg border-[#cdc7d9] text-sm"
               />
               <button
@@ -165,17 +168,21 @@ export function QuickAddSheet({
                 onClick={() => {
                   if (!size) return;
                   add({ slug: product.slug, colour: colour.name, size }, quantity);
-                  notifyAddedToBag(product.name, `${colour.name} · Size ${size}`, quantity);
+                  notifyAddedToBag(
+                    product.name,
+                    t("product.colourSize", { colour: colour.name, size }),
+                    quantity,
+                  );
                   onClose();
                 }}
                 className="bg-brand h-12 min-w-0 flex-1 rounded-lg text-sm font-medium text-white transition-opacity disabled:opacity-40"
               >
                 {size ? (
                   <>
-                    Add to bag · <Price ngn={product.price * quantity} />
+                    {t("product.addToBag")} · <Price ngn={product.price * quantity} />
                   </>
                 ) : (
-                  "Choose a size"
+                  t("product.chooseSize")
                 )}
               </button>
             </div>

@@ -1,3 +1,4 @@
+import { T } from "@/components/ui/t";
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { buttonStyles } from "@/components/ui/button-link";
@@ -53,7 +54,7 @@ export function CategoryGrid() {
           />
           <div className="absolute inset-0 bg-black/30 transition-colors duration-500 group-hover:bg-black/20" />
           <h3 className="font-display absolute top-6 left-4 text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold text-white md:top-12 md:left-[60px]">
-            {category.label}
+            <T k={`category.${category.href.split("=")[1] as "men" | "women" | "unisex"}`} />
           </h3>
           {category.cta && (
             <span
@@ -62,7 +63,7 @@ export function CategoryGrid() {
                 "absolute bottom-6 left-4 min-w-[205px] bg-[#6d43e0] md:left-[60px]",
               )}
             >
-              {category.cta}
+              <T k="home.exploreCollection" />
             </span>
           )}
         </Link>

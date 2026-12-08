@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useCallback, useMemo, useState } from "react";
@@ -13,7 +15,7 @@ import {
   Shuffle,
 } from "lucide-react";
 import { toast } from "sonner";
-import { formatNaira, type Product, type Size } from "@/data/catalog";
+import { type Product, type Size } from "@/data/catalog";
 import { Price } from "@/components/ui/price";
 import {
   BOTTOM_TYPE_OPTIONS,
@@ -48,6 +50,7 @@ export function LookBuilder() {
   const openBag = useBag((state) => state.open);
   const [mode, setMode] = useState<"generate" | "build">("generate");
   const [gender, setGender] = useState<Gender>("female");
+  const { t } = useT();
   const [picker, setPicker] = useState<Slot | null>(null);
   const options = useMemo<Record<Slot, Product[]>>(
     () =>
@@ -92,32 +95,29 @@ export function LookBuilder() {
       const { product, colour, size } = look[slot];
       add({ slug: product.slug, colour: product.colours[colour].name, size });
     });
-    toast.success("Look added to your bag", {
+    toast.success(t("look.added"), {
       description: `${look.top.product.name} + ${look.bottom.product.name}`,
-      action: { label: "View bag", onClick: openBag },
+      action: { label: t("toast.viewBag"), onClick: openBag },
     });
   };
 
   return (
     <section aria-labelledby="look-title">
       <h2 id="look-title" className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold">
-        Select Your Look!
+        {t("look.title")}
       </h2>
-      <p className="mt-1 text-lg md:text-xl">One sweatshirt, three different moods.</p>
-      <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">
-        From laid-back everyday comfort to sporty streetwear and effortless smart casual,
-        there&apos;s more than one way to make your favourite sweatshirt work.
-      </p>
+      <p className="mt-1 text-lg md:text-xl">{t("look.moods")}</p>
+      <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">{t("look.moodsBody")}</p>
 
       <div
         role="tablist"
-        aria-label="How to choose a look"
+        aria-label={t("look.howTo")}
         className="mt-6 grid max-w-[640px] grid-cols-2 gap-3 md:gap-5"
       >
         {(
           [
-            ["generate", "Generate look"],
-            ["build", "Build look"],
+            ["generate", t("look.generateTab")],
+            ["build", t("look.buildTab")],
           ] as const
         ).map(([id, label]) => (
           <button
@@ -143,13 +143,13 @@ export function LookBuilder() {
 
         <div className="min-w-0">
           <h3 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
-            {mode === "generate" ? "Generate a look" : "Build a look"}
+            {mode === "generate" ? t("look.generateTitle") : t("look.buildTitle")}
           </h3>
 
           {mode === "generate" ? (
             <div className="mt-3">
               <p id="gender-label" className="text-sm text-[#5c5668]">
-                Gender
+                {t("look.gender")}
               </p>
               <div className="mt-1 flex flex-col gap-3 sm:flex-row">
                 <div
@@ -171,7 +171,7 @@ export function LookBuilder() {
                           : "text-[#5c5668] hover:text-[#16121f]",
                       )}
                     >
-                      {g.label}
+                      {t(`gender.${g.id}`)}
                     </button>
                   ))}
                 </div>
@@ -180,14 +180,12 @@ export function LookBuilder() {
                   onClick={generate}
                   className="bg-brand flex h-12 shrink-0 items-center justify-center gap-2 rounded-lg text-base text-white transition-colors hover:bg-[#6a3ee6] sm:flex-1"
                 >
-                  Generate look <Shuffle className="size-4" />
+                  {t("look.generateTab")} <Shuffle className="size-4" />
                 </button>
               </div>
             </div>
           ) : (
-            <p className="mt-3 text-sm text-[#5c5668]">
-              Step through the tops and bottoms with the arrows, or open the full list to search.
-            </p>
+            <p className="mt-3 text-sm text-[#5c5668]">{t("look.buildHelp")}</p>
           )}
 
           <ul className="mt-4">
@@ -211,7 +209,9 @@ export function LookBuilder() {
                   <div className="min-w-0 flex-1">
                     <div className="flex items-start justify-between gap-2">
                       <div className="min-w-0">
-                        <p className="text-xs tracking-wide text-[#9b95ab] uppercase">{slot}</p>
+                        <p className="text-xs tracking-wide text-[#9b95ab] uppercase">
+                          {t(`look.${slot}`)}
+                        </p>
                         <Link
                           href={`/product/${product.slug}`}
                           className="block truncate text-base hover:underline"
@@ -223,8 +223,8 @@ export function LookBuilder() {
                         <button
                           type="button"
                           onClick={() => reroll(slot)}
-                          aria-label={`Swap the ${slot}`}
-                          title={`Swap the ${slot}`}
+                          aria-label={t(`look.swap.${slot}`)}
+                          title={t(`look.swap.${slot}`)}
                           className="grid size-8 shrink-0 place-items-center rounded-md border border-[#16121f] transition-colors hover:bg-[#16121f] hover:text-white"
                         >
                           <RotateCw className="size-3.5" />
@@ -234,7 +234,7 @@ export function LookBuilder() {
                           <button
                             type="button"
                             onClick={() => step(slot, -1)}
-                            aria-label={`Previous ${slot}`}
+                            aria-label={t(`look.prev.${slot}`)}
                             className="grid size-8 place-items-center rounded-md border border-[#ddd7e6] hover:border-[#16121f]"
                           >
                             <ChevronLeft className="size-4" />
@@ -242,7 +242,7 @@ export function LookBuilder() {
                           <button
                             type="button"
                             onClick={() => step(slot, 1)}
-                            aria-label={`Next ${slot}`}
+                            aria-label={t(`look.next.${slot}`)}
                             className="grid size-8 place-items-center rounded-md border border-[#ddd7e6] hover:border-[#16121f]"
                           >
                             <ChevronRight className="size-4" />
@@ -252,7 +252,7 @@ export function LookBuilder() {
                             onClick={() => setPicker(slot)}
                             className="flex h-8 items-center gap-1.5 rounded-md border border-[#16121f] px-2.5 text-sm transition-colors hover:bg-[#16121f] hover:text-white"
                           >
-                            <LayoutGrid className="size-3.5" /> All {slot}s
+                            <LayoutGrid className="size-3.5" /> {t(`look.all.${slot}`)}
                           </button>
                         </div>
                       )}
@@ -281,7 +281,7 @@ export function LookBuilder() {
                     )}
                     <div className="mt-2 flex items-center justify-between gap-2">
                       <label className="relative">
-                        <span className="sr-only">Size for {product.name}</span>
+                        <span className="sr-only">{t("look.sizeFor", { name: product.name })}</span>
                         <select
                           value={size}
                           onChange={(e) => update(slot, { size: e.target.value as Size })}
@@ -304,7 +304,7 @@ export function LookBuilder() {
           </ul>
 
           <div className="mt-4 flex items-center justify-between">
-            <p className="text-lg">Total</p>
+            <p className="text-lg">{t("summary.total")}</p>
             <p className="text-xl font-medium">
               <Price ngn={total} />
             </p>
@@ -314,14 +314,14 @@ export function LookBuilder() {
             onClick={order}
             className="mt-4 h-12 w-full rounded-lg border border-[#16121f] text-base transition-colors hover:bg-[#16121f] hover:text-white"
           >
-            Order this look
+            {t("look.order")}
           </button>
         </div>
       </div>
 
       <PiecePicker
         open={picker !== null}
-        title={picker === "bottom" ? "Choose a bottom" : "Choose a top"}
+        title={picker === "bottom" ? t("look.chooseBottom") : t("look.chooseTop")}
         products={picker === "bottom" ? options.bottom : options.top}
         types={picker === "bottom" ? BOTTOM_TYPE_OPTIONS : TOP_TYPE_OPTIONS}
         selected={picker ? look[picker].product.slug : ""}
@@ -339,6 +339,7 @@ export function LookBuilder() {
 function OutfitView({ top, bottom }: { top: Piece; bottom: Piece }) {
   const topColour = top.product.colours[top.colour];
   const bottomColour = bottom.product.colours[bottom.colour];
+  const { t } = useT();
   const stacked = Boolean(topColour.cutout && bottomColour.cutout);
   const key = (piece: Piece) => `${piece.product.slug}-${piece.colour}`;
 
@@ -414,7 +415,7 @@ function OutfitView({ top, bottom }: { top: Piece; bottom: Piece }) {
                 </motion.div>
               </AnimatePresence>
               <span className="absolute top-2 left-2 rounded-full bg-white/90 px-2 py-0.5 text-[11px] font-medium uppercase">
-                {i === 0 ? "Top" : "Bottom"}
+                {i === 0 ? t("look.top") : t("look.bottom")}
               </span>
             </div>
           ))}

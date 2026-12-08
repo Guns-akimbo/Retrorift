@@ -1,10 +1,12 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Link from "next/link";
 import { usePathname } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { ArrowRight } from "lucide-react";
-import { formatNaira } from "@/data/catalog";
+
 import { Price } from "@/components/ui/price";
 import { resolveWholesale, useWholesale } from "@/store/wholesale";
 import { useHydrated } from "@/hooks/use-hydrated";
@@ -18,6 +20,7 @@ export function WholesaleOrderBar() {
   const items = useWholesale((state) => state.items);
   const lines = hydrated ? resolveWholesale(items) : [];
   const pieces = lines.reduce((sum, line) => sum + line.pieces, 0);
+  const { t } = useT();
   const total = lines.reduce((sum, line) => sum + line.total, 0);
   const onCheckout = pathname === "/wholesale/checkout";
   const showBar = lines.length > 0 && !onCheckout;
@@ -34,9 +37,12 @@ export function WholesaleOrderBar() {
         >
           <div className="mx-auto flex max-w-[1440px] items-center justify-between gap-4 px-4 py-3 md:px-[60px]">
             <div className="min-w-0">
-              <p className="text-xs text-[#9b95ab]">Your wholesale order</p>
+              <p className="text-xs text-[#9b95ab]">{t("ws.yourOrder")}</p>
               <p className="truncate text-sm font-medium">
-                {lines.length} {lines.length === 1 ? "product" : "products"} · {pieces} pieces ·{" "}
+                {t(lines.length === 1 ? "shop.productOne" : "shop.products", {
+                  count: lines.length,
+                })}{" "}
+                · {t("ws.pieces", { count: pieces })} ·{" "}
                 <span className="text-[#3f2b85]">
                   <Price ngn={total} />
                 </span>
@@ -46,7 +52,7 @@ export function WholesaleOrderBar() {
               href="/wholesale/checkout"
               className="bg-brand flex h-11 shrink-0 items-center gap-2 rounded-lg px-5 text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6]"
             >
-              Review order <ArrowRight className="size-4" />
+              {t("ws.review")} <ArrowRight className="size-4" />
             </Link>
           </div>
         </motion.div>

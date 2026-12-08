@@ -6,11 +6,13 @@ import { zodResolver } from "@hookform/resolvers/zod";
 import { z } from "zod";
 import { Check } from "lucide-react";
 import { useLeads } from "@/store/leads";
+import { useT } from "@/i18n/use-t";
 
 const schema = z.object({ email: z.email("Enter a valid email address") });
 type FormValues = z.infer<typeof schema>;
 
 export function Newsletter() {
+  const { t } = useT();
   const [done, setDone] = useState(false);
   const {
     register,
@@ -28,7 +30,7 @@ export function Newsletter() {
 
   return (
     <section
-      aria-label="Newsletter"
+      aria-label={t("newsletter.aria")}
       className="bg-brand relative overflow-hidden text-white"
       style={{
         backgroundImage:
@@ -37,7 +39,7 @@ export function Newsletter() {
     >
       <div className="mx-auto grid max-w-[1440px] items-center gap-8 px-4 py-14 md:grid-cols-2 md:gap-14 md:px-[69px] md:py-[150px]">
         <h2 className="font-display max-w-[609px] text-[clamp(1.75rem,2.8vw,2.5rem)] leading-[1.2] font-bold">
-          Sign up for our newsletter for new arrivals, events, and competitions.
+          {t("newsletter.title")}
         </h2>
 
         <form
@@ -47,14 +49,14 @@ export function Newsletter() {
           className="w-full max-w-[656px]"
         >
           <label htmlFor="newsletter-email" className="text-sm">
-            Email Address
+            {t("newsletter.emailLabel")}
           </label>
           <div className="mt-2 flex flex-col gap-3 rounded-lg border border-white/40 p-3 sm:h-[74px] sm:flex-row sm:items-center sm:py-0 sm:pr-3 sm:pl-4">
             <input
               id="newsletter-email"
               type="email"
               autoComplete="email"
-              placeholder="Enter your email address"
+              placeholder={t("newsletter.placeholder")}
               disabled={done}
               aria-invalid={!!errors.email}
               aria-describedby={errors.email ? "newsletter-error" : undefined}
@@ -68,18 +70,17 @@ export function Newsletter() {
             >
               {done ? (
                 <>
-                  <Check className="size-4" /> Subscribed
+                  <Check className="size-4" /> {t("newsletter.subscribed")}
                 </>
               ) : isSubmitting ? (
-                "Subscribing…"
+                t("newsletter.subscribing")
               ) : (
-                "Subscribe"
+                t("common.subscribe")
               )}
             </button>
           </div>
           <p id="newsletter-error" role="alert" className="mt-2 min-h-5 text-sm text-white/90">
-            {errors.email?.message ??
-              (done ? "You're on the list. Watch your inbox for the next drop." : "")}
+            {errors.email ? t("form.invalidEmail") : done ? t("newsletter.done") : ""}
           </p>
         </form>
       </div>

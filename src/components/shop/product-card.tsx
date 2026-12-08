@@ -1,10 +1,12 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useState } from "react";
 import { Check, Plus } from "lucide-react";
-import { SIZES, formatNaira, isSoldOut, type Product, type Size } from "@/data/catalog";
+import { SIZES, isSoldOut, type Product, type Size } from "@/data/catalog";
 import { Price } from "@/components/ui/price";
 import { useBag } from "@/store/bag";
 import { QuickAddSheet } from "@/components/shop/quick-add-sheet";
@@ -23,6 +25,7 @@ export function ProductCard({
   sizes?: string;
 }) {
   const add = useBag((state) => state.add);
+  const { t } = useT();
   const [colourIndex, setColourIndex] = useState(0);
   const [justAdded, setJustAdded] = useState<Size | null>(null);
   const [sheetOpen, setSheetOpen] = useState(false);
@@ -32,7 +35,7 @@ export function ProductCard({
 
   const quickAdd = (size: Size) => {
     add({ slug: product.slug, colour: colour.name, size });
-    notifyAddedToBag(product.name, `${colour.name} · Size ${size}`);
+    notifyAddedToBag(product.name, t("product.colourSize", { colour: colour.name, size }));
     setJustAdded(size);
     setTimeout(() => setJustAdded(null), 1500);
   };
@@ -57,7 +60,7 @@ export function ProductCard({
 
         {soldOut && (
           <span className="pointer-events-none absolute top-2 left-2 rounded-full bg-[#16121f] px-2.5 py-1 text-[11px] font-medium text-white">
-            Sold out
+            {t("product.soldOut")}
           </span>
         )}
 
@@ -67,10 +70,13 @@ export function ProductCard({
             <p className="mb-2 text-xs text-[#5c5668]">
               {justAdded ? (
                 <span className="flex items-center gap-1 text-green-700">
-                  <Check className="size-3.5" /> Added size {justAdded}
+                  <Check className="size-3.5" /> {t("product.addedSize", { size: justAdded })}
                 </span>
               ) : (
-                <>Quick add{product.colours.length > 1 && ` · ${colour.name}`}</>
+                <>
+                  {t("product.quickAdd")}
+                  {product.colours.length > 1 && ` · ${colour.name}`}
+                </>
               )}
             </p>
             <div className="grid grid-cols-5 gap-1">
@@ -84,8 +90,8 @@ export function ProductCard({
                     onClick={() => quickAdd(size)}
                     aria-label={
                       available
-                        ? `Add ${product.name}, size ${size}, to bag`
-                        : `Size ${size} sold out`
+                        ? t("product.addSizeAria", { name: product.name, size })
+                        : t("product.sizeSoldOut", { size })
                     }
                     className={cn(
                       "h-8 rounded-md text-xs transition-colors",
@@ -108,7 +114,7 @@ export function ProductCard({
           <button
             type="button"
             onClick={() => setSheetOpen(true)}
-            aria-label={`Quick add ${product.name}`}
+            aria-label={t("product.quickAddAria", { name: product.name })}
             className="bg-ink absolute right-2 bottom-2 grid size-9 place-items-center rounded-full text-white md:hidden"
           >
             <Plus className="size-5" />
@@ -124,13 +130,13 @@ export function ProductCard({
           </p>
         </Link>
         {product.colours.length > 1 && (
-          <div className="flex shrink-0 gap-1 pt-1" role="group" aria-label="Colours">
+          <div className="flex shrink-0 gap-1 pt-1" role="group" aria-label={t("product.colours")}>
             {product.colours.map((option, i) => (
               <button
                 key={option.name}
                 type="button"
                 title={option.name}
-                aria-label={`Show ${option.name}`}
+                aria-label={t("product.showColour", { colour: option.name })}
                 aria-pressed={i === colourIndex}
                 onClick={() => setColourIndex(i)}
                 onMouseEnter={() => setColourIndex(i)}

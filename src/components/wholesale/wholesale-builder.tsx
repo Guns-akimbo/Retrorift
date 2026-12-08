@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import Image from "@/components/ui/img";
 import Link from "next/link";
 import { useMemo, useState } from "react";
@@ -7,7 +9,7 @@ import { useRouter } from "next/navigation";
 import { AnimatePresence, motion } from "motion/react";
 import { Check, Sparkles } from "lucide-react";
 import { toast } from "sonner";
-import { CATEGORIES, SIZES, formatNaira, type Size } from "@/data/catalog";
+import { SIZES, type Size } from "@/data/catalog";
 import { Price } from "@/components/ui/price";
 import { useMoney } from "@/hooks/use-money";
 import { POLICY } from "@/data/site";
@@ -17,6 +19,11 @@ import { useHydrated } from "@/hooks/use-hydrated";
 import { cn } from "@/lib/utils";
 
 const TABS = ["Product Details", "Size Guide", "Shipping & Returns"] as const;
+const TAB_KEYS = {
+  "Product Details": "product.tabDetails",
+  "Size Guide": "product.tabSizeGuide",
+  "Shipping & Returns": "product.tabShipping",
+} as const;
 
 /**
  * Figma "Wholesale Product detail page" (146:2262), with the quantity logic made explicit:
@@ -26,6 +33,7 @@ const TABS = ["Product Details", "Size Guide", "Shipping & Returns"] as const;
 export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
   const router = useRouter();
   const { format: money } = useMoney();
+  const { t } = useT();
   const hydrated = useHydrated();
   const saved = useWholesale((state) => state.items[product.slug]);
   const setItem = useWholesale((state) => state.setItem);
@@ -149,7 +157,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             <button
               key={src}
               type="button"
-              aria-label={`View image ${i + 1}`}
+              aria-label={t("ws.viewImage", { n: i + 1 })}
               onClick={() => setActiveImage(i)}
               className={cn(
                 "relative aspect-[4/5] overflow-hidden bg-[#ececee] ring-offset-2",
@@ -166,7 +174,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
       {/* min-w-0 lets the size grid scroll inside its box instead of widening the page */}
       <div className="min-w-0 lg:sticky lg:top-[100px] lg:self-start">
         <p className="text-sm text-[#5c5668]">
-          {CATEGORIES.find((c) => c.id === product.category)?.label} · Wholesale
+          {t(`category.${product.category}`)} · {t("nav.wholesale")}
         </p>
         <h1 className="font-display mt-2 text-[clamp(1.4rem,2vw,1.625rem)] leading-tight font-bold text-[#3b3546] uppercase">
           {product.name}
@@ -174,7 +182,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
         <div className="mt-1.5 flex flex-wrap items-baseline gap-x-3 gap-y-1">
           <p className="text-xl text-[#3b3546]">
             <Price ngn={unit} />
-            <span className="text-sm text-[#9b95ab]">/piece</span>
+            <span className="text-sm text-[#9b95ab]">{t("ws.perPiece")}</span>
           </p>
           {unit < product.pricePerPiece && (
             <p className="text-sm text-[#9b95ab] line-through">
@@ -182,7 +190,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             </p>
           )}
           <span className="bg-lilac rounded-full px-2.5 py-0.5 text-xs text-[#3f2b85]">
-            Minimum {product.moq} pieces
+            {t("ws.minimum", { count: product.moq })}
           </span>
         </div>
 
@@ -199,7 +207,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                 )}
               >
                 <p className="text-[11px] text-[#5c5668]">
-                  {tier.min === 0 ? `${product.moq}+ pieces` : tier.label}
+                  {t("ws.piecesPlus", { count: tier.min === 0 ? product.moq : tier.min })}
                 </p>
                 <p className="text-sm font-medium">
                   <Price ngn={Math.round(product.pricePerPiece * (1 - tier.discount))} />
@@ -211,11 +219,11 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
 
         {/* Designs */}
         <fieldset className="mt-6">
-          <legend className="text-sm text-[#5c5668]">Colour</legend>
+          <legend className="text-sm text-[#5c5668]">{t("product.colour")}</legend>
           {product.designs.length > 1 && (
             <div
               role="radiogroup"
-              aria-label="Order type"
+              aria-label={t("ws.orderType")}
               className="mt-2 grid grid-cols-2 rounded-lg bg-[#f4f0fb] p-1 text-sm"
             >
               {(["single", "mixed"] as const).map((option) => (
@@ -230,15 +238,13 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                     mode === option ? "bg-white font-medium shadow-sm" : "text-[#5c5668]",
                   )}
                 >
-                  {option === "single" ? "Single design" : "Mixed designs"}
+                  {option === "single" ? t("ws.single") : t("ws.mixed")}
                 </button>
               ))}
             </div>
           )}
           <p className="mt-3 text-xs text-[#9b95ab]">
-            {mode === "single"
-              ? "Select a colour or design"
-              : "Select every colour or design you want in this order"}
+            {mode === "single" ? t("ws.selectOne") : t("ws.selectMany")}
           </p>
           <div className="mt-2 flex flex-wrap gap-2">
             {product.designs.map((design) => {
@@ -277,20 +283,20 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
         {/* Size × design grid */}
         <fieldset className="mt-6 min-w-0">
           <div className="flex items-baseline justify-between">
-            <legend className="text-sm text-[#5c5668]">Pieces per size</legend>
+            <legend className="text-sm text-[#5c5668]">{t("ws.piecesPerSize")}</legend>
             <button
               type="button"
               onClick={splitEvenly}
               className="text-brand flex items-center gap-1 text-xs font-medium"
             >
-              <Sparkles className="size-3.5" /> Split {product.moq} evenly
+              <Sparkles className="size-3.5" /> {t("ws.split", { count: product.moq })}
             </button>
           </div>
           <div className="mt-2 overflow-x-auto rounded-xl border border-[#e7e2ef]">
             <table className="w-full text-sm">
               <thead className="bg-[#f4f0fb] text-xs text-[#3f2b85]">
                 <tr>
-                  <th className="px-2 py-2 text-left font-medium sm:px-3">Design</th>
+                  <th className="px-2 py-2 text-left font-medium sm:px-3">{t("ws.design")}</th>
                   {SIZES.map((size) => (
                     <th
                       key={size}
@@ -335,7 +341,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                             inputMode="numeric"
                             min={0}
                             disabled={!available}
-                            aria-label={`${name}, size ${size}, pieces`}
+                            aria-label={t("ws.cellAria", { name, size })}
                             value={available ? (grid[name]?.[size] ?? "") : ""}
                             placeholder={available ? "0" : "–"}
                             onChange={(event) =>
@@ -356,14 +362,14 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
         {/* MOQ progress + totals */}
         <div className="mt-5 rounded-xl bg-[#f6f4fa] p-4">
           <div className="flex items-baseline justify-between text-sm">
-            <span className="font-medium">{pieces} pieces</span>
+            <span className="font-medium">{t("ws.pieces", { count: pieces })}</span>
             <span className={cn("text-xs", meetsMoq ? "text-green-700" : "text-[#5c5668]")}>
               {meetsMoq ? (
                 <span className="flex items-center gap-1">
-                  <Check className="size-3.5" /> Minimum reached
+                  <Check className="size-3.5" /> {t("ws.minReached")}
                 </span>
               ) : (
-                `${product.moq - pieces} more to reach the minimum of ${product.moq}`
+                t("ws.moreToMin", { more: product.moq - pieces, min: product.moq })
               )}
             </span>
           </div>
@@ -376,19 +382,21 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
           </div>
           {meetsMoq && upcoming && (
             <p className="mt-2 text-xs text-[#3f2b85]">
-              Add {upcoming.min - pieces} more pieces to save {Math.round(upcoming.discount * 100)}%
-              per piece.
+              {t("ws.addMore", {
+                more: upcoming.min - pieces,
+                percent: Math.round(upcoming.discount * 100),
+              })}
             </p>
           )}
           <div className="mt-3 flex items-baseline justify-between border-t border-[#e4e0ee] pt-3">
-            <span className="text-sm text-[#5c5668]">Total</span>
+            <span className="text-sm text-[#5c5668]">{t("summary.total")}</span>
             <span className="text-right">
               <span className="font-display text-xl font-bold text-[#3f2b85]">
                 <Price ngn={total} />
               </span>
               {saving > 0 && (
                 <span className="block text-xs text-green-700">
-                  You save <Price ngn={saving} />
+                  {t("ws.youSave")} <Price ngn={saving} />
                 </span>
               )}
             </span>
@@ -401,7 +409,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
           onClick={() => save() && router.push("/wholesale/checkout")}
           className="bg-brand mt-4 h-12 w-full rounded-lg text-sm font-medium text-white transition-colors hover:bg-[#6a3ee6] disabled:opacity-40"
         >
-          Place Order
+          {t("ws.placeOrder")}
         </button>
         <div className="mt-2 flex gap-2">
           <button
@@ -409,22 +417,17 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             disabled={!meetsMoq}
             onClick={() => {
               if (!save()) return;
-              toast.success(
-                inOrder
-                  ? "Wholesale order updated"
-                  : `${product.name} added to your wholesale order`,
-                {
-                  description: `${pieces} pieces · ${money(total)}`,
-                  action: {
-                    label: "Review order",
-                    onClick: () => router.push("/wholesale/checkout"),
-                  },
+              toast.success(inOrder ? t("ws.updated") : t("ws.added", { name: product.name }), {
+                description: `${t("ws.pieces", { count: pieces })} · ${money(total)}`,
+                action: {
+                  label: t("ws.review"),
+                  onClick: () => router.push("/wholesale/checkout"),
                 },
-              );
+              });
             }}
             className="h-11 flex-1 rounded-lg border border-[#16121f] text-sm font-medium transition-colors hover:bg-[#16121f] hover:text-white disabled:opacity-40 disabled:hover:bg-transparent disabled:hover:text-inherit"
           >
-            {inOrder ? "Update wholesale order" : "Add & keep browsing"}
+            {inOrder ? t("ws.update") : t("ws.addKeep")}
           </button>
           {inOrder && (
             <button
@@ -432,25 +435,23 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
               onClick={() => {
                 removeItem(product.slug);
                 setGrid({});
-                toast(`${product.name} removed from your wholesale order`);
+                toast(t("ws.removed", { name: product.name }));
               }}
               className="h-11 rounded-lg px-4 text-sm text-[#5c5668] hover:text-red-600"
             >
-              Remove
+              {t("common.remove")}
             </button>
           )}
         </div>
         {!meetsMoq && pieces === 0 && (
-          <p className="mt-2 text-center text-xs text-[#9b95ab]">
-            Enter pieces per size to place your order.
-          </p>
+          <p className="mt-2 text-center text-xs text-[#9b95ab]">{t("ws.enterPieces")}</p>
         )}
 
         {/* Info tabs */}
         <div className="mt-8">
           <div
             role="tablist"
-            aria-label="Product information"
+            aria-label={t("product.info")}
             className="flex gap-6 border-b border-[#e7e2ef] text-sm"
           >
             {TABS.map((name) => (
@@ -467,7 +468,7 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
                     : "border-transparent hover:text-[#16121f]",
                 )}
               >
-                {name}
+                {t(TAB_KEYS[name])}
               </button>
             ))}
           </div>
@@ -486,38 +487,30 @@ export function WholesaleBuilder({ product }: { product: WholesaleProduct }) {
             )}
             {tab === "Size Guide" && (
               <p>
-                Wholesale pieces use the same sizing as our retail range. See the size guide on any
-                retail product page, or{" "}
+                {t("ws.sizeGuide1")}{" "}
                 <Link href="/contact-us" className="text-brand underline underline-offset-4">
-                  ask us for a size sample
+                  {t("ws.sizeGuideLink")}
                 </Link>{" "}
-                before ordering in bulk.
+                {t("ws.sizeGuide2")}
               </p>
             )}
             {tab === "Shipping & Returns" && (
               <ul className="space-y-2">
-                <li>
-                  In-stock orders take 3–5 working days to process; large orders may take 3–7.
-                </li>
-                <li>
-                  Same-day or next-day delivery within Lagos; 3–5 working days elsewhere in Nigeria.
-                </li>
-                <li>
-                  Faulty or incorrect pieces can be returned within {POLICY.returnWindowDays} days
-                  of delivery.
-                </li>
+                <li>{t("ws.shipping1")}</li>
+                <li>{t("product.shipping1")}</li>
+                <li>{t("ws.shipping3", { days: POLICY.returnWindowDays })}</li>
                 <li className="flex gap-4 pt-1">
                   <Link
                     href="/shipping-details"
                     className="text-brand underline underline-offset-4"
                   >
-                    Shipping details
+                    {t("product.shippingDetails")}
                   </Link>
                   <Link
                     href="/returns-exchanges"
                     className="text-brand underline underline-offset-4"
                   >
-                    Returns policy
+                    {t("ws.returnsPolicy")}
                   </Link>
                 </li>
               </ul>

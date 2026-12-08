@@ -1,4 +1,6 @@
 import type { Metadata } from "next";
+import { T } from "@/components/ui/t";
+import type { MessageKey } from "@/i18n/messages/en";
 import { pageMetadata } from "@/lib/seo";
 import Image from "@/components/ui/img";
 import Link from "next/link";
@@ -31,7 +33,7 @@ export default function LookbookPage() {
               id="gallery-title"
               className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold"
             >
-              Our Style Gallery
+              <T k="lb.gallery" />
             </h2>
           </Reveal>
           <ul className="mt-5 grid grid-cols-2 gap-2 sm:gap-5">
@@ -50,7 +52,7 @@ export default function LookbookPage() {
                   />
                   <span className="absolute inset-x-0 bottom-0 h-1/3 bg-gradient-to-t from-black/45 to-transparent" />
                   <span className="absolute bottom-3 left-3 flex items-center gap-1 text-sm text-white sm:bottom-10 sm:left-14 sm:text-base">
-                    {item.label}
+                    <T k={`lb.g.${item.label}` as MessageKey} />
                     <ArrowUpRight className="size-4 opacity-0 transition-opacity group-hover:opacity-100" />
                   </span>
                 </Link>
@@ -67,12 +69,16 @@ export default function LookbookPage() {
               id="styles-title"
               className="font-display text-[clamp(1.5rem,2.4vw,2rem)] font-bold uppercase"
             >
-              One piece. <span className="text-gradient">Three styles.</span>
+              <T k="lb.onePiece" />{" "}
+              <span className="text-gradient">
+                <T k="lb.threeStyles" />
+              </span>
             </h2>
-            <p className="mt-1 text-lg md:text-xl">One sweatshirt, three different moods.</p>
+            <p className="mt-1 text-lg md:text-xl">
+              <T k="look.moods" />
+            </p>
             <p className="mt-2 max-w-[640px] text-sm text-[#3b3546]">
-              From laid-back everyday comfort to sporty streetwear and effortless smart casual,
-              there&apos;s more than one way to make your favourite sweatshirt work.
+              <T k="look.moodsBody" />
             </p>
           </Reveal>
           {/* Phones: swipe across the three outfits */}

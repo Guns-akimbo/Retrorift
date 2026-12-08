@@ -1,5 +1,7 @@
 "use client";
 
+import { useT } from "@/i18n/use-t";
+
 import { useMemo, useState } from "react";
 import { CATEGORIES, PRODUCT_TYPES } from "@/data/catalog";
 import { WHOLESALE_PRODUCTS } from "@/data/wholesale";
@@ -18,6 +20,9 @@ export function WholesaleBrowser() {
   const [category, setCategory] = useState<string | null>(null);
   const [types, setTypes] = useState<string[]>([]);
   const [sort, setSort] = useState<(typeof SORTS)[number]["id"]>("featured");
+  const { t } = useT();
+  const typeOptions = PRODUCT_TYPES.map((o) => ({ id: o.id, label: t(`type.${o.id}`) }));
+  const sortOptions = SORTS.map((o) => ({ id: o.id, label: t(`wsort.${o.id}`) }));
 
   const results = useMemo(() => {
     const list = WHOLESALE_PRODUCTS.filter(
@@ -42,29 +47,33 @@ export function WholesaleBrowser() {
 
   const productFilter = (
     <FilterPopover
-      label="Product"
+      label={t("shop.product")}
       align="end-phone"
-      options={PRODUCT_TYPES}
+      options={typeOptions}
       selected={types}
-      onToggle={(id) => setTypes((t) => (t.includes(id) ? t.filter((x) => x !== id) : [...t, id]))}
+      onToggle={(id) =>
+        setTypes((ts) => (ts.includes(id) ? ts.filter((x) => x !== id) : [...ts, id]))
+      }
     />
   );
   const sortProps = {
-    label: "Sort",
-    options: SORTS,
+    label: t("shop.sort"),
+    options: sortOptions,
     selected: [sort],
-    valueLabel: SORTS.find((s) => s.id === sort)?.label,
+    valueLabel: t(`wsort.${sort}`),
     onToggle: (id: string) => setSort(id as typeof sort),
     multiple: false,
   };
 
   return (
-    <section id="products" aria-label="Wholesale products" className="scroll-mt-24">
+    <section id="products" aria-label={t("ws.products")} className="scroll-mt-24">
       <div className="flex items-baseline gap-3">
         <h2 className="font-display text-[clamp(1.5rem,2.6vw,2.25rem)] font-bold text-[#3f2b85]">
-          All Products
+          {t("nav.allProducts")}
         </h2>
-        <p className="text-muted text-sm">{results.length} products</p>
+        <p className="text-muted text-sm">
+          {t(results.length === 1 ? "shop.productOne" : "shop.products", { count: results.length })}
+        </p>
       </div>
 
       <div className="sticky top-16 z-20 -mx-4 mt-3 flex items-center gap-1.5 border-b border-[#ede9f3] bg-white/95 px-4 py-3 backdrop-blur sm:gap-2 md:top-[77px] md:-mx-[60px] md:px-[60px]">
@@ -74,7 +83,7 @@ export function WholesaleBrowser() {
             onClick={() => setCategory(null)}
             className={pill(category === null)}
           >
-            All
+            {t("shop.all")}
           </button>
           {CATEGORIES.map((c) => (
             <button
@@ -85,7 +94,7 @@ export function WholesaleBrowser() {
               // Phones: Unisex gives its place to Product (unisex pieces show under Men and Women)
               className={cn(pill(category === c.id), c.id === "unisex" && "hidden sm:block")}
             >
-              {c.label}
+              {t(`category.${c.id}`)}
             </button>
           ))}
         </div>
@@ -100,7 +109,7 @@ export function WholesaleBrowser() {
       </div>
 
       {results.length === 0 ? (
-        <p className="py-20 text-center text-lg">No wholesale products match those filters.</p>
+        <p className="py-20 text-center text-lg">{t("ws.noMatch")}</p>
       ) : (
         <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-10 sm:grid-cols-3 lg:grid-cols-4">
           {results.map((product) => (

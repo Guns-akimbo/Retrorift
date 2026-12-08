@@ -1,12 +1,15 @@
+"use client";
+
 import { Minus, Plus } from "lucide-react";
 import { cn } from "@/lib/utils";
+import { useT } from "@/i18n/use-t";
 
 export function QuantityStepper({
   value,
   onChange,
   min = 1,
   max = 10,
-  label = "Quantity",
+  label,
   className,
 }: {
   value: number;
@@ -16,10 +19,11 @@ export function QuantityStepper({
   label?: string;
   className?: string;
 }) {
+  const { t } = useT();
   return (
     <div
       role="group"
-      aria-label={label}
+      aria-label={label ?? t("qty.label")}
       className={cn(
         "flex h-[46px] items-center justify-between border border-[#16121f]",
         className,
@@ -27,7 +31,7 @@ export function QuantityStepper({
     >
       <button
         type="button"
-        aria-label="Decrease quantity"
+        aria-label={t("qty.decrease")}
         disabled={value <= min}
         onClick={() => onChange(value - 1)}
         className="grid h-full w-10 place-items-center text-[#16121f] disabled:text-[#cdc7d9]"
@@ -39,7 +43,7 @@ export function QuantityStepper({
       </span>
       <button
         type="button"
-        aria-label="Increase quantity"
+        aria-label={t("qty.increase")}
         disabled={value >= max}
         onClick={() => onChange(value + 1)}
         className="grid h-full w-10 place-items-center text-[#16121f] disabled:text-[#cdc7d9]"

@@ -1,9 +1,22 @@
 "use client";
 
+import { T } from "@/components/ui/t";
+import type { MessageKey } from "@/i18n/messages/en";
+
 import Link from "next/link";
 import type { Product } from "@/data/catalog";
 import { ProductCard } from "@/components/shop/product-card";
 import { Reveal } from "@/components/ui/reveal";
+
+// Row titles passed by pages, translated when known
+const ROW_TITLES: Record<string, MessageKey> = {
+  "New drops": "home.newDrops",
+  "December Collection": "home.december",
+  "You may also like": "home.alsoLike",
+  "You May Also Like": "home.alsoLike",
+  "End of the year Collection": "collection.end-of-year",
+  "Cozy Collection": "collection.cozy",
+};
 
 export function ProductRow({
   title,
@@ -17,13 +30,15 @@ export function ProductRow({
   return (
     <section aria-label={title}>
       <Reveal className="flex items-end justify-between gap-4">
-        <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">{title}</h2>
+        <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
+          {ROW_TITLES[title] ? <T k={ROW_TITLES[title]} /> : title}
+        </h2>
         {viewAllHref && (
           <Link
             href={viewAllHref}
             className="hover:text-brand shrink-0 text-sm font-medium underline underline-offset-4"
           >
-            View all
+            <T k="home.viewAll" />
           </Link>
         )}
       </Reveal>

@@ -8,6 +8,7 @@ import { Headset } from "lucide-react";
 import { useBag } from "@/store/bag";
 import { resolveWholesale, useWholesale } from "@/store/wholesale";
 import { useHydrated } from "@/hooks/use-hydrated";
+import { useT } from "@/i18n/use-t";
 
 // Pages where a floating button would get in the way of finishing a task, or is pointless.
 const HIDDEN_ON = ["/checkout", "/wholesale/checkout", "/order-complete", "/contact-us"];
@@ -20,6 +21,7 @@ const HIDDEN_ON = ["/checkout", "/wholesale/checkout", "/order-complete", "/cont
 export function SupportButton() {
   const pathname = usePathname();
   const hydrated = useHydrated();
+  const { t } = useT();
   const bagOpen = useBag((state) => state.isOpen);
   const wholesaleItems = useWholesale((state) => state.items);
   const [footerVisible, setFooterVisible] = useState(false);
@@ -50,13 +52,13 @@ export function SupportButton() {
         >
           <Link
             href="/contact-us"
-            aria-label="Need support? Contact us"
+            aria-label={t("support.aria")}
             className="flex items-center gap-2 rounded-full bg-white p-1.5 text-sm shadow-[0_8px_24px_rgba(18,18,20,0.15)] transition-shadow hover:shadow-[0_10px_28px_rgba(18,18,20,0.22)] sm:pr-4"
           >
             <span className="bg-lilac text-brand grid size-9 place-items-center rounded-full sm:size-8">
               <Headset className="size-4" />
             </span>
-            <span className="hidden sm:inline">Need Support</span>
+            <span className="hidden sm:inline">{t("support.label")}</span>
           </Link>
         </motion.div>
       )}

@@ -1,4 +1,5 @@
 import type { Metadata } from "next";
+import { T } from "@/components/ui/t";
 import { pageMetadata } from "@/lib/seo";
 import { formatNaira } from "@/data/catalog";
 import { notFound } from "next/navigation";
@@ -38,7 +39,7 @@ export default async function WholesaleProductPage({ params }: Params) {
       <section className="mx-auto max-w-[1440px] px-4 pt-10 pb-28 md:px-[60px] md:pt-16">
         <Reveal>
           <h2 className="font-display text-[clamp(1.75rem,2.8vw,2.5rem)] font-bold">
-            You May Also Like
+            <T k="home.alsoLike" />
           </h2>
         </Reveal>
         <div className="mt-6 grid grid-cols-2 gap-x-3 gap-y-10 md:grid-cols-4">

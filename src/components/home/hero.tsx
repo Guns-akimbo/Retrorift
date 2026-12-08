@@ -1,5 +1,7 @@
 "use client";
 
+import { T } from "@/components/ui/t";
+
 import Image from "@/components/ui/img";
 import { motion } from "motion/react";
 
@@ -17,14 +19,16 @@ export function Hero() {
 
   const headline = (
     <>
-      <span className="text-gradient">Dress</span> like you
+      <span className="text-gradient">
+        <T k="hero.dress" />
+      </span>{" "}
+      <T k="hero.likeYou" />
       <br />
-      mean it.
+      <T k="hero.meanIt" />
     </>
   );
 
-  const copy =
-    "No basic fits. No playing safe. Just streetwear made for those who know how to show up and stand out.";
+  const copy = <T k="hero.copy" />;
 
   return (
     <section aria-labelledby="home-title" className="overflow-hidden">
@@ -83,7 +87,7 @@ export function Hero() {
         <motion.p
           aria-hidden
           {...rise(0)}
-          className="font-display text-[clamp(2.25rem,11vw,3.25rem)] leading-[1.05] font-extrabold uppercase"
+          className="font-display text-[clamp(2rem,9vw,3.25rem)] leading-[1.05] font-extrabold uppercase"
         >
           {headline}
         </motion.p>

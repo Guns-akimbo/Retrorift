@@ -1,3 +1,4 @@
+import { T } from "@/components/ui/t";
 import Image from "@/components/ui/img";
 import { ButtonLink } from "@/components/ui/button-link";
 import { cn } from "@/lib/utils";
@@ -39,7 +40,7 @@ export function ImageTile({
           href={cta.href}
           className="absolute bottom-6 left-6 md:bottom-[34px] md:left-12"
         >
-          {cta.label}
+          {cta.label === "Shop Now" ? <T k="home.shopNow" /> : cta.label}
         </ButtonLink>
       )}
     </div>

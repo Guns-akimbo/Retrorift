@@ -1,3 +1,4 @@
+import { EnglishOnlyNote } from "@/components/ui/english-only-note";
 import Image from "@/components/ui/img";
 import { Reveal } from "@/components/ui/reveal";
 
@@ -24,6 +25,7 @@ export function PageTitle({
           {lead} <span className="text-gradient">{accent}</span>
         </h1>
         {intro && <p className="mt-3 max-w-[600px] text-base md:text-xl">{intro}</p>}
+        <EnglishOnlyNote className="mt-4 bg-white" />
       </Reveal>
     </div>
   );
@@ -50,6 +52,7 @@ export function PhotoHero({
           {title}
         </h1>
         <p className="mt-3 text-lg leading-snug md:text-[20px]">{intro}</p>
+        <EnglishOnlyNote className="mt-4" />
       </Reveal>
     </section>
   );
@@ -82,6 +85,7 @@ export function PatternHero({
           {title}
         </h1>
         {intro && <p className="mx-auto mt-3 max-w-[620px] text-base md:text-lg">{intro}</p>}
+        <EnglishOnlyNote className="mt-4" />
       </Reveal>
     </section>
   );
