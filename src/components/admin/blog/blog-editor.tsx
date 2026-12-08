@@ -357,7 +357,8 @@ function EditorForm({ initial }: { initial?: AdminPost }) {
         </div>
 
         <SaveBar
-          dirty={isDirty || isNew}
+          dirty={isDirty}
+          isNew={isNew}
           saving={saving}
           onCancel={() => (isDirty ? setDiscarding(true) : leave())}
           saveLabel={

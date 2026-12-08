@@ -472,6 +472,7 @@ function Form({ initial, isNew }: { initial: AdminWholesaleProduct; isNew: boole
 
         <SaveBar
           dirty={dirty}
+          isNew={isNew}
           saving={saving}
           onCancel={() => (dirty ? setDiscarding(true) : leave())}
           saveLabel={isNew ? "Add product" : "Save changes"}

@@ -379,7 +379,8 @@ function EditorForm({ initial, isNew }: { initial: AdminCollection; isNew: boole
       </div>
 
       <SaveBar
-        dirty={dirty || isNew}
+        dirty={dirty}
+        isNew={isNew}
         saving={saving}
         onCancel={cancel}
         saveLabel={isNew ? "Create collection" : "Save changes"}

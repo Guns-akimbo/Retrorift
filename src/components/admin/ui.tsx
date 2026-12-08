@@ -546,8 +546,11 @@ export function SaveBar({
   onCancel,
   saveLabel = "Save changes",
   extra,
+  isNew = false,
 }: {
   dirty: boolean;
+  /** A form for something that doesn't exist yet: nothing to call "saved" until it's submitted */
+  isNew?: boolean;
   saving?: boolean;
   onCancel: () => void;
   saveLabel?: string;
@@ -557,7 +560,7 @@ export function SaveBar({
     <div className="sticky bottom-0 z-20 -mx-4 mt-6 border-t border-[#ede9f3] bg-white/95 px-4 py-3 backdrop-blur md:-mx-8 md:px-8">
       <div className="flex items-center justify-between gap-3">
         <p className="hidden text-sm text-[#5c5668] sm:block">
-          {dirty ? "You have unsaved changes" : "All changes saved"}
+          {dirty ? "You have unsaved changes" : isNew ? "Not saved yet" : "All changes saved"}
         </p>
         <div className="flex flex-1 items-center justify-end gap-2 sm:flex-none">
           {extra}
